@@ -129,12 +129,13 @@ void main() {
   });
 
   test('WatchFinanceSummary re-emits when a rate changes', () async {
+    // Recorded with no rate set, so it follows today's rate (024).
+    await spend(100, 'k1', currency: Currency.usd);
     await currency.setExchangeRate(
       currencyCode: 'USD',
       relativeToCurrencyCode: 'EGP',
       rate: 50,
     );
-    await spend(100, 'k1', currency: Currency.usd);
     final watch = WatchFinanceSummary(
       finance,
       WatchConversionContext(currency),
@@ -280,12 +281,13 @@ void main() {
     });
 
     test('WatchCategoryBreakdown re-emits when a rate changes', () async {
+      // Recorded with no rate set, so it follows today's rate (024).
+      await spend(100, 'k1', currency: Currency.usd);
       await currency.setExchangeRate(
         currencyCode: 'USD',
         relativeToCurrencyCode: 'EGP',
         rate: 50,
       );
-      await spend(100, 'k1', currency: Currency.usd);
       final breakdown = StreamRecorder(
         watchBreakdown()(january, type: FinanceEntryType.expense),
       );

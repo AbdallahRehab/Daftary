@@ -2,8 +2,12 @@ import 'package:injectable/injectable.dart';
 
 import '../../../../core/database/app_database.dart' as db;
 import '../../../../core/database/watch_tables.dart';
+import '../../../../core/money/money.dart';
 import '../../../../core/sync/local/sync_outbox.dart';
 import '../../../../core/sync/sync_entity_type.dart';
+import '../../../currency/domain/entities/conversion_result.dart';
+import '../../../currency/domain/entities/exchange_rate.dart';
+import '../../../currency/domain/services/currency_converter.dart';
 import '../../domain/entities/finance_entry_type.dart';
 import '../../domain/entities/finance_history_filter.dart';
 import '../sync/finance_category_sync_mapper.dart';
@@ -141,6 +145,70 @@ class FinanceDao {
     return row;
   }
 
+  // ------------------------------------------------------ entry-date rate
+
+  /// The primary currency's code; EGP until the user picks one (018 FR-005).
+  Future<String> _primaryCode() async {
+    final row = await _db.select(_db.primaryCurrencySettings).getSingleOrNull();
+    return row?.currencyCode ?? Currency.egp.code;
+  }
+
+  /// [companion] with the rate in force now from [currencyCode] to the
+  /// primary currency (024), or with none when none applies.
+  Future<db.FinanceEntriesCompanion> _withRate(
+    db.FinanceEntriesCompanion companion,
+    String currencyCode,
+  ) async {
+    final primary = await _primaryCode();
+    final rate = currencyCode == primary
+        ? null
+        : await (_db.select(_db.exchangeRates)..where(
+                (t) =>
+                    t.currencyCode.equals(currencyCode) &
+                    t.relativeToCurrencyCode.equals(primary),
+              ))
+              .getSingleOrNull();
+    return companion.copyWith(
+      rateMicros: db.Value(rate?.rateMicros),
+      rateCurrencyCode: db.Value(rate?.relativeToCurrencyCode),
+    );
+  }
+
+  /// [minorUnits] of [currencyCode] at the rate its entries were recorded
+  /// at, in [primary]. Unchanged when they hold no rate to [primary]: the
+  /// domain layer then converts them at today's rate.
+  static ({String currencyCode, int minorUnits}) _atEntryRate({
+    required String currencyCode,
+    required int minorUnits,
+    required int? rateMicros,
+    required String? rateCurrencyCode,
+    required String primary,
+  }) {
+    final native = (currencyCode: currencyCode, minorUnits: minorUnits);
+    if (rateMicros == null || rateCurrencyCode != primary) return native;
+    final from = Currency.fromCode(currencyCode);
+    final to = Currency.fromCode(primary);
+    final result = const CurrencyConverterImpl().convert(
+      amount: Money.fromMinorUnits(minorUnits, from),
+      targetCurrency: to,
+      rates: [
+        ExchangeRate(
+          currency: from,
+          relativeTo: to,
+          rateMicros: rateMicros,
+          lastUpdatedAt: DateTime.fromMillisecondsSinceEpoch(0),
+        ),
+      ],
+    );
+    return switch (result) {
+      ConversionConverted(:final value) => (
+        currencyCode: primary,
+        minorUnits: value.minorUnits,
+      ),
+      ConversionRateUnavailable() => native,
+    };
+  }
+
   // ---------------------------------------------------------- change signals
 
   /// 021: fires now and after every burst of writes to `finance_entries`.
@@ -177,7 +245,15 @@ class FinanceDao {
     return _db.transaction(() async {
       final existing = await getEntryByIdempotencyKey(idempotencyKey);
       if (existing != null) return existing;
-      await _db.into(_db.financeEntries).insert(companion);
+      final currency = companion.currencyCode;
+      await _db
+          .into(_db.financeEntries)
+          .insert(
+            await _withRate(
+              companion,
+              currency.present ? currency.value : Currency.egp.code,
+            ),
+          );
       final inserted = (await getEntryByIdempotencyKey(idempotencyKey))!;
       await _outbox.recordUpsert(
         SyncEntityType.financeEntry,
@@ -211,9 +287,15 @@ class FinanceDao {
     return _db.transaction(() async {
       final previous = await getEntryById(id);
       if (previous == null || previous.deletedAt != null) return null;
+      // The entry keeps the rate it was recorded at, unless its currency
+      // changes: the old rate says nothing about the new one.
+      final currency = companion.currencyCode;
+      final write = currency.present && currency.value != previous.currencyCode
+          ? await _withRate(companion, currency.value)
+          : companion;
       await (_db.update(
         _db.financeEntries,
-      )..where((t) => t.id.equals(id))).write(companion);
+      )..where((t) => t.id.equals(id))).write(write);
       final row = await _recordEntryUpsert(id);
       await _appendAudit(id, audit(previous));
       return row;
@@ -338,6 +420,8 @@ class FinanceDao {
       ..addColumns([
         _db.financeEntries.type,
         _db.financeEntries.currencyCode,
+        _db.financeEntries.rateMicros,
+        _db.financeEntries.rateCurrencyCode,
         total,
       ])
       ..where(
@@ -347,15 +431,39 @@ class FinanceDao {
               period.endMillis,
             ),
       )
-      ..groupBy([_db.financeEntries.type, _db.financeEntries.currencyCode]);
+      ..groupBy([
+        _db.financeEntries.type,
+        _db.financeEntries.currencyCode,
+        _db.financeEntries.rateMicros,
+        _db.financeEntries.rateCurrencyCode,
+      ]);
 
     final rows = await query.get();
-    return [
-      for (final row in rows)
-        SummaryTotalRow(
+    final primary = await _primaryCode();
+    final totals = <({String type, String currencyCode}), int>{};
+    for (final row in rows) {
+      final amount = _atEntryRate(
+        currencyCode: row.read(_db.financeEntries.currencyCode)!,
+        minorUnits: row.read(total) ?? 0,
+        rateMicros: row.read(_db.financeEntries.rateMicros),
+        rateCurrencyCode: row.read(_db.financeEntries.rateCurrencyCode),
+        primary: primary,
+      );
+      totals.update(
+        (
           type: row.read(_db.financeEntries.type)!,
-          currencyCode: row.read(_db.financeEntries.currencyCode)!,
-          totalMinorUnits: row.read(total) ?? 0,
+          currencyCode: amount.currencyCode,
+        ),
+        (sum) => sum + amount.minorUnits,
+        ifAbsent: () => amount.minorUnits,
+      );
+    }
+    return [
+      for (final MapEntry(:key, :value) in totals.entries)
+        SummaryTotalRow(
+          type: key.type,
+          currencyCode: key.currencyCode,
+          totalMinorUnits: value,
         ),
     ];
   }
@@ -373,6 +481,8 @@ class FinanceDao {
       ..addColumns([
         _db.financeEntries.categoryId,
         _db.financeEntries.currencyCode,
+        _db.financeEntries.rateMicros,
+        _db.financeEntries.rateCurrencyCode,
         total,
       ]);
 
@@ -398,22 +508,43 @@ class FinanceDao {
       ..groupBy([
         _db.financeEntries.categoryId,
         _db.financeEntries.currencyCode,
+        _db.financeEntries.rateMicros,
+        _db.financeEntries.rateCurrencyCode,
       ])
       ..orderBy([
         db.OrderingTerm(expression: total, mode: db.OrderingMode.desc),
       ]);
 
     final rows = await query.get();
-    return [
-      for (final row in rows)
-        CategoryTotalRow(
-          categoryId: row.read(_db.financeEntries.categoryId)!,
-          categoryName: row.read(_db.financeCategories.name)!,
-          icon: row.read(_db.financeCategories.icon)!,
-          currencyCode: row.read(_db.financeEntries.currencyCode)!,
-          totalMinorUnits: row.read(total) ?? 0,
-        ),
-    ];
+    final primary = await _primaryCode();
+    final totals =
+        <({String categoryId, String currencyCode}), CategoryTotalRow>{};
+    for (final row in rows) {
+      final categoryId = row.read(_db.financeEntries.categoryId)!;
+      final amount = _atEntryRate(
+        currencyCode: row.read(_db.financeEntries.currencyCode)!,
+        minorUnits: row.read(total) ?? 0,
+        rateMicros: row.read(_db.financeEntries.rateMicros),
+        rateCurrencyCode: row.read(_db.financeEntries.rateCurrencyCode),
+        primary: primary,
+      );
+      final key = (categoryId: categoryId, currencyCode: amount.currencyCode);
+      totals[key] = CategoryTotalRow(
+        categoryId: categoryId,
+        categoryName: row.read(_db.financeCategories.name)!,
+        icon: row.read(_db.financeCategories.icon)!,
+        currencyCode: amount.currencyCode,
+        totalMinorUnits:
+            (totals[key]?.totalMinorUnits ?? 0) + amount.minorUnits,
+      );
+    }
+    final merged = totals.values.toList();
+    // Converting and merging can change the order the query gave; without
+    // either, keep it as it came.
+    if (rows.any((r) => r.read(_db.financeEntries.rateMicros) != null)) {
+      merged.sort((a, b) => b.totalMinorUnits.compareTo(a.totalMinorUnits));
+    }
+    return merged;
   }
 
   /// Counts entries referencing [categoryId], **including soft-deleted

@@ -30,9 +30,8 @@ only after `flutter analyze` and `flutter test` pass (last clean run: 2026-12-28
 ## Phase 2: people first (v1.4)
 
 - [x] Due date and reminder (schema v14, sync field). Migration 028 passed its
-      own checks on a local PostgreSQL 16; not deployed
-- [ ] Owner: deploy migrations 028 and 029 before releasing the app that uses
-      them
+      own checks on a local PostgreSQL 16
+- [x] Owner: migrations 028 and 029 deployed (2026-12-28)
 - [x] Statement of account through the share sheet, as text
 - [x] Statement as a picture (no PDF: it would need another package)
 - [x] WhatsApp and call buttons
@@ -62,7 +61,7 @@ only after `flutter analyze` and `flutter test` pass (last clean run: 2026-12-28
 - [x] Pick from contacts, with no contacts permission. Builds on
       Android and iOS; still to be tried on a real device
 - [x] Entry-date exchange rate (schema v15, migration 029; its own checks passed
-      on a local PostgreSQL 16, not deployed)
+      on a local PostgreSQL 16)
 - [x] Gam'eya (schema v16, kept on the device) and bill splitting. Built ahead
       of the interviews at the owner's request (2026-12-28)
 - [ ] Subscription trial, after pricing is decided

@@ -965,6 +965,24 @@ abstract class AppLocalizations {
   /// **'Couldn\'t open it. Check that the app is installed.'**
   String get personContactFailed;
 
+  /// No description provided for @personSocialYouGaveMore.
+  ///
+  /// In en, this message translates to:
+  /// **'Occasion gifts: you gave {amount} more'**
+  String personSocialYouGaveMore(String amount);
+
+  /// No description provided for @personSocialTheyGaveMore.
+  ///
+  /// In en, this message translates to:
+  /// **'Occasion gifts: they gave {amount} more'**
+  String personSocialTheyGaveMore(String amount);
+
+  /// No description provided for @personSocialEven.
+  ///
+  /// In en, this message translates to:
+  /// **'Occasion gifts: you\'re even'**
+  String get personSocialEven;
+
   /// No description provided for @statementTitle.
   ///
   /// In en, this message translates to:
@@ -3386,13 +3404,13 @@ abstract class AppLocalizations {
   /// No description provided for @occasionParticipantCountsTowardBalanceLabel.
   ///
   /// In en, this message translates to:
-  /// **'Counts toward their balance'**
+  /// **'Expected to be returned'**
   String get occasionParticipantCountsTowardBalanceLabel;
 
   /// No description provided for @occasionParticipantCountsTowardBalanceHint.
   ///
   /// In en, this message translates to:
-  /// **'Condolence money isn\'t expected to be paid back, so it stays out of the balance by default. Turn this on to count it like any other exchange.'**
+  /// **'Occasion money is never added to what someone owes you. When this is on, it shows on their page as a gift between you. It\'s off for condolences.'**
   String get occasionParticipantCountsTowardBalanceHint;
 
   /// No description provided for @occasionParticipantSaveAction.

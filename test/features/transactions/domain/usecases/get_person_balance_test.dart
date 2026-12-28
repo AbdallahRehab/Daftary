@@ -120,14 +120,14 @@ void main() {
       expect(await netOf('p1'), Money.zero(Currency.egp));
     });
 
-    test('a counting contribution is included in the balance', () async {
+    test('a contribution expected back is not a loan either (022 Q1)', () async {
       await contribute(
         key: 'c1',
         minorUnits: 100000,
         countsTowardBalance: true,
       );
 
-      expect(await netOf('p1'), const Money.egp(100000));
+      expect(await netOf('p1'), Money.zero(Currency.egp));
     });
 
     test('ordinary and repayment rows are unaffected by the new predicate '

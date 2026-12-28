@@ -5,6 +5,7 @@ import '../../../currency/domain/entities/conversion_context.dart';
 import '../entities/money_transaction.dart';
 import '../entities/person_balance.dart';
 import 'balance_projection.dart';
+import 'running_balance.dart';
 
 /// What deleting a transaction leaves behind (022 E6): how many later
 /// repayments were recorded after it and the balance without it.
@@ -23,7 +24,7 @@ class DeletionImpact extends Equatable {
     required int laterRepaymentCount,
   }) {
     Money? resulting = balance.net;
-    if (transaction.countsTowardBalance) {
+    if (countsInBalance(transaction)) {
       final removed = transaction.direction == TransactionDirection.given
           ? -transaction.amount.minorUnits
           : transaction.amount.minorUnits;

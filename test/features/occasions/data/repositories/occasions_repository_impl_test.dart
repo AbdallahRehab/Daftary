@@ -15,7 +15,6 @@ import 'package:daftary/features/people/domain/entities/people_failures.dart';
 import 'package:daftary/features/people/domain/usecases/find_possible_duplicate_person.dart';
 import 'package:daftary/features/transactions/data/repositories/transactions_repository_impl.dart';
 import 'package:daftary/features/transactions/domain/entities/money_transaction.dart';
-import 'package:daftary/features/transactions/domain/entities/person_balance.dart';
 import 'package:drift/native.dart';
 import 'package:fpdart/fpdart.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -455,7 +454,7 @@ void main() {
 
   group('archive / restore', () {
     test('an archived occasion leaves the default list but keeps its '
-        'contributions counting (FR-014)', () async {
+        'contributions in the person history (FR-014)', () async {
       final occasion = await createOccasion();
       await repository.addParticipantContribution(
         idempotencyKey: 'c1',
@@ -478,8 +477,11 @@ void main() {
         ),
         hasLength(1),
       );
-      final balance = await transactionsRepository.getPersonBalance('p1');
-      expect(unwrap<PersonBalance>(balance).net!.minorUnits, 50000);
+      final history = await transactionsRepository.getPersonHistory('p1');
+      expect(
+        unwrap<List<MoneyTransaction>>(history).single.amount,
+        const Money.egp(50000),
+      );
 
       await repository.restoreOccasion(occasion.id);
       expect(

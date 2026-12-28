@@ -492,6 +492,19 @@ class AppLocalizationsAr extends AppLocalizations {
   String get personContactFailed => 'مش قادر أفتحه. اتأكد إن التطبيق متثبّت.';
 
   @override
+  String personSocialYouGaveMore(String amount) {
+    return 'مجاملات بينكم: إنت دافع $amount زيادة';
+  }
+
+  @override
+  String personSocialTheyGaveMore(String amount) {
+    return 'مجاملات بينكم: دافعلك $amount زيادة';
+  }
+
+  @override
+  String get personSocialEven => 'مجاملات بينكم: متساوية';
+
+  @override
   String statementTitle(String name) {
     return 'كشف حساب: $name';
   }
@@ -1873,11 +1886,12 @@ class AppLocalizationsAr extends AppLocalizations {
   String get occasionParticipantNoteLabel => 'ملاحظة (اختياري)';
 
   @override
-  String get occasionParticipantCountsTowardBalanceLabel => 'تُحتسب ضمن رصيده';
+  String get occasionParticipantCountsTowardBalanceLabel =>
+      'بيترد في مناسبة تانية';
 
   @override
   String get occasionParticipantCountsTowardBalanceHint =>
-      'نقوط العزاء لا تُرد عادةً، لذا لا تُحتسب ضمن الرصيد افتراضيًا. فعّل هذا الخيار لاحتسابها مثل أي تبادل آخر.';
+      'فلوس المناسبات مبتتحسبش على حد كدين. لما الاختيار ده يبقى شغال، بتظهر في صفحته كمجاملة بينكم. في العزا بيبقى مقفول.';
 
   @override
   String get occasionParticipantSaveAction => 'حفظ المشارك';

@@ -236,6 +236,23 @@
   "personWhatsAppAction": "WhatsApp",
   "personCallAction": "Call",
   "personContactFailed": "Couldn't open it. Check that the app is installed.",
+  "personSocialYouGaveMore": "Occasion gifts: you gave {amount} more",
+  "@personSocialYouGaveMore": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "personSocialTheyGaveMore": "Occasion gifts: they gave {amount} more",
+  "@personSocialTheyGaveMore": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "personSocialEven": "Occasion gifts: you're even",
   "statementTitle": "Our account: {name}",
   "@statementTitle": {
     "placeholders": {
@@ -1243,8 +1260,8 @@
   "occasionParticipantDirectionReceived": "I received from them",
   "occasionParticipantDirectionGiven": "I gave them",
   "occasionParticipantNoteLabel": "Note (optional)",
-  "occasionParticipantCountsTowardBalanceLabel": "Counts toward their balance",
-  "occasionParticipantCountsTowardBalanceHint": "Condolence money isn't expected to be paid back, so it stays out of the balance by default. Turn this on to count it like any other exchange.",
+  "occasionParticipantCountsTowardBalanceLabel": "Expected to be returned",
+  "occasionParticipantCountsTowardBalanceHint": "Occasion money is never added to what someone owes you. When this is on, it shows on their page as a gift between you. It's off for condolences.",
   "occasionParticipantSaveAction": "Save participant",
   "occasionParticipantUpdateAction": "Save changes",
   "occasionDetailTotalReceived": "Received",

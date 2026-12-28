@@ -3,6 +3,7 @@ import 'package:daftary/features/occasions/domain/entities/occasion_detail.dart'
 import 'package:daftary/features/occasions/domain/entities/occasion_summary.dart';
 import 'package:daftary/features/occasions/domain/entities/occasion_type.dart';
 import 'package:daftary/features/transactions/domain/entities/money_transaction.dart';
+import 'package:daftary/features/transactions/domain/services/running_balance.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../../../../helpers/catalogue_fixtures.dart';
@@ -98,15 +99,22 @@ void main() {
     );
   });
 
-  group('CHK070 wedding money counts toward the balance by default', () {
-    test('Ahmed received 500.00 at the wedding => you owe him 500.00 '
-        '(-50000)', () async {
+  group('CHK070 wedding money is not a loan (Q1, decided)', () {
+    test('Ahmed gave 500.00 at the wedding => his balance stays 0 and the '
+        'gift shows apart (-50000)', () async {
       await env.seedChk068();
 
-      // ⏸ Q1: today's behavior, final only once the owner decides.
-      expect(await env.net('ahmed'), -50000);
-      expect(await env.net('mona'), -30000);
-      expect(await env.net('karim'), 20000);
+      for (final (id, social) in [
+        ('ahmed', -50000),
+        ('mona', -30000),
+        ('karim', 20000),
+      ]) {
+        expect(await env.net(id), 0);
+        final history = unwrapOrThrow(
+          await env.transactions.getPersonHistory(id),
+        );
+        expect(socialNets(history), [Money.egp(social)]);
+      }
     });
   });
 
@@ -157,18 +165,18 @@ void main() {
         expect({
           for (final id in ['ahmed', 'mona', 'karim']) id: await env.net(id),
         }, before);
-        expect(before, {'ahmed': -50000, 'mona': -30000, 'karim': 20000});
+        expect(before, {'ahmed': 0, 'mona': 0, 'karim': 0});
       },
     );
   });
 
   group('CHK073 deleting an occasion removes its contributions', () {
-    test('Ahmed +100000 before the wedding, +50000 with it, +100000 again '
-        'after the occasion is deleted; Mona and Karim return to 0', () async {
+    test('Ahmed stays at +100000 with the wedding and after it is deleted; '
+        'Mona and Karim stay at 0', () async {
       await env.give('ahmed', 150000); // gave 1,500.00, received 500.00
       await env.receive('ahmed', 50000); // +100000
       final wedding = await env.seedChk068();
-      expect(await env.net('ahmed'), 50000);
+      expect(await env.net('ahmed'), 100000);
 
       unwrapOrThrow(await env.occasions.deleteOccasion(wedding.id));
 

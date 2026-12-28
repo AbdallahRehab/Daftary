@@ -29,6 +29,9 @@ import '../../helpers/catalogue_fixtures.dart';
 /// still v11): `TZ=UTC UPDATE_FINANCIAL_SNAPSHOT=1 fvm flutter test
 /// test/core/database/upgrade_financial_snapshot_test.dart`.
 ///
+/// The JSON was edited by hand once since: 022 Q1 took occasion money out of
+/// the person balances (ahmed, karim, mona and the overview lists).
+///
 /// Dates are stored as instants of local midnight, so the dump is generated
 /// under TZ=UTC (midnight UTC); it then reads identically in UTC and in any
 /// zone at or east of UTC. A zone west of UTC would shift stored dates to the

@@ -2,7 +2,7 @@
   "people": {
     "ahmed": {
       "net": {
-        "minor": -200000,
+        "minor": -150000,
         "currency": "EGP"
       },
       "status": "youOweThem",
@@ -12,10 +12,10 @@
     },
     "karim": {
       "net": {
-        "minor": 20000,
+        "minor": 0,
         "currency": "EGP"
       },
-      "status": "theyOweYou",
+      "status": "settled",
       "missingRatesFor": [],
       "nativeNets": [],
       "archived": false
@@ -32,7 +32,7 @@
     },
     "mona": {
       "net": {
-        "minor": 120000,
+        "minor": 150000,
         "currency": "EGP"
       },
       "status": "theyOweYou",
@@ -109,7 +109,6 @@
       "blocked": true
     },
     "theyOweYou": [
-      "karim",
       "laila",
       "mona",
       "nadia",
@@ -122,7 +121,7 @@
     "rateNeeded": [
       "tom"
     ],
-    "settledCount": 1
+    "settledCount": 2
   },
   "finance": {
     "2026-10": {

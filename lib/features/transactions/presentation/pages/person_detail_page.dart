@@ -15,6 +15,7 @@ import '../../../../core/di/injection.dart';
 import '../../../../core/l10n/app_localizations.dart';
 import '../../../../core/l10n/failure_message.dart';
 import '../../../../core/money/egp_formatter.dart';
+import '../../../../core/money/money.dart';
 import '../../../cloud_sync/domain/entities/sync_conflict_item.dart';
 import '../../../cloud_sync/presentation/cubit/sync_conflicts_cubit.dart';
 import '../../../cloud_sync/presentation/cubit/sync_conflicts_state.dart';
@@ -233,6 +234,10 @@ class _PersonDetailView extends StatelessWidget {
                             ),
                         ],
                       ),
+                      for (final net in socialNets(state.history)) ...[
+                        const SizedBox(height: AppSpacing.sm),
+                        _SocialNetLine(net: net),
+                      ],
                       if (balance.isBlocked) ...[
                         const SizedBox(height: AppSpacing.sm),
                         RateNeededBanner(
@@ -405,5 +410,38 @@ class _PersonDetailView extends StatelessWidget {
     } else {
       cubit.cancelDelete();
     }
+  }
+}
+
+/// Occasion money between the user and this person (022 Q1): shown apart,
+/// and never part of the balance above it.
+class _SocialNetLine extends StatelessWidget {
+  const _SocialNetLine({required this.net});
+
+  final Money net;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    final color = Theme.of(context).colorScheme.onSurfaceVariant;
+    final amount = EgpFormatter(
+      locale: Localizations.localeOf(context).languageCode,
+    ).formatWithSymbol(net.abs());
+    return Row(
+      children: [
+        Icon(Icons.celebration_outlined, size: 18, color: color),
+        const SizedBox(width: AppSpacing.xs),
+        Expanded(
+          child: Text(
+            net.isPositive
+                ? l10n.personSocialYouGaveMore(amount)
+                : net.isNegative
+                ? l10n.personSocialTheyGaveMore(amount)
+                : l10n.personSocialEven,
+            style: AppTypography.bodyMuted.copyWith(color: color),
+          ),
+        ),
+      ],
+    );
   }
 }

@@ -16,6 +16,7 @@ import 'package:daftary/main.dart';
 import 'package:daftary/core/error/failure.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:fpdart/fpdart.dart';
+import 'package:daftary/features/transactions/domain/services/running_balance.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
 import 'package:uuid/uuid.dart';
@@ -95,6 +96,15 @@ void main() {
     return result.valueOrFail.net!.minorUnits;
   }
 
+  /// The occasion money between the user and [personId], shown apart from
+  /// the loan balance (022 Q1). 0 when there is none.
+  Future<int> socialOf(String personId) async {
+    final history = (await transactions().getPersonHistory(
+      personId,
+    )).valueOrFail;
+    return socialNets(history).fold<int>(0, (sum, net) => sum + net.minorUnits);
+  }
+
   group('User Story 1 — create an occasion and record participants', () {
     testWidgets('four contributions produce the right total received', (
       _,
@@ -143,7 +153,7 @@ void main() {
 
   group('User Story 2 — one row, two views', () {
     testWidgets('a contribution appears in the person\'s own history and '
-        'counts once toward their balance (FR-005/FR-009)', (_) async {
+        'is not part of their balance (FR-005, 022 Q1)', (_) async {
       final personId = await createPerson(unique('Ahmed'));
       final occasionId = await createOccasion(name: unique("Ahmed's Wedding"));
       final contribution = await contribute(
@@ -163,8 +173,7 @@ void main() {
       );
       expect(history.single.occasionId, occasionId);
       expect(history.single.kind, TransactionKind.occasionContribution);
-      // `received` is negative in the 001 formula (given − received).
-      expect(await balanceOf(personId), -200000);
+      expect(await balanceOf(personId), 0);
     });
 
     testWidgets('editing from the person side moves the occasion total, '
@@ -190,7 +199,7 @@ void main() {
         occasionId,
       )).valueOrFail;
       expect(detail.summary.totalReceived, Money.egp(220000));
-      expect(await balanceOf(personId), -220000);
+      expect(await balanceOf(personId), 0);
     });
 
     testWidgets('removing a contribution clears it from both views', (_) async {
@@ -322,7 +331,7 @@ void main() {
 
       expect(active.map((Occasion o) => o.id), isNot(contains(occasionId)));
       expect(withArchived.map((Occasion o) => o.id), contains(occasionId));
-      expect(await balanceOf(personId), -200000);
+      expect(await socialOf(personId), -200000);
 
       await occasions().restoreOccasion(occasionId);
       final restored = (await occasions().getOccasionsList()).valueOrFail;
@@ -349,7 +358,7 @@ void main() {
       )).valueOrFail;
       expect(before.summary.participantCount, 5);
       for (final personId in personIds) {
-        expect(await balanceOf(personId), -100000);
+        expect(await socialOf(personId), -100000);
       }
 
       await occasions().deleteOccasion(occasionId);
@@ -364,10 +373,10 @@ void main() {
       expect(remaining, isEmpty);
       for (final personId in personIds) {
         expect(
-          await balanceOf(personId),
+          await socialOf(personId),
           0,
           reason:
-              'the cascade must actually move the balance, not just '
+              'the cascade must actually remove the money, not just '
               'hide the row from the occasion',
         );
         expect(
@@ -424,7 +433,7 @@ void main() {
       expect(detail.summary.totalReceived, Money.egp(50000));
       expect(detail.participants.single.countsTowardBalance, isFalse);
       expect(
-        await balanceOf(personId),
+        await socialOf(personId),
         0,
         reason: 'condolence money is not a reciprocal social debt',
       );
@@ -444,7 +453,7 @@ void main() {
         countsTowardBalance: true,
       );
 
-      expect(await balanceOf(personId), -50000);
+      expect(await socialOf(personId), -50000);
     });
 
     testWidgets('changing an occasion\'s type later never moves an existing '
@@ -456,7 +465,7 @@ void main() {
         personId: personId,
         minorUnits: 100000,
       );
-      expect(await balanceOf(personId), -100000);
+      expect(await socialOf(personId), -100000);
 
       await occasions().editOccasion(
         occasionId: occasionId,
@@ -466,7 +475,7 @@ void main() {
       );
 
       expect(
-        await balanceOf(personId),
+        await socialOf(personId),
         -100000,
         reason: 'an unrelated edit must never silently move a balance',
       );

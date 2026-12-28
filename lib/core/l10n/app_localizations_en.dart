@@ -502,6 +502,19 @@ class AppLocalizationsEn extends AppLocalizations {
       'Couldn\'t open it. Check that the app is installed.';
 
   @override
+  String personSocialYouGaveMore(String amount) {
+    return 'Occasion gifts: you gave $amount more';
+  }
+
+  @override
+  String personSocialTheyGaveMore(String amount) {
+    return 'Occasion gifts: they gave $amount more';
+  }
+
+  @override
+  String get personSocialEven => 'Occasion gifts: you\'re even';
+
+  @override
   String statementTitle(String name) {
     return 'Our account: $name';
   }
@@ -1888,11 +1901,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get occasionParticipantCountsTowardBalanceLabel =>
-      'Counts toward their balance';
+      'Expected to be returned';
 
   @override
   String get occasionParticipantCountsTowardBalanceHint =>
-      'Condolence money isn\'t expected to be paid back, so it stays out of the balance by default. Turn this on to count it like any other exchange.';
+      'Occasion money is never added to what someone owes you. When this is on, it shows on their page as a gift between you. It\'s off for condolences.';
 
   @override
   String get occasionParticipantSaveAction => 'Save participant';

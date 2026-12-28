@@ -13,17 +13,16 @@ void main() {
   MoneyTransaction row(
     Money amount,
     TransactionDirection direction, {
-    bool counts = true,
+    TransactionKind kind = TransactionKind.initialExchange,
   }) => MoneyTransaction(
     id: 't',
     idempotencyKey: 'k',
     personId: 'p1',
     amount: amount,
     direction: direction,
-    kind: TransactionKind.initialExchange,
+    kind: kind,
     date: now,
     createdAt: now,
-    countsTowardBalance: counts,
   );
 
   PersonBalance balance(Map<String, int> nets, ConversionContext context) =>
@@ -63,9 +62,13 @@ void main() {
     expect(result.resultingNet, const Money.egp(80000));
   });
 
-  test('a non-counting occasion row leaves the net unchanged', () {
+  test('an occasion row leaves the net unchanged', () {
     final result = impact(
-      row(const Money.egp(30000), TransactionDirection.received, counts: false),
+      row(
+        const Money.egp(30000),
+        TransactionDirection.received,
+        kind: TransactionKind.occasionContribution,
+      ),
       balance({'EGP': 50000}, ConversionContext.egpOnly),
     );
 

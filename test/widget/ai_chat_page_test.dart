@@ -64,7 +64,7 @@ void main() {
   final question = msg('q1', 'How much on food?');
   final answer = msg(
     'a1',
-    'You spent 3,500.00 EGP on food.',
+    'You spent 3,500 EGP on food.',
     sender: MessageSender.assistant,
   );
 
@@ -162,7 +162,7 @@ void main() {
     );
     await tester.pumpAndSettle();
     expect(find.byType(TypingIndicator), findsNothing);
-    expect(find.text('You spent 3,500.00 EGP on food.'), findsOneWidget);
+    expect(find.text('You spent 3,500 EGP on food.'), findsOneWidget);
     verify(() => ask('How much on food?', retryOfMessageId: null)).called(1);
   });
 
@@ -189,7 +189,7 @@ void main() {
 
     verify(() => ask('How much on food?', retryOfMessageId: 'f1')).called(1);
     expect(find.byType(AIFailureBanner), findsNothing);
-    expect(find.text('You spent 3,500.00 EGP on food.'), findsOneWidget);
+    expect(find.text('You spent 3,500 EGP on food.'), findsOneWidget);
   });
 
   testWidgets('an invalid key offers "Update API key", not retry', (
@@ -250,7 +250,7 @@ void main() {
           tester.view.physicalSize.width / tester.view.devicePixelRatio;
       final userX = tester.getCenter(find.text('How much on food?')).dx;
       final assistantX = tester
-          .getCenter(find.text('You spent 3,500.00 EGP on food.'))
+          .getCenter(find.text('You spent 3,500 EGP on food.'))
           .dx;
       expect(userX > width / 2, userOnRight);
       expect(assistantX > width / 2, !userOnRight);
@@ -302,7 +302,7 @@ void main() {
       ),
       findsOneWidget,
     );
-    expect(find.text('You spent 3,500.00 EGP on food.'), findsNothing);
+    expect(find.text('You spent 3,500 EGP on food.'), findsNothing);
   });
 
   // T079 — every icon-only action carries a localized tooltip (which is
@@ -354,7 +354,7 @@ void main() {
         lessThan(width / 2),
       );
       expect(
-        tester.getCenter(find.text('You spent 3,500.00 EGP on food.')).dx,
+        tester.getCenter(find.text('You spent 3,500 EGP on food.')).dx,
         greaterThan(width / 2),
       );
     });

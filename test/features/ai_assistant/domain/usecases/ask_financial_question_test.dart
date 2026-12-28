@@ -110,7 +110,7 @@ void main() {
         });
         ai
           ..enqueue(toolCalls([spend]))
-          ..enqueue(answer('You spent 3,500.00 EGP on Food this month.'));
+          ..enqueue(answer('You spent 3,500 EGP on Food this month.'));
 
         final result = await ask('  How much on food this month?  ');
 
@@ -139,7 +139,7 @@ void main() {
         expect(value.answer.sender, MessageSender.assistant);
         expect(
           value.answer.content,
-          'You spent 3,500.00 EGP on Food this month.',
+          'You spent 3,500 EGP on Food this month.',
         );
         expect(refs(value.answer.groundingRefsJson), [
           {

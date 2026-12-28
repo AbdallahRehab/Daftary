@@ -205,7 +205,7 @@ void main() {
       await tester.pumpWidget(tile(const Money.egp(1000)));
 
       expect(find.byType(CurrencyIndicatorChip), findsNothing);
-      expect(find.text('10.00 EGP'), findsOneWidget);
+      expect(find.text('10 EGP'), findsOneWidget);
     });
 
     testWidgets('a non-primary record shows its own currency chip and '
@@ -252,7 +252,7 @@ void main() {
     final amount = EgpFormatter(
       locale: 'ar',
     ).formatWithSymbol(const Money.egp(1000));
-    expect(amount, contains('EGP'));
+    expect(amount, contains('ج.م'));
     expect(find.text(l10n.directionReceived), findsOneWidget);
     expect(find.text(amount), findsOneWidget);
     expect(

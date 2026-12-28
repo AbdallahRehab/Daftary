@@ -165,7 +165,7 @@ void main() {
     final total = tester.widget<Text>(
       find.byKey(const ValueKey('savingsOverviewTotal')),
     );
-    expect(total.data, contains('7,500.00'));
+    expect(total.data, contains('7,500 '));
     expect(total.data, contains('EGP'));
     expect(find.byKey(SavingsOverviewSummaryCard.incompleteKey), findsNothing);
     expect(find.text(en.savingsOverviewNewGoalAction), findsOneWidget);
@@ -203,7 +203,7 @@ void main() {
     final total = tester.widget<Text>(
       find.byKey(const ValueKey('savingsOverviewTotal')),
     );
-    expect(total.data, contains('2,500.00'));
+    expect(total.data, contains('2,500 '));
   });
 
   testWidgets('FR-021: deleting a goal with history is blocked and offers '

@@ -65,7 +65,7 @@ void main() {
     expect(rows, hasLength(2));
     expect(rows.first.label, l10n.changeHistoryCreated);
     expect(rows.first.timestamp, DateTime(2025, 12, 31, 9));
-    expect(rows.first.fields.map((f) => f.value), contains('1,000.00 EGP'));
+    expect(rows.first.fields.map((f) => f.value), contains('1,000 EGP'));
   });
 
   test('with no audits there is just the Created row', () {
@@ -81,7 +81,7 @@ void main() {
     expect(rows[1].fields, hasLength(1));
     expect(
       rows[1].fields.single.value,
-      l10n.changeHistoryChange(l10n.amountLabel, '1,000.00 EGP', '800.00 EGP'),
+      l10n.changeHistoryChange(l10n.amountLabel, '1,000 EGP', '800 EGP'),
     );
     final all = rows.expand((r) => r.fields).map((f) => f.label);
     expect(all, isNot(contains(l10n.changeHistoryDirectionField)));
@@ -107,7 +107,7 @@ void main() {
 
     expect(
       rows[1].fields.single.value,
-      l10n.changeHistoryChange(l10n.amountLabel, '1,000.00 EGP', '900.00 EGP'),
+      l10n.changeHistoryChange(l10n.amountLabel, '1,000 EGP', '900 EGP'),
     );
   });
 

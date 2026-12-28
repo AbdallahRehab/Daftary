@@ -96,7 +96,7 @@ void main() {
       expect(find.byType(CalculatorResultCard), findsOneWidget);
       expect(find.text('Projected total'), findsOneWidget);
       expect(find.text('Total contributed'), findsOneWidget);
-      expect(find.text('120,000.00 EGP'), findsOneWidget);
+      expect(find.text('120,000 EGP'), findsOneWidget);
       expect(
         find.byKey(CalculatorResultCard.illustrativeNoteKey),
         findsOneWidget,

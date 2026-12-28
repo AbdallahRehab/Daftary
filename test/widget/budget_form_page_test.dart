@@ -161,9 +161,9 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    expect(find.text('7,000.00 EGP'), findsOneWidget);
+    expect(find.text('7,000 EGP'), findsOneWidget);
     expect(
-      find.text('Planned spending exceeds expected income by 2,000.00 EGP'),
+      find.text('Planned spending exceeds expected income by 2,000 EGP'),
       findsOneWidget,
     );
     expect(find.text('You can still save this budget.'), findsOneWidget);

@@ -173,8 +173,8 @@ void main() {
         expect(find.text(theirs), findsOneWidget);
         expect(find.text(keepMine), findsOneWidget);
         expect(find.text('my note'), findsOneWidget);
-        expect(find.textContaining('1,234.00'), findsOneWidget);
-        expect(find.textContaining('9,999.00'), findsOneWidget);
+        expect(find.textContaining('1,234 '), findsOneWidget);
+        expect(find.textContaining('9,999 '), findsOneWidget);
 
         // Mine is at the reading start: left in LTR, right in RTL.
         final mineX = tester.getCenter(find.text(mine)).dx;

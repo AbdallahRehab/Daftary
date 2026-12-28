@@ -61,7 +61,7 @@ void main() {
     // 1 USD = 48.50 EGP
     final usdToEgp = rate(Currency.usd, Currency.egp, 48500000);
 
-    test('100.00 USD at 48.50 -> 4,850.00 EGP', () {
+    test('100 USD at 48.50 -> 4,850 EGP', () {
       final value = convertedValue(
         convert(usd(10000), Currency.egp, [usdToEgp]),
       );

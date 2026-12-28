@@ -175,7 +175,7 @@ void main() {
     expect(find.text(l10n.finEduCalcErrorAmountPositive), findsNothing);
     expect(find.byType(CalculatorResultCard), findsOneWidget);
     expect(find.text(l10n.finEduCalcResultFutureValue), findsOneWidget);
-    expect(find.text('120,000.00 EGP'), findsOneWidget);
+    expect(find.text('120,000 EGP'), findsOneWidget);
     expect(
       find.byKey(CalculatorResultCard.illustrativeNoteKey),
       findsOneWidget,

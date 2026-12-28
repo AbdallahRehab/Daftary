@@ -143,7 +143,7 @@ void main() {
     await settle(tester);
 
     expect(find.byType(TransactionListTile), findsOneWidget);
-    expect(find.text('Ahmed owes you 500.00 EGP'), findsOneWidget);
+    expect(find.text('Ahmed owes you 500 EGP'), findsOneWidget);
 
     // Another device of the same account records a second transaction.
     h.remote.seedServerRow(
@@ -153,7 +153,7 @@ void main() {
     await drive(tester, () => h.engine.runCycle().then((_) {}));
 
     expect(find.byType(TransactionListTile), findsNWidgets(2));
-    expect(find.text('Ahmed owes you 750.00 EGP'), findsOneWidget);
+    expect(find.text('Ahmed owes you 750 EGP'), findsOneWidget);
     expect(find.byType(ConflictBadge), findsNothing);
     await dispose(tester);
   });

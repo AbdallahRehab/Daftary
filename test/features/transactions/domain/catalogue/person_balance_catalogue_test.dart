@@ -16,7 +16,7 @@ void main() {
   tearDown(() => env.close());
 
   group('CHK011 received in USD at 1 USD = 48.50 EGP', () {
-    test('100.00 USD received => you owe 4,850.00 EGP (-485000)', () async {
+    test('100 USD received => you owe 4,850 EGP (-485000)', () async {
       await env.setRate(Currency.usd, 48.5);
       await env.receive('ahmed', 10000, currency: Currency.usd);
 
@@ -58,7 +58,7 @@ void main() {
   });
 
   group('CHK013 gave 2,000.00 and received 500.00', () {
-    test('Mona owes you 1,500.00 EGP (+150000)', () async {
+    test('Mona owes you 1,500 EGP (+150000)', () async {
       await env.seedChk013();
 
       final balance = unwrapOrThrow(
@@ -70,7 +70,7 @@ void main() {
   });
 
   group('CHK014 received 2,000.00 and gave 500.00', () {
-    test('you owe Ahmed 1,500.00 EGP (-150000), not the reverse', () async {
+    test('you owe Ahmed 1,500 EGP (-150000), not the reverse', () async {
       await env.seedChk014();
 
       final balance = unwrapOrThrow(
@@ -200,7 +200,7 @@ void main() {
 
   group('CHK032 original row deleted after a repayment', () {
     test('gave 1,000.00, repaid 400.00, delete the original => you owe '
-        'Ahmed 400.00 EGP (-40000): the repayment stays', () async {
+        'Ahmed 400 EGP (-40000): the repayment stays', () async {
       final original = await env.give('ahmed', 100000);
       final repayment = unwrapOrThrow(await env.repay('ahmed', 40000));
       expect(repayment.direction, TransactionDirection.received);
@@ -280,7 +280,7 @@ void main() {
   });
 
   group('TS-BAL-11 CHK020 rate change re-values a USD balance', () {
-    test('100.00 USD given: 4,850.00 EGP at 48.50, then 5,000.00 EGP at '
+    test('100 USD given: 4,850 EGP at 48.50, then 5,000 EGP at '
         '50.00 (⏸ Q2: pins current behaviour)', () async {
       await env.setRate(Currency.usd, 48.5);
       await env.give('sara', 10000, currency: Currency.usd);

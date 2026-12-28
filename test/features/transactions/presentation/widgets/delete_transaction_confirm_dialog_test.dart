@@ -63,7 +63,7 @@ void main() {
       find.textContaining('1 repayment was recorded after this one'),
       findsOneWidget,
     );
-    expect(find.textContaining('You owe Ahmed 400.00'), findsOneWidget);
+    expect(find.textContaining('You owe Ahmed 400 EGP'), findsOneWidget);
     // The original message is still there; the warning only adds to it.
     expect(
       find.textContaining("It will be removed from this person's history"),
@@ -82,7 +82,7 @@ void main() {
       find.textContaining('3 repayments were recorded after this one'),
       findsOneWidget,
     );
-    expect(find.textContaining('Ahmed owes you 250.00'), findsOneWidget);
+    expect(find.textContaining('Ahmed owes you 250 EGP'), findsOneWidget);
   });
 
   testWidgets('an unknown resulting balance still warns', (tester) async {

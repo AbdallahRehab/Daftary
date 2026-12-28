@@ -128,8 +128,8 @@ void main() {
           find.text(
             l10n.changeHistoryChange(
               l10n.amountLabel,
-              '300.00 EGP',
-              '450.00 EGP',
+              '300 EGP',
+              '450 EGP',
             ),
           ),
           findsOneWidget,

@@ -81,13 +81,6 @@ void main() {
           expect(current.format(Money.egp(minor)), legacy.format(minor));
         });
 
-        test('formatWithSymbol($minor)', () {
-          expect(
-            current.formatWithSymbol(Money.egp(minor)),
-            legacy.formatWithSymbol(minor),
-          );
-        });
-
         test('parse(format($minor)) round-trips identically', () {
           final text = legacy.format(minor);
           final parsed = current.parse(text);
@@ -121,6 +114,35 @@ void main() {
 
   test('the amount list exercises at least 20 distinct values', () {
     expect(amounts.toSet().length, greaterThanOrEqualTo(20));
+  });
+
+  group('formatWithSymbol (024)', () {
+    String en(int minor) => EgpFormatter().formatWithSymbol(Money.egp(minor));
+    String ar(int minor) =>
+        EgpFormatter(locale: 'ar').formatWithSymbol(Money.egp(minor));
+
+    test('a whole amount has no zero fraction', () {
+      expect(en(170000), '1,700 EGP');
+      expect(en(0), '0 EGP');
+      expect(en(-100), '-1 EGP');
+    });
+
+    test('piastres are always shown in full', () {
+      expect(en(15050), '150.50 EGP');
+      expect(en(5), '0.05 EGP');
+    });
+
+    test('the pound is written ج.م in Arabic; other currencies keep their '
+        'code', () {
+      expect(ar(170000), '1,700 ج.م');
+      expect(ar(15050), '150.50 ج.م');
+      expect(
+        EgpFormatter(
+          locale: 'ar',
+        ).formatWithSymbol(const Money.fromMinorUnits(10000, Currency.usd)),
+        '100 USD',
+      );
+    });
   });
 
   group('CurrencyFormatter for a non-EGP currency', () {
@@ -197,8 +219,6 @@ class _LegacyEgpFormatter {
     final majorText = NumeralParser.toWesternDigits(_majorFormat.format(major));
     return '$sign$majorText.${minor.toString().padLeft(2, '0')}';
   }
-
-  String formatWithSymbol(int minorUnits) => '${format(minorUnits)} EGP';
 
   int parse(String input) {
     final trimmed = input.trim();

@@ -146,11 +146,11 @@ void main() {
     await pump(tester, detail);
 
     expect(
-      find.text(en.savingsWhatIfCurrentRemaining('65,000.00 EGP')),
+      find.text(en.savingsWhatIfCurrentRemaining('65,000 EGP')),
       findsOneWidget,
     );
     expect(
-      find.text(en.savingsWhatIfCurrentMonthly('5,000.00 EGP')),
+      find.text(en.savingsWhatIfCurrentMonthly('5,000 EGP')),
       findsOneWidget,
     );
     expect(find.text(en.savingsWhatIfPreviewNotice), findsOneWidget);
@@ -161,7 +161,7 @@ void main() {
     expect(
       find.text(
         en.savingsWhatIfResultByMonthly(
-          '6,000.00 EGP',
+          '6,000 EGP',
           '11 months',
           date(DateTime(2027, 8, 15)),
         ),
@@ -173,7 +173,7 @@ void main() {
       findsOneWidget,
     );
     expect(
-      find.text(en.savingsWhatIfApplyExplainMonthly('6,000.00 EGP')),
+      find.text(en.savingsWhatIfApplyExplainMonthly('6,000 EGP')),
       findsOneWidget,
     );
     verifyNoEdit();
@@ -197,15 +197,15 @@ void main() {
 
     final dateText = date(DateTime(2027, 7, 15));
     expect(
-      find.text(en.savingsWhatIfResultByDate(dateText, '6,500.00 EGP')),
+      find.text(en.savingsWhatIfResultByDate(dateText, '6,500 EGP')),
       findsOneWidget,
     );
     expect(
-      find.text(en.savingsWhatIfCompareMore('1,500.00 EGP')),
+      find.text(en.savingsWhatIfCompareMore('1,500 EGP')),
       findsOneWidget,
     );
     expect(
-      find.text(en.savingsWhatIfApplyExplainDate(dateText, '6,500.00 EGP')),
+      find.text(en.savingsWhatIfApplyExplainDate(dateText, '6,500 EGP')),
       findsOneWidget,
     );
     expect(cubit.state.mode, WhatIfMode.targetDate);

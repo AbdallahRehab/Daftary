@@ -175,7 +175,7 @@ void main() {
   });
 
   group('CHK066 USD contribution locks its conversion rate', () {
-    test('100.00 USD at 48.50 adds 485000; changing the rate to 50.00 does '
+    test('100 USD at 48.50 adds 485000; changing the rate to 50.00 does '
         'not change current', () async {
       await env.setRate(Currency.usd, 48.5);
       final goal = await env.goal();

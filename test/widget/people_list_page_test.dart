@@ -165,8 +165,8 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(tester.takeException(), isNull);
-      expect(find.text('25.00 USD'), findsOneWidget);
-      expect(find.text('10.00 EGP + 3.00 EUR'), findsOneWidget);
+      expect(find.text('25 USD'), findsOneWidget);
+      expect(find.text('10 EGP + 3 EUR'), findsOneWidget);
       expect(
         find.byKey(const Key('person_rate_needed_label')),
         findsNWidgets(2),
@@ -337,7 +337,7 @@ void main() {
     final amount = EgpFormatter(
       locale: 'ar',
     ).formatWithSymbol(const Money.egp(150000));
-    expect(amount, contains('EGP'));
+    expect(amount, contains('ج.م'));
     expect(find.text('Ahmed'), findsOneWidget);
     expect(find.text(l10n.filterTheyOweYou), findsWidgets);
     expect(find.text(amount), findsOneWidget);

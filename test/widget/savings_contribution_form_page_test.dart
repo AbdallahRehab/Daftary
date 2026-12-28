@@ -141,7 +141,7 @@ void main() {
 
     expect(find.text(en.savingsContributionFormWithdrawTitle), findsOneWidget);
     expect(
-      find.text(en.savingsWithdrawalAvailableHint('2,500.00 EGP')),
+      find.text(en.savingsWithdrawalAvailableHint('2,500 EGP')),
       findsOneWidget,
     );
   });

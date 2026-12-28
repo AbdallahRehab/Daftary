@@ -82,7 +82,7 @@ void main() {
     expect(rows[1].fields, hasLength(1));
     expect(
       rows[1].fields.single.value,
-      l10n.changeHistoryChange(l10n.amountLabel, '300.00 EGP', '450.00 EGP'),
+      l10n.changeHistoryChange(l10n.amountLabel, '300 EGP', '450 EGP'),
     );
   });
 
@@ -128,7 +128,7 @@ void main() {
       l10n.changeHistoryRestored,
     ]);
     final created = rows.first.fields.map((f) => f.value);
-    expect(created, contains('300.00 EGP'));
+    expect(created, contains('300 EGP'));
     expect(created, contains(l10n.financeTypeExpense));
     expect(created, contains('Food'));
     expect(created, contains('weekly'));
@@ -146,11 +146,11 @@ void main() {
 
     expect(
       rows[1].fields.single.value,
-      l10n.changeHistoryChange(l10n.amountLabel, '300.00 EGP', '400.00 EGP'),
+      l10n.changeHistoryChange(l10n.amountLabel, '300 EGP', '400 EGP'),
     );
     expect(
       rows[3].fields.single.value,
-      l10n.changeHistoryChange(l10n.amountLabel, '400.00 EGP', '450.00 EGP'),
+      l10n.changeHistoryChange(l10n.amountLabel, '400 EGP', '450 EGP'),
     );
   });
 

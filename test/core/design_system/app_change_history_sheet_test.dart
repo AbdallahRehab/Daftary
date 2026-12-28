@@ -18,7 +18,7 @@ void main() {
       label: 'Edited',
       timestamp: DateTime(2026, 2, 3),
       fields: const [
-        ChangeHistoryField(label: 'Amount (before)', value: '1000.00 EGP'),
+        ChangeHistoryField(label: 'Amount (before)', value: '1000 EGP'),
         ChangeHistoryField(label: 'Note', value: 'rent'),
       ],
     ),
@@ -67,7 +67,7 @@ void main() {
           final l10n = lookupAppLocalizations(locale);
 
           expect(find.text(l10n.changeHistoryTitle), findsOneWidget);
-          expect(find.text('1000.00 EGP'), findsOneWidget);
+          expect(find.text('1000 EGP'), findsOneWidget);
           expect(find.text('rent'), findsOneWidget);
           expect(find.text('Edited'), findsOneWidget);
           expect(find.bySemanticsLabel(RegExp('Edited')), findsWidgets);

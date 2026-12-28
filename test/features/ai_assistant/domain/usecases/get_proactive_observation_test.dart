@@ -53,7 +53,7 @@ ToolResult observation(String key) => ToolResult(
 void main() {
   const key1 = 'overallSpending:2026-07:2026-08:increase:25';
   const key2 = 'overallSpending:2026-08:2026-09:decrease:30';
-  const narration = 'Your spending rose 25% in August — 500.00 EGP more.';
+  const narration = 'Your spending rose 25% in August — 500 EGP more.';
 
   late AIAssistantHarness h;
   late FakeAIService ai;

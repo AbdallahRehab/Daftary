@@ -73,7 +73,7 @@ void main() {
     expect(rows[1].fields.single.label, isEmpty);
     expect(
       rows[1].fields.single.value,
-      l10n.changeHistoryChange(l10n.amountLabel, '1,000.00 EGP', '800.00 EGP'),
+      l10n.changeHistoryChange(l10n.amountLabel, '1,000 EGP', '800 EGP'),
     );
   });
 
@@ -84,7 +84,7 @@ void main() {
     ], current(note: 'rent'));
 
     final values = rows.first.fields.map((f) => f.value);
-    expect(values, contains('1,000.00 EGP'));
+    expect(values, contains('1,000 EGP'));
     expect(values, contains('rent'));
   });
 
@@ -97,11 +97,11 @@ void main() {
 
     expect(
       rows[1].fields.single.value,
-      l10n.changeHistoryChange(l10n.amountLabel, '1,000.00 EGP', '900.00 EGP'),
+      l10n.changeHistoryChange(l10n.amountLabel, '1,000 EGP', '900 EGP'),
     );
     expect(
       rows[2].fields.single.value,
-      l10n.changeHistoryChange(l10n.amountLabel, '900.00 EGP', '800.00 EGP'),
+      l10n.changeHistoryChange(l10n.amountLabel, '900 EGP', '800 EGP'),
     );
   });
 
@@ -116,7 +116,7 @@ void main() {
       fields.first.label,
       l10n.changeHistoryValueAtDeletion(l10n.amountLabel),
     );
-    expect(fields.first.value, '1,000.00 EGP');
+    expect(fields.first.value, '1,000 EGP');
     expect(fields.map((f) => f.label), isNot(contains(contains('Previous'))));
   });
 

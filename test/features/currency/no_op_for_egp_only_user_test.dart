@@ -331,9 +331,9 @@ void main() {
 
     final expected = {'ahmed': 110000, 'mona': -75025, 'karim': 0};
     final expectedText = {
-      'ahmed': '1,100.00 EGP',
+      'ahmed': '1,100 EGP',
       'mona': '-750.25 EGP',
-      'karim': '0.00 EGP',
+      'karim': '0 EGP',
     };
     final expectedStatus = {
       'ahmed': RelationshipStatus.theyOweYou,
@@ -386,7 +386,7 @@ void main() {
 
     expect(
       formatter.formatWithSymbol(overview.totalOwedToUser!),
-      '1,100.00 EGP',
+      '1,100 EGP',
     );
     expect(formatter.formatWithSymbol(overview.totalUserOwes!), '750.25 EGP');
   });
@@ -407,7 +407,7 @@ void main() {
     expect(summary.net, const Money.egp(720050));
 
     expect(formatter.formatWithSymbol(summary.totalIncome!), '12,500.50 EGP');
-    expect(formatter.formatWithSymbol(summary.totalExpense!), '5,300.00 EGP');
+    expect(formatter.formatWithSymbol(summary.totalExpense!), '5,300 EGP');
     expect(formatter.formatWithSymbol(summary.net!), '7,200.50 EGP');
   });
 
@@ -434,8 +434,8 @@ void main() {
     expect(expenses.items[0].shareOfPeriod, 400000 / 530000);
     expect(expenses.items[1].shareOfPeriod, 130000 / 530000);
     expect(expenses.items.map((i) => formatter.formatWithSymbol(i.total!)), [
-      '4,000.00 EGP',
-      '1,300.00 EGP',
+      '4,000 EGP',
+      '1,300 EGP',
     ]);
 
     final CategoryBreakdown income = (await getCategoryBreakdown(
@@ -451,7 +451,7 @@ void main() {
     expect(income.items[0].shareOfPeriod, 1000000 / 1250050);
     expect(income.items[1].shareOfPeriod, 250050 / 1250050);
     expect(income.items.map((i) => formatter.formatWithSymbol(i.total!)), [
-      '10,000.00 EGP',
+      '10,000 EGP',
       '2,500.50 EGP',
     ]);
   });

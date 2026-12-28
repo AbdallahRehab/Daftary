@@ -290,8 +290,8 @@ void main() {
       expect(find.text(en.homeUpcomingTitle), findsOneWidget);
       expect(find.text('New car'), findsOneWidget);
       expect(find.text('Trip'), findsOneWidget);
-      expect(find.text('2,500.00 EGP of 10,000.00 EGP'), findsOneWidget);
-      expect(find.text('500.00 USD of 10,000.00 USD'), findsOneWidget);
+      expect(find.text('2,500 EGP of 10,000 EGP'), findsOneWidget);
+      expect(find.text('500 USD of 10,000 USD'), findsOneWidget);
       expect(
         topOf(tester, find.text('New car')),
         lessThan(topOf(tester, find.text('Trip'))),

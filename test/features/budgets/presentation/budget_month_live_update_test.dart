@@ -97,12 +97,12 @@ void main() {
   testWidgets('an expense recorded elsewhere updates the open budget '
       'screen', (tester) async {
     await open(tester);
-    expect(find.text('0.00 EGP of 1,000.00 EGP'), findsOneWidget);
+    expect(find.text('0 EGP of 1,000 EGP'), findsOneWidget);
 
     await drive(tester, () => h.spend(groceries, 30000, DateTime(2026, 3, 4)));
 
-    expect(find.text('300.00 EGP of 1,000.00 EGP'), findsOneWidget);
-    expect(find.text('300.00 EGP'), findsOneWidget); // overall spent
+    expect(find.text('300 EGP of 1,000 EGP'), findsOneWidget);
+    expect(find.text('300 EGP'), findsOneWidget); // overall spent
     await dispose(tester);
   });
 
@@ -117,15 +117,15 @@ void main() {
     expect(find.byType(RateNeededBanner), findsOneWidget);
     // The rent row and the overall card are blocked; groceries is not.
     expect(find.byType(BudgetRateNeededBadge), findsNWidgets(2));
-    expect(find.text('0.00 EGP of 1,000.00 EGP'), findsOneWidget);
-    expect(find.text('5,000.00 EGP planned'), findsOneWidget);
+    expect(find.text('0 EGP of 1,000 EGP'), findsOneWidget);
+    expect(find.text('5,000 EGP planned'), findsOneWidget);
 
     await drive(tester, () => h.setRate(Currency.usd, 50));
 
     expect(find.byType(RateNeededBanner), findsNothing);
     expect(find.byType(BudgetRateNeededBadge), findsNothing);
     // 10.00 USD at 50 → 500.00 EGP against rent's 5,000.00 plan.
-    expect(find.text('500.00 EGP of 5,000.00 EGP'), findsOneWidget);
+    expect(find.text('500 EGP of 5,000 EGP'), findsOneWidget);
     await dispose(tester);
   });
 }

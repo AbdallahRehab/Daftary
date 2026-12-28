@@ -130,18 +130,18 @@ void main() {
       await tester.pumpWidget(wrap(const PersonDetailPage(personId: 'p1')));
       await tester.pumpAndSettle();
 
-      expect(find.text('Ahmed owes you 1,500.00 EGP'), findsOneWidget);
+      expect(find.text('Ahmed owes you 1,500 EGP'), findsOneWidget);
 
       final tiles = tester.widgetList<TransactionListTile>(
         find.byType(TransactionListTile),
       );
       expect(tiles.map((t) => t.transaction.id), ['t2', 't1']);
       expect(
-        find.text('After this, they owe you 1,500.00 EGP'),
+        find.text('After this, they owe you 1,500 EGP'),
         findsOneWidget,
       );
       expect(
-        find.text('After this, they owe you 2,000.00 EGP'),
+        find.text('After this, they owe you 2,000 EGP'),
         findsOneWidget,
       );
     },
@@ -190,7 +190,7 @@ void main() {
 
       expect(find.byKey(RateNeededBanner.rootKey), findsOneWidget);
       expect(find.textContaining('USD'), findsWidgets);
-      expect(find.text('Ahmed owes you 25.00 USD'), findsOneWidget);
+      expect(find.text('Ahmed owes you 25 USD'), findsOneWidget);
     },
   );
 
@@ -216,7 +216,7 @@ void main() {
     final amount = EgpFormatter(
       locale: 'ar',
     ).formatWithSymbol(const Money.egp(150000));
-    expect(amount, contains('EGP'));
+    expect(amount, contains('ج.م'));
     expect(
       find.text(l10n.personDetailTheyOweYou('Ahmed', amount)),
       findsOneWidget,

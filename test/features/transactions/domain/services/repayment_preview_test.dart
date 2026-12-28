@@ -55,7 +55,7 @@ void main() {
     expect(result.flips, isTrue);
   });
 
-  test('owes +1000000, repay 100.00 USD at 48.50 -> resulting +515000', () {
+  test('owes +1000000, repay 100 USD at 48.50 -> resulting +515000', () {
     final context = ConversionContext(
       primary: Currency.egp,
       rates: [rate(Currency.usd, Currency.egp, 48.5)],
@@ -72,7 +72,7 @@ void main() {
     expect(result.flips, isFalse);
   });
 
-  test('50.00 GBP with no rate is blocked and shows no number', () {
+  test('50 GBP with no rate is blocked and shows no number', () {
     final result = preview(1000000, Money.fromMinorUnits(5000, Currency.gbp));
 
     expect(result.blocked, isTrue);
@@ -108,7 +108,7 @@ void main() {
         context: context,
       );
 
-  test('rounds like the saved balance: owe 100.00 USD, repay 33.33 USD at '
+  test('rounds like the saved balance: owe 100 USD, repay 33.33 USD at '
       '48.50 -> 323350 (not 323349)', () {
     final context = ConversionContext(
       primary: Currency.egp,

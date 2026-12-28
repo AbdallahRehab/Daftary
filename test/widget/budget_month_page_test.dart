@@ -176,14 +176,14 @@ void main() {
     expect(find.byType(BudgetOverallSummaryCard), findsOneWidget);
     // Overall: planned 9,000, actual 9,600 → over by 600.
     expect(find.text('Over by'), findsOneWidget);
-    expect(find.text('600.00 EGP'), findsOneWidget);
+    expect(find.text('600 EGP'), findsOneWidget);
     // Overall badge + Entertainment's badge.
     expect(find.text('Over budget'), findsNWidgets(2));
     // Rent at exactly 100% is near-full, not over (US3 scenario 1).
     expect(find.text('100% used'), findsOneWidget);
     // Planned 9,000 exceeds the 5,000 expected income (FR-004).
     expect(
-      find.text('Planned spending exceeds expected income by 4,000.00 EGP'),
+      find.text('Planned spending exceeds expected income by 4,000 EGP'),
       findsOneWidget,
     );
 
@@ -269,16 +269,16 @@ void main() {
         find.byKey(const ValueKey('budgetLineRateNeeded-a1')),
         findsOneWidget,
       );
-      expect(find.text('2,000.00 EGP planned'), findsOneWidget);
+      expect(find.text('2,000 EGP planned'), findsOneWidget);
       expect(
         find.text('Spending needs an exchange rate for USD'),
         findsOneWidget,
       );
       // The other row is unaffected.
-      expect(find.text('3,500.00 EGP of 7,000.00 EGP'), findsOneWidget);
+      expect(find.text('3,500 EGP of 7,000 EGP'), findsOneWidget);
       expect(find.text('50% used'), findsOneWidget);
       // Overall: planned shows, spent/remaining are blocked.
-      expect(find.text('9,000.00 EGP'), findsOneWidget);
+      expect(find.text('9,000 EGP'), findsOneWidget);
       expect(
         find.byKey(const ValueKey('budgetOverallRateNeeded')),
         findsOneWidget,

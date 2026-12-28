@@ -55,7 +55,7 @@ void main() {
         findsOneWidget,
       );
 
-      expect(colorOf(tester, '5,000.00 EGP'), colors.positive);
+      expect(colorOf(tester, '5,000 EGP'), colors.positive);
       expect(colorOf(tester, '1,250.50 EGP'), colors.negative);
       expect(colorOf(tester, '3,749.50 EGP'), colors.positive);
     });
@@ -76,7 +76,7 @@ void main() {
     );
 
     expect(
-      colorOf(tester, '-200.00 EGP'),
+      colorOf(tester, '-200 EGP'),
       buildLightTheme().extension<AppFinanceColors>()!.negative,
     );
   });

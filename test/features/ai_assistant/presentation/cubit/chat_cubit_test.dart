@@ -78,7 +78,7 @@ void main() {
   final q1 = userMsg('q1', 'How much on food?');
   final a1 = answerMsg(
     'a1',
-    'You spent 3,500.00 EGP on food.',
+    'You spent 3,500 EGP on food.',
     grounding: '[{"toolName":"getCategorySpend","sourceUseCase":"X"}]',
   );
 
@@ -366,7 +366,7 @@ void main() {
         'merits', () async {
       when(() => clear()).thenAnswer((_) async => const Right(unit));
       final q2 = userMsg('q2', 'And transport?');
-      final a2 = answerMsg('a2', 'You spent 900.00 EGP on transport.');
+      final a2 = answerMsg('a2', 'You spent 900 EGP on transport.');
       stubAsk(
         'And transport?',
         () async => Right(AskFinancialQuestionResult(question: q2, answer: a2)),

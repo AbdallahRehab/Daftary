@@ -88,8 +88,8 @@ void main() {
 
         expect(find.text(contribution), findsOneWidget);
         expect(find.text(withdrawal), findsOneWidget);
-        expect(find.textContaining('1,000.00'), findsOneWidget);
-        expect(find.textContaining('1,200.00'), findsOneWidget);
+        expect(find.textContaining('1,000 '), findsOneWidget);
+        expect(find.textContaining('1,200 '), findsOneWidget);
         expect(find.text('salary'), findsOneWidget);
         expect(find.text(keepMine), findsOneWidget);
         expect(find.text(keepTheirs), findsOneWidget);
@@ -97,11 +97,11 @@ void main() {
         // Each version is announced as one unit, direction included, and
         // both choices are reachable by label.
         expect(
-          find.bySemanticsLabel(RegExp('1,000.00.*$contribution')),
+          find.bySemanticsLabel(RegExp('1,000 .*$contribution')),
           findsOneWidget,
         );
         expect(
-          find.bySemanticsLabel(RegExp('1,200.00.*$withdrawal')),
+          find.bySemanticsLabel(RegExp('1,200 .*$withdrawal')),
           findsOneWidget,
         );
         expect(find.bySemanticsLabel(keepMine), findsOneWidget);
@@ -143,8 +143,8 @@ void main() {
         ),
       ),
     );
-    expect(find.textContaining('500.00'), findsNWidgets(3));
-    expect(find.textContaining('700.00'), findsOneWidget);
+    expect(find.textContaining('500 EGP'), findsNWidgets(3));
+    expect(find.textContaining('700 EGP'), findsOneWidget);
   });
 
   testWidgets('a clear difference in the typed amount hides the goal amount', (

@@ -208,7 +208,7 @@ void main() {
 
     // The new goal's page replaces the form.
     expect(find.text('Emergency Fund'), findsWidgets);
-    expect(remaining('100,000.00 EGP'), findsOneWidget);
+    expect(remaining('100,000 EGP'), findsOneWidget);
     expect(find.textContaining('20 months'), findsWidgets);
 
     // 1.2 — with 35,000 already saved: 65,000 left, 13 months.
@@ -218,7 +218,7 @@ void main() {
     await enter(tester, 'savingsGoalStartingField', '35000');
     await enter(tester, 'savingsGoalMonthlyField', '5000');
     await submit(tester, 'savingsGoalSubmit');
-    expect(remaining('65,000.00 EGP'), findsOneWidget);
+    expect(remaining('65,000 EGP'), findsOneWidget);
     expect(find.textContaining('13 months'), findsWidgets);
 
     // 1.4 — a target date instead: the required monthly amount is shown.
@@ -229,7 +229,7 @@ void main() {
     );
     await open(tester, SavingsRoutes.goal(byDate.id));
     expect(find.byKey(const ValueKey('savingsRequiredLine')), findsOneWidget);
-    expect(find.textContaining('10,000.00 EGP a month'), findsOneWidget);
+    expect(find.textContaining('10,000 EGP a month'), findsOneWidget);
 
     // 1.5 — neither: saved, with the prompt to set a plan.
     final noPlan = await createGoal(name: 'No plan', target: 500000);
@@ -257,23 +257,23 @@ void main() {
     final l10n = await english();
     final goal = await createGoal(starting: 3500000, monthly: 500000);
     await open(tester, SavingsRoutes.goal(goal.id));
-    expect(saved('35,000.00 EGP'), findsOneWidget);
+    expect(saved('35,000 EGP'), findsOneWidget);
 
     // 2.1 — +5,000 → 40,000; remaining and estimate update.
     await logFromGoalPage(tester, '5000');
-    expect(saved('40,000.00 EGP'), findsOneWidget);
-    expect(remaining('60,000.00 EGP'), findsOneWidget);
+    expect(saved('40,000 EGP'), findsOneWidget);
+    expect(remaining('60,000 EGP'), findsOneWidget);
     expect(find.textContaining('12 months'), findsWidgets);
 
     // 2.2 — a one-off bonus.
     await logFromGoalPage(tester, '10000');
-    expect(saved('50,000.00 EGP'), findsOneWidget);
+    expect(saved('50,000 EGP'), findsOneWidget);
 
     // 2.3 — a withdrawal, shown distinctly in the history.
     await logFromGoalPage(tester, '3000', withdrawal: true);
-    expect(saved('47,000.00 EGP'), findsOneWidget);
+    expect(saved('47,000 EGP'), findsOneWidget);
     expect(find.text(l10n.savingsEntryWithdrawal), findsWidgets);
-    expect(find.text('−3,000.00 EGP'), findsOneWidget);
+    expect(find.text('−3,000 EGP'), findsOneWidget);
 
     // 2.4 — withdrawing more than the balance is blocked and explained.
     await tapVisible(
@@ -288,7 +288,7 @@ void main() {
     );
     await tester.pageBack();
     await tester.pumpAndSettle();
-    expect(saved('47,000.00 EGP'), findsOneWidget);
+    expect(saved('47,000 EGP'), findsOneWidget);
     expect((await detail(goal.id)).history, hasLength(4));
 
     // 2.5 — reaching the target: celebratory, not a warning.
@@ -308,7 +308,7 @@ void main() {
     );
     expect(edited.isRight(), isTrue);
     await tester.pumpAndSettle();
-    expect(saved('98,000.00 EGP'), findsOneWidget);
+    expect(saved('98,000 EGP'), findsOneWidget);
     // The achieved state reverses with the figures (US2 edge case).
     expect(find.byType(AchievedGoalBadge), findsNothing);
 
@@ -317,8 +317,8 @@ void main() {
       isTrue,
     );
     await tester.pumpAndSettle();
-    expect(saved('45,000.00 EGP'), findsOneWidget);
-    expect(remaining('55,000.00 EGP'), findsOneWidget);
+    expect(saved('45,000 EGP'), findsOneWidget);
+    expect(remaining('55,000 EGP'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 
@@ -376,7 +376,7 @@ void main() {
       tester,
       find.byKey(const ValueKey('savingsWhatIfCalculate')),
     );
-    expect(find.textContaining('6,500.00 EGP'), findsWidgets);
+    expect(find.textContaining('6,500 EGP'), findsWidgets);
     expect((await detail(goal.id)).goal.targetDate, isNull);
 
     // 3.3 — applying is the only thing that changes the goal.
@@ -425,7 +425,7 @@ void main() {
       tester
           .widget<Text>(find.byKey(const ValueKey('savingsOverviewTotal')))
           .data,
-      '15,000.00 EGP',
+      '15,000 EGP',
     );
 
     // 4.3 — a goal with history: blocked, archive offered instead.
@@ -558,12 +558,12 @@ void main() {
       findsOneWidget,
     );
     await submit(tester, 'savingsEntrySubmit');
-    expect(find.text('+100.00 USD'), findsOneWidget);
+    expect(find.text('+100 USD'), findsOneWidget);
     expect(
-      find.text(l10n.savingsEntryConvertedAmount('5,000.00 EGP')),
+      find.text(l10n.savingsEntryConvertedAmount('5,000 EGP')),
       findsOneWidget,
     );
-    expect(saved('5,000.00 EGP'), findsOneWidget);
+    expect(saved('5,000 EGP'), findsOneWidget);
 
     // 6.2 — remove the rate: another USD entry is blocked, naming USD.
     expect((await currency().removeExchangeRate('USD')).isRight(), isTrue);
@@ -604,7 +604,7 @@ void main() {
       tester
           .widget<Text>(find.byKey(const ValueKey('savingsOverviewTotal')))
           .data,
-      '5,000.00 EGP',
+      '5,000 EGP',
     );
 
     // 6.4 — editing shows no currency field, only the fixed-currency note.

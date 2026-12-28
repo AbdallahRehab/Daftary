@@ -21,8 +21,9 @@ String personStatementText({
 }) {
   final dates = AppDateFormatter(locale: locale);
   final amounts = EgpFormatter(locale: locale);
-  // Isolated so an amount or a date never reorders inside Arabic text.
-  String isolate(String text) => '\u2066$text\u2069';
+  // Isolated so an amount or a date never reorders inside Arabic text. Its
+  // own first letter sets the direction: `1,700 ج.م` reads right to left.
+  String isolate(String text) => '\u2068$text\u2069';
   String money(Money amount) =>
       isolate(amounts.formatWithSymbol(amount.abs()));
 

@@ -53,7 +53,7 @@ void main() {
   });
 
   group('CHK019 USD with no rate is blocked, never 1:1, never dropped', () {
-    test('Sara gave 100.00 USD: her balance names USD and the "they owe '
+    test('Sara gave 100 USD: her balance names USD and the "they owe '
         'you" total is blocked (null)', () async {
       await env.give('sara', 10000, currency: Currency.usd);
 
@@ -77,7 +77,7 @@ void main() {
   });
 
   group('CHK021 opposite directions with a missing rate', () {
-    test('gave 100.00 USD, received 1,000.00 EGP, no rate: Sara is in '
+    test('gave 100 USD, received 1,000 EGP, no rate: Sara is in '
         '"rate needed" only and both totals are blocked', () async {
       await env.give('sara', 10000, currency: Currency.usd);
       await env.receive('sara', 100000);

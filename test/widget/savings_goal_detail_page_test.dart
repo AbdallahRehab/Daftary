@@ -149,14 +149,14 @@ void main() {
       ),
     );
 
-    expect(find.text('+35,000.00 EGP'), findsOneWidget);
+    expect(find.text('+35,000 EGP'), findsOneWidget);
     expect(find.textContaining(en.savingsEntryStartingAmount), findsOneWidget);
-    expect(find.text('+100.00 USD'), findsOneWidget);
+    expect(find.text('+100 USD'), findsOneWidget);
     expect(
-      find.text(en.savingsEntryConvertedAmount('4,835.00 EGP')),
+      find.text(en.savingsEntryConvertedAmount('4,835 EGP')),
       findsOneWidget,
     );
-    expect(find.text('−3,000.00 EGP'), findsOneWidget);
+    expect(find.text('−3,000 EGP'), findsOneWidget);
     expect(find.text(en.savingsEntryWithdrawal), findsOneWidget);
     expect(find.text(en.savingsEntryContribution), findsNWidgets(2));
     expect(find.textContaining('Car repair'), findsOneWidget);

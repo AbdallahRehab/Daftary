@@ -90,7 +90,7 @@ void main() {
 
     await enter(tester, 'savingsGoalStartingField', '35000');
     expect(find.textContaining('13 months'), findsOneWidget);
-    expect(find.text('65,000.00 EGP'), findsOneWidget);
+    expect(find.text('65,000 EGP'), findsOneWidget);
   });
 
   testWidgets('a target date alone previews the required monthly amount '
@@ -101,7 +101,7 @@ void main() {
     await tester.pump();
 
     expect(find.byKey(const ValueKey('savingsRequiredLine')), findsOneWidget);
-    expect(find.textContaining('6,500.00 EGP a month'), findsOneWidget);
+    expect(find.textContaining('6,500 EGP a month'), findsOneWidget);
   });
 
   testWidgets('with neither a monthly contribution nor a target date the '

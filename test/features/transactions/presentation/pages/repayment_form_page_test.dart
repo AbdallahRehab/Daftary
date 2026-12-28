@@ -127,7 +127,7 @@ void main() {
     await pump(tester);
 
     expect(find.textContaining('Remaining:'), findsOneWidget);
-    expect(find.textContaining('1,000.00'), findsOneWidget);
+    expect(find.textContaining('1,000 EGP'), findsOneWidget);
   });
 
   testWidgets('400 against 1,000 previews 600 and saves without a dialog', (
@@ -137,7 +137,7 @@ void main() {
     await pump(tester);
 
     await enterAmount(tester, '400');
-    expect(find.textContaining('Ahmed owes you 600.00'), findsOneWidget);
+    expect(find.textContaining('Ahmed owes you 600 EGP'), findsOneWidget);
     await save(tester);
 
     expect(find.byType(AlertDialog), findsNothing);
@@ -153,7 +153,7 @@ void main() {
     await save(tester);
     await tester.pumpAndSettle();
     expect(find.byType(AlertDialog), findsOneWidget);
-    expect(find.text('You will owe Ahmed 500.00 EGP'), findsOneWidget);
+    expect(find.text('You will owe Ahmed 500 EGP'), findsOneWidget);
 
     // Buttons: >= 48dp and labelled for screen readers.
     for (final label in ['Cancel', 'Save']) {
@@ -199,7 +199,7 @@ void main() {
     await save(tester);
     await tester.pumpAndSettle();
 
-    expect(find.text('Ahmed will owe you 500.00 EGP'), findsOneWidget);
+    expect(find.text('Ahmed will owe you 500 EGP'), findsOneWidget);
     expectRecordCalls(0);
   });
 
@@ -221,7 +221,7 @@ void main() {
     );
   });
 
-  testWidgets('USD at 48.50 against 10,000.00 EGP previews 5,150.00', (
+  testWidgets('USD at 48.50 against 10,000 EGP previews 5,150.00', (
     tester,
   ) async {
     register(
@@ -238,7 +238,7 @@ void main() {
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 100));
 
-    expect(find.textContaining('5,150.00'), findsOneWidget);
+    expect(find.textContaining('5,150 EGP'), findsOneWidget);
   });
 
   testWidgets('GBP with no rate shows no number', (tester) async {
@@ -336,7 +336,7 @@ void main() {
 
     expect(calls, 2);
     expect(find.text("Couldn't load what's outstanding."), findsNothing);
-    expect(find.textContaining('50.00'), findsOneWidget);
+    expect(find.textContaining('50 EGP'), findsOneWidget);
     expect(
       tester.widget<FilledButton>(find.byType(FilledButton)).onPressed,
       isNotNull,
@@ -412,8 +412,8 @@ void main() {
       findsOneWidget,
     );
     expect(find.textContaining('Remaining:'), findsNothing);
-    expect(find.textContaining('1,000.00'), findsNothing);
-    expect(find.textContaining('300.00'), findsNothing);
+    expect(find.textContaining('1,000 EGP'), findsNothing);
+    expect(find.textContaining('300 EGP'), findsNothing);
     expect(
       tester.widget<FilledButton>(find.byType(FilledButton)).onPressed,
       isNotNull,

@@ -15,7 +15,8 @@ import 'numeral_parser.dart';
 /// what [parse] produces.
 class CurrencyFormatter {
   CurrencyFormatter({required this.currency, String locale = 'en'})
-    : _majorFormat = _formatFor(numeralLocaleFor(locale));
+    : _majorFormat = _formatFor(numeralLocaleFor(locale)),
+      _isArabic = locale.startsWith('ar');
 
   /// The currency [parse] produces amounts in.
   final Currency currency;
@@ -24,6 +25,7 @@ class CurrencyFormatter {
   static const int maxWholeDigits = 12;
 
   final NumberFormat _majorFormat;
+  final bool _isArabic;
 
   // `NumberFormat` construction does real locale-data lookup and pattern
   // parsing — not free. Formatters are routinely constructed fresh per
@@ -53,12 +55,20 @@ class CurrencyFormatter {
     return '$sign$majorText.${minor.toString().padLeft(fractionDigits, '0')}';
   }
 
-  /// Formats [money] with its ISO code as a suffix, e.g. `150.50 EGP`. The
-  /// code (not a symbol) is used so the placement reads identically under
-  /// RTL and LTR, and EGP output stays byte-identical to the pre-018
-  /// `EgpFormatter` (FR-015/SC-008).
-  String formatWithSymbol(Money money) =>
-      '${format(money)} ${money.currency.code}';
+  /// Formats [money] for reading, with its currency as a suffix, e.g.
+  /// `150.50 EGP`. A whole amount drops its zero fraction, and the pound is
+  /// written the way Egyptians write it in Arabic: `1,700 ج.م` (024). Every
+  /// other currency keeps its ISO code.
+  String formatWithSymbol(Money money) {
+    final perMajor = money.currency.minorUnitsPerMajor;
+    final text = format(money);
+    final isWhole = perMajor > 1 && money.minorUnits % perMajor == 0;
+    final amount = isWhole ? text.substring(0, text.indexOf('.')) : text;
+    final suffix = _isArabic && money.currency == Currency.egp
+        ? 'ج.م'
+        : money.currency.code;
+    return '$amount $suffix';
+  }
 
   /// Parses a decimal string (Western digits only — run input through
   /// `NumeralParser.toWesternDigits` first if it may contain Arabic-Indic

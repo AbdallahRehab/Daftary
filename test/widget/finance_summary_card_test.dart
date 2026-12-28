@@ -38,7 +38,7 @@ void main() {
     );
 
     expect(find.byKey(RateNeededBanner.rootKey), findsNothing);
-    expect(find.text('1,000.00 EGP'), findsOneWidget);
+    expect(find.text('1,000 EGP'), findsOneWidget);
     expect(find.text('974.50 EGP'), findsOneWidget);
   });
 
@@ -94,7 +94,7 @@ void main() {
 
     expect(find.byKey(RateNeededBanner.rootKey), findsOneWidget);
     expect(find.byType(LinearProgressIndicator), findsNothing);
-    expect(find.text('1,000.00 EGP'), findsOneWidget);
+    expect(find.text('1,000 EGP'), findsOneWidget);
     expect(find.text('—'), findsOneWidget);
   });
 }

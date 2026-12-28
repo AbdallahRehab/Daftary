@@ -105,8 +105,8 @@ void main() {
       await tester.pumpWidget(
         wrap(BudgetCategoryProgressRow(line: line(600000, 350000))),
       );
-      expect(find.text('3,500.00 EGP of 6,000.00 EGP'), findsOneWidget);
-      expect(find.text('2,500.00 EGP left'), findsOneWidget);
+      expect(find.text('3,500 EGP of 6,000 EGP'), findsOneWidget);
+      expect(find.text('2,500 EGP left'), findsOneWidget);
       expect(find.text('58% used'), findsOneWidget);
       expect(find.text('On track'), findsOneWidget);
     });
@@ -117,7 +117,7 @@ void main() {
       await tester.pumpWidget(
         wrap(BudgetCategoryProgressRow(line: line(200000, 250000))),
       );
-      expect(find.text('500.00 EGP over'), findsOneWidget);
+      expect(find.text('500 EGP over'), findsOneWidget);
       expect(find.text('Over budget'), findsOneWidget);
       expect(find.byIcon(Icons.error_outline), findsOneWidget);
     });
@@ -136,7 +136,7 @@ void main() {
         wrap(BudgetCategoryProgressRow(line: line(600000, 0))),
       );
       expect(find.text('0% used'), findsOneWidget);
-      expect(find.text('6,000.00 EGP left'), findsOneWidget);
+      expect(find.text('6,000 EGP left'), findsOneWidget);
     });
 
     testWidgets('renders in Arabic RTL and dark mode without overflow', (

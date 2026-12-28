@@ -22,7 +22,6 @@ import '../cubit/dashboard_state.dart';
 import '../cubit/load_status.dart';
 import '../widgets/bank_messages_home_card.dart';
 import '../widgets/finance_snapshot_card.dart';
-import '../widgets/insights_placeholder_card.dart';
 import '../widgets/overview_summary_card.dart';
 import '../widgets/placeholder_section_card.dart';
 import '../widgets/quick_action_row.dart';
@@ -31,8 +30,8 @@ import '../widgets/upcoming_placeholder_card.dart';
 import '../widgets/upcoming_savings_goals_card.dart';
 
 /// Home (012): the financial snapshot (balances + this month's finance),
-/// quick actions, the section entry points, the per-person balance lists,
-/// the Insights placeholder and the Upcoming section (011's savings goals
+/// quick actions, the section entry points, the per-person balance lists
+/// and the Upcoming section (011's savings goals
 /// with a target date, or its honest empty state) — in
 /// progressive-disclosure order. Relocated from the retired `OverviewPage`; still served at
 /// `/overview` (research.md Decision 5).
@@ -164,8 +163,6 @@ class HomeView extends StatelessWidget {
                 // the dashboard cubit is untouched.
                 BankMessagesHomeCard(onReturn: cubit.refresh),
                 const SizedBox(height: AppSpacing.lg),
-                const InsightsPlaceholderCard(),
-                const SizedBox(height: AppSpacing.sm),
                 // 011 FR-031 / 012 FR-010: real upcoming goals when any
                 // exist; otherwise the honest empty state, never a
                 // fabricated item.

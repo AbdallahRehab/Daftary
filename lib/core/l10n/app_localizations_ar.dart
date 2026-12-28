@@ -2562,13 +2562,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get homeSectionsTitle => 'الأقسام';
 
   @override
-  String get homeInsightsTitle => 'رؤى';
-
-  @override
-  String get homeInsightsPlaceholder =>
-      'ستظهر الرؤى هنا بعد إعداد المساعد الذكي.';
-
-  @override
   String get homeUpcomingTitle => 'القادم';
 
   @override

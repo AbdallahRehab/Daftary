@@ -7,7 +7,6 @@ import 'package:daftary/features/dashboard/presentation/cubit/dashboard_state.da
 import 'package:daftary/features/dashboard/presentation/cubit/load_status.dart';
 import 'package:daftary/features/dashboard/presentation/pages/home_page.dart';
 import 'package:daftary/features/dashboard/presentation/widgets/finance_snapshot_card.dart';
-import 'package:daftary/features/dashboard/presentation/widgets/insights_placeholder_card.dart';
 import 'package:daftary/features/dashboard/presentation/widgets/overview_summary_card.dart';
 import 'package:daftary/features/dashboard/presentation/widgets/quick_action_row.dart';
 import 'package:daftary/features/dashboard/presentation/widgets/snapshot_error_card.dart';
@@ -147,7 +146,6 @@ void main() {
         find.text('Mona'),
         find.text(en.overviewSectionYouOweThem),
         find.text('Karim'),
-        find.byType(InsightsPlaceholderCard),
         find.byType(UpcomingPlaceholderCard),
       ];
       for (var i = 1; i < order.length; i++) {
@@ -329,7 +327,7 @@ void main() {
       // Still the last section on Home.
       expect(
         topOf(tester, find.byType(UpcomingSavingsGoalsCard)),
-        greaterThan(topOf(tester, find.byType(InsightsPlaceholderCard))),
+        greaterThan(topOf(tester, find.byType(QuickActionRow))),
       );
     });
 
@@ -412,7 +410,6 @@ void main() {
       expect(find.byType(FinanceSnapshotCard), findsNothing);
       expect(find.text(en.homeFinanceLoadError), findsOneWidget);
       expect(find.byType(QuickActionRow), findsOneWidget);
-      expect(find.byType(InsightsPlaceholderCard), findsOneWidget);
       expect(find.byType(UpcomingPlaceholderCard), findsOneWidget);
 
       await tester.tap(
@@ -442,7 +439,6 @@ void main() {
       expect(find.byType(FinanceSnapshotCard), findsOneWidget);
       expect(find.text(en.homeOverviewLoadError), findsOneWidget);
       expect(find.byType(QuickActionRow), findsOneWidget);
-      expect(find.byType(InsightsPlaceholderCard), findsOneWidget);
       expect(find.byType(UpcomingPlaceholderCard), findsOneWidget);
 
       await tester.tap(

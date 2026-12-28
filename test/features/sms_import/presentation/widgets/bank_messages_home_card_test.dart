@@ -9,7 +9,7 @@ import 'package:daftary/features/dashboard/presentation/cubit/dashboard_state.da
 import 'package:daftary/features/dashboard/presentation/cubit/load_status.dart';
 import 'package:daftary/features/dashboard/presentation/pages/home_page.dart';
 import 'package:daftary/features/dashboard/presentation/widgets/bank_messages_home_card.dart';
-import 'package:daftary/features/dashboard/presentation/widgets/insights_placeholder_card.dart';
+import 'package:daftary/features/dashboard/presentation/widgets/upcoming_placeholder_card.dart';
 import 'package:daftary/features/finance/domain/entities/finance_history_filter.dart';
 import 'package:daftary/features/finance/domain/entities/finance_summary.dart';
 import 'package:daftary/features/sms_import/domain/entities/sms_import_settings.dart';
@@ -228,11 +228,11 @@ void main() {
       expect(card(), findsOneWidget);
       final person = tester.getTopLeft(find.text('Person A')).dy;
       final onboarding = tester.getTopLeft(card()).dy;
-      final insights = tester
-          .getTopLeft(find.byType(InsightsPlaceholderCard))
+      final upcoming = tester
+          .getTopLeft(find.byType(UpcomingPlaceholderCard))
           .dy;
       expect(person, lessThan(onboarding));
-      expect(onboarding, lessThan(insights));
+      expect(onboarding, lessThan(upcoming));
       verifyNever(() => dashboard.refresh());
       verifyNever(() => dashboard.load());
       expect(deps.permissions.requests, 0);

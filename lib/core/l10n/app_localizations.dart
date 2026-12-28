@@ -4610,18 +4610,6 @@ abstract class AppLocalizations {
   /// **'Sections'**
   String get homeSectionsTitle;
 
-  /// No description provided for @homeInsightsTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Insights'**
-  String get homeInsightsTitle;
-
-  /// No description provided for @homeInsightsPlaceholder.
-  ///
-  /// In en, this message translates to:
-  /// **'Insights will appear here once the AI Assistant is set up.'**
-  String get homeInsightsPlaceholder;
-
   /// No description provided for @homeUpcomingTitle.
   ///
   /// In en, this message translates to:

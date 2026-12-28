@@ -2575,13 +2575,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get homeSectionsTitle => 'Sections';
 
   @override
-  String get homeInsightsTitle => 'Insights';
-
-  @override
-  String get homeInsightsPlaceholder =>
-      'Insights will appear here once the AI Assistant is set up.';
-
-  @override
   String get homeUpcomingTitle => 'Upcoming';
 
   @override

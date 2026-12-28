@@ -8,7 +8,7 @@ import 'package:daftary/features/dashboard/presentation/cubit/dashboard_state.da
 import 'package:daftary/features/dashboard/presentation/cubit/load_status.dart';
 import 'package:daftary/features/dashboard/presentation/pages/home_page.dart';
 import 'package:daftary/features/dashboard/presentation/widgets/bank_messages_home_card.dart';
-import 'package:daftary/features/dashboard/presentation/widgets/insights_placeholder_card.dart';
+import 'package:daftary/features/dashboard/presentation/widgets/upcoming_placeholder_card.dart';
 import 'package:daftary/features/dashboard/presentation/widgets/overview_summary_card.dart';
 import 'package:daftary/features/finance/domain/entities/finance_history_filter.dart';
 import 'package:daftary/features/finance/domain/entities/finance_summary.dart';
@@ -282,14 +282,14 @@ void main() {
       final onboarding = top(
         find.byKey(const ValueKey('bank_messages_home_onboarding')),
       );
-      final insights = top(find.byType(InsightsPlaceholderCard));
+      final upcoming = top(find.byType(UpcomingPlaceholderCard));
 
       expect(summary, lessThan(quickAction));
       expect(summary, lessThan(count));
       expect(summary, lessThan(onboarding));
       expect(person, lessThan(count));
       expect(count, lessThan(onboarding));
-      expect(onboarding, lessThan(insights));
+      expect(onboarding, lessThan(upcoming));
       expect(find.textContaining('Secret Merchant'), findsNothing);
       verifyNever(() => dashboard.refresh());
       verifyNever(() => dashboard.load());

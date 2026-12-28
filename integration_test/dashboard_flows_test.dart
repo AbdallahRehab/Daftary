@@ -3,7 +3,6 @@ import 'package:daftary/core/l10n/app_localizations.dart';
 import 'package:daftary/core/money/egp_formatter.dart';
 import 'package:daftary/core/routing/app_router.dart';
 import 'package:daftary/features/dashboard/presentation/widgets/finance_snapshot_card.dart';
-import 'package:daftary/features/dashboard/presentation/widgets/insights_placeholder_card.dart';
 import 'package:daftary/features/dashboard/presentation/widgets/overview_summary_card.dart';
 import 'package:daftary/features/dashboard/presentation/widgets/quick_action_row.dart';
 import 'package:daftary/features/dashboard/presentation/widgets/upcoming_placeholder_card.dart';
@@ -96,8 +95,6 @@ void main() {
 
     await scrollTo(tester, find.byType(QuickActionRow));
     await scrollTo(tester, find.text(l10n.homeSectionsTitle));
-    await scrollTo(tester, find.byType(InsightsPlaceholderCard));
-    expect(find.text(l10n.homeInsightsPlaceholder), findsOneWidget);
     await scrollTo(tester, find.byType(UpcomingPlaceholderCard));
     expect(find.text(l10n.homeUpcomingPlaceholder), findsOneWidget);
   });

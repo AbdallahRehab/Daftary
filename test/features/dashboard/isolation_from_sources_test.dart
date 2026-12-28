@@ -22,6 +22,7 @@ import 'package:daftary/features/transactions/domain/entities/money_transaction.
 import 'package:daftary/features/transactions/domain/entities/overview_summary.dart';
 import 'package:daftary/features/transactions/domain/usecases/get_overview.dart';
 import 'package:daftary/features/transactions/domain/usecases/watch_overview.dart';
+import 'package:daftary/features/transactions/domain/usecases/watch_upcoming_repayments.dart';
 import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -72,6 +73,7 @@ void main() {
       WatchFinanceSummary(finance, WatchConversionContext(currency), summary),
       WatchFinanceHistory(finance),
       WatchUpcomingSavingsGoals(savingsRepository(currency)),
+      WatchUpcomingRepayments(transactions),
     );
   }
 

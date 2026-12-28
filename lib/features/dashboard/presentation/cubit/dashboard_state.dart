@@ -3,6 +3,7 @@ import 'package:equatable/equatable.dart';
 import '../../../finance/domain/entities/finance_summary.dart';
 import '../../../savings/domain/entities/savings_overview.dart';
 import '../../../transactions/domain/entities/overview_summary.dart';
+import '../../../transactions/domain/entities/upcoming_repayment.dart';
 import 'load_status.dart';
 
 /// Immutable state for `DashboardCubit` (data-model.md "Entity:
@@ -23,6 +24,7 @@ class DashboardState extends Equatable {
     this.financeError,
     this.isCombinedEmpty = false,
     this.upcomingSavingsGoals = const [],
+    this.upcomingRepayments = const [],
   });
 
   final LoadStatus overviewStatus;
@@ -56,6 +58,10 @@ class DashboardState extends Equatable {
   /// honest empty state, never a fabricated item. Independent of both
   /// snapshot sides, so it never affects their status.
   final List<GoalOverviewLine> upcomingSavingsGoals;
+
+  /// Unpaid loans with a due date (024), soonest first. Empty while loading
+  /// and when the read failed, like [upcomingSavingsGoals].
+  final List<UpcomingRepayment> upcomingRepayments;
 
   /// Both sides still loading — the initial full-screen loading gate
   /// (FR-002).
@@ -100,6 +106,7 @@ class DashboardState extends Equatable {
     bool clearFinanceError = false,
     bool? isCombinedEmpty,
     List<GoalOverviewLine>? upcomingSavingsGoals,
+    List<UpcomingRepayment>? upcomingRepayments,
   }) {
     return DashboardState(
       overviewStatus: overviewStatus ?? this.overviewStatus,
@@ -118,6 +125,7 @@ class DashboardState extends Equatable {
           : (financeError ?? this.financeError),
       isCombinedEmpty: isCombinedEmpty ?? this.isCombinedEmpty,
       upcomingSavingsGoals: upcomingSavingsGoals ?? this.upcomingSavingsGoals,
+      upcomingRepayments: upcomingRepayments ?? this.upcomingRepayments,
     );
   }
 
@@ -131,5 +139,6 @@ class DashboardState extends Equatable {
     financeError,
     isCombinedEmpty,
     upcomingSavingsGoals,
+    upcomingRepayments,
   ];
 }

@@ -15,7 +15,10 @@ import 'package:daftary/features/savings/domain/entities/savings_goal.dart';
 import 'package:daftary/features/savings/domain/entities/savings_overview.dart';
 import 'package:daftary/features/savings/domain/usecases/watch_upcoming_savings_goals.dart';
 import 'package:daftary/features/transactions/domain/entities/overview_summary.dart';
+import 'package:daftary/features/transactions/domain/entities/money_transaction.dart';
+import 'package:daftary/features/transactions/domain/entities/upcoming_repayment.dart';
 import 'package:daftary/features/transactions/domain/usecases/watch_overview.dart';
+import 'package:daftary/features/transactions/domain/usecases/watch_upcoming_repayments.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:fpdart/fpdart.dart';
 import 'package:mocktail/mocktail.dart';
@@ -29,6 +32,9 @@ class MockWatchFinanceHistory extends Mock implements WatchFinanceHistory {}
 class MockWatchUpcomingSavingsGoals extends Mock
     implements WatchUpcomingSavingsGoals {}
 
+class MockWatchUpcomingRepayments extends Mock
+    implements WatchUpcomingRepayments {}
+
 /// Home's two aggregates are live subscriptions (012 + 021 FR-031) that
 /// succeed, fail and retry independently (FR-001–FR-005, FR-012).
 void main() {
@@ -36,6 +42,8 @@ void main() {
   late MockWatchFinanceSummary watchFinanceSummary;
   late MockWatchFinanceHistory watchFinanceHistory;
   late MockWatchUpcomingSavingsGoals watchUpcomingSavings;
+  late MockWatchUpcomingRepayments watchUpcomingRepayments;
+  late StreamController<Either<Failure, List<UpcomingRepayment>>> repayments;
   late StreamController<Either<Failure, List<GoalOverviewLine>>> savings;
   late StreamController<Either<Failure, OverviewSummary>> overview;
   late StreamController<Either<Failure, FinanceSummary>> finance;
@@ -104,6 +112,11 @@ void main() {
     history = StreamController.broadcast();
     watchUpcomingSavings = MockWatchUpcomingSavingsGoals();
     savings = StreamController.broadcast();
+    watchUpcomingRepayments = MockWatchUpcomingRepayments();
+    repayments = StreamController.broadcast();
+    when(
+      () => watchUpcomingRepayments(),
+    ).thenAnswer((_) => repayments.stream);
     when(
       () => watchUpcomingSavings(limit: any(named: 'limit')),
     ).thenAnswer((_) => savings.stream);
@@ -119,6 +132,7 @@ void main() {
     await finance.close();
     await history.close();
     await savings.close();
+    await repayments.close();
   });
 
   DashboardCubit buildCubit() => DashboardCubit(
@@ -126,6 +140,7 @@ void main() {
     watchFinanceSummary,
     watchFinanceHistory,
     watchUpcomingSavings,
+    watchUpcomingRepayments,
   );
 
   Future<void> pump() => Future<void>.delayed(Duration.zero);
@@ -135,6 +150,30 @@ void main() {
     expect(state.isFullyLoading, isTrue);
     expect(state.isAllSettled, isFalse);
     expect(state.isCombinedEmpty, isFalse);
+  });
+
+  test('upcoming repayments follow their stream, and a failed read empties '
+      'only that section', () async {
+    final cubit = buildCubit();
+    addTearDown(cubit.close);
+    await cubit.load();
+    final due = UpcomingRepayment(
+      transactionId: 't1',
+      personId: 'p1',
+      personName: 'Ahmed',
+      direction: TransactionDirection.given,
+      remaining: const Money.egp(50000),
+      dueDate: DateTime(2026, 11, 1),
+    );
+
+    repayments.add(Right([due]));
+    await pump();
+    expect(cubit.state.upcomingRepayments, [due]);
+
+    repayments.add(const Left(CacheFailure('x')));
+    await pump();
+    expect(cubit.state.upcomingRepayments, isEmpty);
+    expect(cubit.state.overviewStatus, LoadStatus.loading);
   });
 
   test('load() shows both aggregates once both have arrived', () async {

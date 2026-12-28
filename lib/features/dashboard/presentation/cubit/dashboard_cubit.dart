@@ -13,6 +13,7 @@ import '../../../finance/domain/usecases/watch_finance_summary.dart';
 import '../../../savings/domain/usecases/watch_upcoming_savings_goals.dart';
 import '../../../transactions/domain/entities/overview_summary.dart';
 import '../../../transactions/domain/usecases/watch_overview.dart';
+import '../../../transactions/domain/usecases/watch_upcoming_repayments.dart';
 import '../../domain/entities/dashboard_snapshot.dart';
 import 'dashboard_state.dart';
 import 'load_status.dart';
@@ -37,17 +38,20 @@ class DashboardCubit extends Cubit<DashboardState> {
     this._watchFinanceSummary,
     this._watchFinanceHistory,
     this._watchUpcomingSavingsGoals,
+    this._watchUpcomingRepayments,
   ) : super(const DashboardState());
 
   final WatchOverview _watchOverview;
   final WatchFinanceSummary _watchFinanceSummary;
   final WatchFinanceHistory _watchFinanceHistory;
   final WatchUpcomingSavingsGoals _watchUpcomingSavingsGoals;
+  final WatchUpcomingRepayments _watchUpcomingRepayments;
 
   StreamSubscription<void>? _overviewSubscription;
   StreamSubscription<void>? _financeSubscription;
   StreamSubscription<void>? _historySubscription;
   StreamSubscription<void>? _savingsSubscription;
+  StreamSubscription<void>? _repaymentsSubscription;
 
   /// Assumed until the existence check answers, and kept on a failed check:
   /// wrongly showing the first-run state would hide real data (FR-012).
@@ -60,6 +64,7 @@ class DashboardCubit extends Cubit<DashboardState> {
     _subscribeFinance();
     _subscribeHistory();
     _subscribeSavings();
+    _subscribeRepayments();
   }
 
   /// Pull to refresh: subscribes again without clearing what is shown.
@@ -68,6 +73,7 @@ class DashboardCubit extends Cubit<DashboardState> {
     _subscribeFinance();
     _subscribeHistory();
     _subscribeSavings();
+    _subscribeRepayments();
   }
 
   Future<void> retryOverview() async {
@@ -141,6 +147,25 @@ class DashboardCubit extends Cubit<DashboardState> {
     );
   }
 
+  /// The loans due to be paid back (024), under the same rule as the savings
+  /// goals: a failed read leaves the section empty, never Home broken.
+  void _subscribeRepayments() {
+    _repaymentsSubscription?.cancel();
+    _repaymentsSubscription = _watchUpcomingRepayments().listen(
+      (result) {
+        if (isClosed) return;
+        emit(
+          state.copyWith(
+            upcomingRepayments: result.getOrElse((_) => const []),
+          ),
+        );
+      },
+      onError: (Object _) {
+        if (!isClosed) emit(state.copyWith(upcomingRepayments: const []));
+      },
+    );
+  }
+
   void _emitCombined(DashboardState next) {
     emit(next.copyWith(isCombinedEmpty: _combinedEmpty(next)));
   }
@@ -200,6 +225,7 @@ class DashboardCubit extends Cubit<DashboardState> {
     _financeSubscription?.cancel();
     _historySubscription?.cancel();
     _savingsSubscription?.cancel();
+    _repaymentsSubscription?.cancel();
     return super.close();
   }
 }

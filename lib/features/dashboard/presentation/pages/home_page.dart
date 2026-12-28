@@ -26,6 +26,7 @@ import '../widgets/placeholder_section_card.dart';
 import '../widgets/quick_action_row.dart';
 import '../widgets/snapshot_error_card.dart';
 import '../widgets/upcoming_placeholder_card.dart';
+import '../widgets/upcoming_repayments_card.dart';
 import '../widgets/upcoming_savings_goals_card.dart';
 
 /// Home (012, reordered by 024): people first — what others owe the user and
@@ -161,13 +162,22 @@ class HomeView extends StatelessWidget {
                 // 011 FR-031 / 012 FR-010: real upcoming goals when any
                 // exist; otherwise the honest empty state, never a
                 // fabricated item.
+                if (state.upcomingRepayments.isNotEmpty) ...[
+                  UpcomingRepaymentsCard(
+                    repayments: state.upcomingRepayments,
+                    onOpenPerson: (personId) =>
+                        _openThenRefresh(context, '/people/$personId'),
+                  ),
+                  if (state.upcomingSavingsGoals.isNotEmpty)
+                    const SizedBox(height: AppSpacing.md),
+                ],
                 if (state.upcomingSavingsGoals.isNotEmpty)
                   UpcomingSavingsGoalsCard(
                     goals: state.upcomingSavingsGoals,
                     onOpenGoal: (goalId) =>
                         _openThenRefresh(context, SavingsRoutes.goal(goalId)),
                   )
-                else
+                else if (state.upcomingRepayments.isEmpty)
                   const UpcomingPlaceholderCard(),
                 const SizedBox(height: AppSpacing.lg),
                 _financeCard(context, l10n, state, cubit),

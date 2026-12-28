@@ -12,14 +12,14 @@ void main() {
     'en': (
       title: 'Upcoming',
       placeholder:
-          'Savings goals with a target date will appear here. Upcoming bills '
-          'will follow once reminders are available.',
+          'Loans with a payback date and savings goals with a target date '
+          'will appear here.',
     ),
     'ar': (
       title: 'القادم',
       placeholder:
-          'ستظهر هنا أهداف التوفير التي لها تاريخ مستهدف، وستتبعها الفواتير '
-          'القادمة بعد توفر التذكيرات.',
+          'السلف اللي ليها ميعاد سداد وأهداف التوفير اللي ليها تاريخ هتظهر '
+          'هنا.',
     ),
   };
 

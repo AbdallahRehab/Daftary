@@ -22,6 +22,7 @@ import 'package:daftary/features/sms_import/domain/entities/sms_import_enums.dar
 import 'package:daftary/features/sms_import/domain/usecases/ignore_import.dart';
 import 'package:daftary/features/transactions/data/repositories/transactions_repository_impl.dart';
 import 'package:daftary/features/transactions/domain/usecases/watch_overview.dart';
+import 'package:daftary/features/transactions/domain/usecases/watch_upcoming_repayments.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:fpdart/fpdart.dart';
 
@@ -121,6 +122,7 @@ void main() {
           const SystemAppClock(),
         ),
       ),
+      WatchUpcomingRepayments(transactions),
     );
   }
 

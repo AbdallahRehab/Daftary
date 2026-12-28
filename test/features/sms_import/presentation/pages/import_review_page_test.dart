@@ -9,7 +9,7 @@ import 'package:daftary/features/sms_import/domain/entities/sms_import_enums.dar
 import 'package:daftary/features/sms_import/domain/entities/sms_value_types.dart';
 import 'package:daftary/features/sms_import/presentation/pages/import_review_page.dart';
 import 'package:daftary/features/sms_import/presentation/widgets/bidi_text.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:fpdart/fpdart.dart';
 

@@ -6,7 +6,7 @@ import 'package:daftary/features/finance/domain/entities/finance_entry.dart';
 import 'package:daftary/features/finance/domain/entities/finance_entry_audit.dart';
 import 'package:daftary/features/finance/domain/entities/finance_entry_type.dart';
 import 'package:daftary/features/finance/presentation/mappers/finance_entry_audit_row_mapper.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/date_symbol_data_local.dart';
 

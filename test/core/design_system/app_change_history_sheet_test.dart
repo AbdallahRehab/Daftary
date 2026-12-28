@@ -6,7 +6,7 @@ import 'package:daftary/core/design_system/change_history/change_history_row.dar
 import 'package:daftary/core/design_system/tokens.dart';
 import 'package:daftary/core/error/failure.dart';
 import 'package:daftary/core/l10n/app_localizations.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:fpdart/fpdart.dart';

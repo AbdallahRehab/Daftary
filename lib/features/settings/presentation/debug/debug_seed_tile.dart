@@ -1,5 +1,5 @@
 import 'package:flutter/foundation.dart' hide Category;
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:fpdart/fpdart.dart' show Either;
 
 import '../../../../core/di/injection.dart';

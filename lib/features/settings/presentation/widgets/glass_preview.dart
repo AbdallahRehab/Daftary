@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/design_system/glass/app_glass_surface.dart';
 import '../../../../core/design_system/tokens.dart';

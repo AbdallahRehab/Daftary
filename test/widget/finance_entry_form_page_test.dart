@@ -13,7 +13,7 @@ import 'package:daftary/features/finance/presentation/cubit/finance_entry_form_c
 import 'package:daftary/features/finance/presentation/cubit/finance_entry_form_state.dart';
 import 'package:daftary/features/finance/presentation/widgets/category_picker_field.dart';
 import 'package:daftary/core/error/failure.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:fpdart/fpdart.dart';

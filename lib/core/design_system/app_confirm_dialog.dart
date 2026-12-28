@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// The app's single confirmation-dialog shape. Used everywhere an
 /// irreversible action needs an explicit user confirmation (e.g. deleting a

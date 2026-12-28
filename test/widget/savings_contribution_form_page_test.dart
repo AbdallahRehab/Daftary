@@ -11,7 +11,7 @@ import 'package:daftary/features/savings/domain/usecases/log_contribution.dart';
 import 'package:daftary/features/savings/domain/usecases/log_withdrawal.dart';
 import 'package:daftary/features/savings/presentation/cubit/contribution_form_cubit.dart';
 import 'package:daftary/features/savings/presentation/pages/contribution_form_page.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:fpdart/fpdart.dart';

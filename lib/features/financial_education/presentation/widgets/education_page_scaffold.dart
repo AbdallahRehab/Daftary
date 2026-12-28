@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/design_system/app_empty_view.dart';
 import '../../../../core/design_system/glass/app_glass_insets.dart';

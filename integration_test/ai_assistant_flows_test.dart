@@ -39,7 +39,7 @@ import 'package:daftary/features/transactions/domain/entities/money_transaction.
 import 'package:daftary/features/transactions/domain/repositories/transactions_repository.dart';
 import 'package:daftary/features/transactions/domain/usecases/get_overview.dart';
 import 'package:daftary/main.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:fpdart/fpdart.dart';
 import 'package:integration_test/integration_test.dart';

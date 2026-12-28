@@ -1,7 +1,7 @@
 import 'package:daftary/core/l10n/app_localizations.dart';
 import 'package:daftary/features/sms_import/domain/entities/sms_permission_status.dart';
 import 'package:daftary/features/sms_import/presentation/widgets/sms_permission_banner.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../../helpers/widget_harness.dart';

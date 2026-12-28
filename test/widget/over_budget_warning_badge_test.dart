@@ -3,7 +3,7 @@ import 'package:daftary/core/l10n/app_localizations.dart';
 import 'package:daftary/features/budgets/domain/entities/budget_category_line.dart';
 import 'package:daftary/features/budgets/presentation/widgets/budget_category_progress_row.dart';
 import 'package:daftary/features/budgets/presentation/widgets/over_budget_warning_badge.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 /// T039 — `OverBudgetWarningBadge` renders three visually distinct states

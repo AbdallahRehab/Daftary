@@ -19,7 +19,7 @@ import 'package:daftary/features/savings/domain/entities/savings_goal.dart';
 import 'package:daftary/features/savings/domain/entities/savings_overview.dart';
 import 'package:daftary/features/savings/presentation/savings_routes.dart';
 import 'package:daftary/features/transactions/domain/entities/overview_summary.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';

@@ -5,7 +5,7 @@ import 'package:daftary/features/dashboard/presentation/widgets/finance_snapshot
 import 'package:daftary/features/dashboard/presentation/widgets/snapshot_error_card.dart';
 import 'package:daftary/features/finance/domain/entities/finance_history_filter.dart';
 import 'package:daftary/features/finance/domain/entities/finance_summary.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {

@@ -15,7 +15,7 @@ import 'package:daftary/features/sms_import/presentation/pages/bank_messages_set
 import 'package:daftary/features/sms_import/presentation/pages/ignored_imports_page.dart';
 import 'package:daftary/features/sms_import/presentation/pages/import_review_page.dart';
 import 'package:daftary/features/sms_import/presentation/pages/muted_senders_page.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:fpdart/fpdart.dart';
 import 'package:mocktail/mocktail.dart';

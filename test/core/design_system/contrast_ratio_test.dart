@@ -1,7 +1,7 @@
 import 'dart:math' as math;
 
 import 'package:daftary/core/design_system/tokens.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 /// Standard WCAG 2.1 relative-luminance formula (data-model.md "WCAG 2.1 AA

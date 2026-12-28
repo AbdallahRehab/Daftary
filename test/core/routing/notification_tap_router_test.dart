@@ -6,7 +6,7 @@ import 'package:daftary/features/insights_notifications/domain/entities/composed
 import 'package:daftary/features/insights_notifications/domain/entities/notification_source_type.dart';
 import 'package:daftary/features/insights_notifications/domain/services/notification_scheduler.dart';
 import 'package:daftary/features/insights_notifications/domain/usecases/handle_notification_tap.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:mocktail/mocktail.dart';

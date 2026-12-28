@@ -1,8 +1,7 @@
 import 'dart:async';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:liquid_glass_widgets/liquid_glass_widgets.dart';
 
 import 'core/design_system/glass/app_glass_scope.dart';
@@ -123,15 +122,18 @@ class DaftaryApp extends StatelessWidget {
                   scaffoldMessengerKey: appScaffoldMessengerKey,
                   localizationsDelegates: const [
                     AppLocalizations.delegate,
-                    GlobalMaterialLocalizations.delegate,
-                    GlobalWidgetsLocalizations.delegate,
-                    GlobalCupertinoLocalizations.delegate,
+                    ...GlobalMaterialLocalizations.delegates,
                   ],
                   supportedLocales: AppLocalizations.supportedLocales,
                   locale: startup.appearanceResolved
                       ? Locale(state.language.code)
                       : null,
                   localeResolutionCallback: _resolveLocale,
+                  // `liquid_glass_widgets` and `fl_chart` still read the
+                  // theme from Flutter's old Material library. The bridge
+                  // hands them ours; remove it once both have moved to
+                  // `material_ui`.
+                  //
                   // Only the glass components (and the Settings preview)
                   // depend on AppGlassScope, so a glass change rebuilds
                   // just them (research.md Decision 9).
@@ -144,14 +146,18 @@ class DaftaryApp extends StatelessWidget {
                         selector: (state) => state.glassAppearance,
                         builder: (context, appearance) => AppGlassScope(
                           style: toAppGlassStyle(appearance),
-                          child: AppStartupGate(
-                            // 015 research.md Decision 5: the single
-                            // app-wide lock gate, above the router's
-                            // Navigator so no route can bypass it.
-                            child: AppLockGate(
-                              observer: getIt<AppLifecycleObserver>(),
-                              lockScreenBuilder: (_) => const LockScreenPage(),
-                              child: child!,
+                          // ignore: deprecated_member_use
+                          child: MaterialUiCompatibilityBridge(
+                            child: AppStartupGate(
+                              // 015 research.md Decision 5: the single
+                              // app-wide lock gate, above the router's
+                              // Navigator so no route can bypass it.
+                              child: AppLockGate(
+                                observer: getIt<AppLifecycleObserver>(),
+                                lockScreenBuilder: (_) =>
+                                    const LockScreenPage(),
+                                child: child!,
+                              ),
                             ),
                           ),
                         ),

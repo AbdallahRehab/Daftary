@@ -12,7 +12,7 @@ import 'package:daftary/features/budgets/presentation/cubit/copy_budget_cubit.da
 import 'package:daftary/features/budgets/presentation/pages/budget_month_page.dart';
 import 'package:daftary/features/budgets/presentation/widgets/budget_rate_needed_badge.dart';
 import 'package:daftary/features/currency/presentation/widgets/rate_needed_banner.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../helpers/budgets_harness.dart';

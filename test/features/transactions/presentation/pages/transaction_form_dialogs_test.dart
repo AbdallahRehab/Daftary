@@ -11,7 +11,7 @@ import 'package:daftary/features/transactions/domain/usecases/add_transaction.da
 import 'package:daftary/features/transactions/domain/usecases/edit_transaction.dart';
 import 'package:daftary/features/transactions/presentation/cubit/transaction_form_cubit.dart';
 import 'package:daftary/features/transactions/presentation/pages/transaction_form_page.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:fpdart/fpdart.dart';
 import 'package:mocktail/mocktail.dart';

@@ -14,7 +14,7 @@ import 'package:daftary/features/app_lock/domain/usecases/verify_biometric.dart'
 import 'package:daftary/features/app_lock/domain/usecases/verify_pin.dart';
 import 'package:daftary/features/app_lock/presentation/cubit/lock_screen_cubit.dart';
 import 'package:daftary/features/app_lock/presentation/pages/lock_screen_page.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 

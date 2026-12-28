@@ -7,7 +7,7 @@ import 'package:daftary/features/sms_import/domain/entities/sms_permission_statu
 import 'package:daftary/features/sms_import/domain/entities/sms_value_types.dart';
 import 'package:daftary/features/sms_import/presentation/pages/bank_messages_page.dart';
 import 'package:daftary/features/sms_import/presentation/widgets/sms_import_labels.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:fpdart/fpdart.dart';
 

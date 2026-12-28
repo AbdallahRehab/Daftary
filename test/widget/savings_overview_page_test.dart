@@ -14,7 +14,7 @@ import 'package:daftary/features/savings/presentation/pages/archived_goals_page.
 import 'package:daftary/features/savings/presentation/pages/savings_overview_page.dart';
 import 'package:daftary/features/savings/presentation/savings_routes.dart';
 import 'package:daftary/features/savings/presentation/widgets/savings_overview_summary_card.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:fpdart/fpdart.dart';

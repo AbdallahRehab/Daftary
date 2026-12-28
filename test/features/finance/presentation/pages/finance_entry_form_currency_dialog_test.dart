@@ -15,7 +15,7 @@ import 'package:daftary/features/finance/domain/usecases/edit_finance_entry.dart
 import 'package:daftary/features/finance/domain/usecases/get_categories.dart';
 import 'package:daftary/features/finance/presentation/cubit/finance_entry_form_cubit.dart';
 import 'package:daftary/features/finance/presentation/pages/finance_entry_form_page.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:fpdart/fpdart.dart';
 import 'package:mocktail/mocktail.dart';

@@ -4,7 +4,7 @@ import 'package:daftary/core/design_system/glass/app_navigation_bar.dart';
 import 'package:daftary/core/design_system/glass/app_scaffold.dart';
 import 'package:daftary/core/design_system/glass/app_top_bar.dart';
 import 'package:daftary/core/design_system/tokens.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:liquid_glass_widgets/liquid_glass_widgets.dart';
 

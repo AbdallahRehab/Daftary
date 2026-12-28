@@ -6,7 +6,7 @@ import 'package:daftary/features/ocr/presentation/widgets/candidate_entry_card.d
 import 'package:daftary/core/design_system/confidence_indicator.dart';
 import 'package:daftary/features/people/domain/entities/person.dart';
 import 'package:daftary/features/transactions/domain/entities/money_transaction.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 /// T040 — the review screen's per-entry card (009 User Story 2).

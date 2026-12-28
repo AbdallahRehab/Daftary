@@ -13,7 +13,7 @@ import 'package:daftary/features/sms_import/presentation/cubit/learned_categorie
 import 'package:daftary/features/sms_import/presentation/pages/learned_categories_page.dart';
 import 'package:daftary/features/sms_import/presentation/widgets/bidi_text.dart';
 import 'package:flutter/semantics.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:fpdart/fpdart.dart';
 

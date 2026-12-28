@@ -4,7 +4,7 @@ import 'package:daftary/core/l10n/app_localizations.dart';
 import 'package:daftary/core/money/money.dart';
 import 'package:daftary/features/sms_import/presentation/widgets/duplicate_comparison_card.dart';
 import 'package:daftary/features/sms_import/presentation/widgets/probable_duplicate_sheet.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/semantics.dart';
 import 'package:flutter_test/flutter_test.dart';
 

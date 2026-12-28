@@ -32,7 +32,7 @@ import 'package:daftary/features/financial_education/presentation/pages/content_
 import 'package:daftary/features/financial_education/presentation/pages/doubling_time_calculator_page.dart';
 import 'package:daftary/features/financial_education/presentation/pages/savings_rate_calculator_page.dart';
 import 'package:daftary/features/financial_education/presentation/widgets/persistent_disclaimer_banner.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:fpdart/fpdart.dart' hide State;
 import 'package:go_router/go_router.dart';

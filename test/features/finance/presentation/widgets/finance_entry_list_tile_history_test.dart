@@ -11,7 +11,7 @@ import 'package:daftary/features/finance/domain/repositories/finance_repository.
 import 'package:daftary/features/finance/domain/usecases/watch_entry_audit_history.dart';
 import 'package:daftary/features/finance/presentation/widgets/finance_entry_change_history.dart';
 import 'package:daftary/features/finance/presentation/widgets/finance_entry_list_tile.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:fpdart/fpdart.dart';
 import 'package:mocktail/mocktail.dart';

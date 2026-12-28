@@ -5,7 +5,7 @@ import 'package:daftary/features/sms_import/presentation/widgets/bidi_text.dart'
 import 'package:daftary/features/sms_import/presentation/widgets/import_type_selector.dart';
 import 'package:daftary/features/sms_import/presentation/widgets/pending_import_card.dart';
 import 'package:daftary/features/sms_import/presentation/widgets/sms_import_labels.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'dart:ui' show Tristate;
 import 'package:flutter_test/flutter_test.dart';
 

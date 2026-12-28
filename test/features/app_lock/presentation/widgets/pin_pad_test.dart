@@ -2,7 +2,7 @@ import 'package:daftary/core/design_system/tokens.dart';
 import 'package:daftary/core/l10n/app_localizations.dart';
 import 'package:daftary/features/app_lock/presentation/widgets/lockout_countdown_banner.dart';
 import 'package:daftary/features/app_lock/presentation/widgets/pin_pad.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 /// T034/T054 — the PIN pad and the lockout countdown banner.

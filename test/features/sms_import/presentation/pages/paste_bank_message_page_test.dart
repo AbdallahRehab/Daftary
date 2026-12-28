@@ -14,7 +14,7 @@ import 'package:daftary/features/sms_import/presentation/cubit/paste_cubit.dart'
 import 'package:daftary/features/sms_import/presentation/pages/paste_bank_message_page.dart';
 import 'package:daftary/features/sms_import/presentation/routes.dart';
 import 'package:daftary/features/sms_import/presentation/shared_text_inbox.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:fpdart/fpdart.dart';

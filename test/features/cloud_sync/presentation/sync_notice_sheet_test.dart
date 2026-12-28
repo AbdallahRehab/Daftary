@@ -4,7 +4,7 @@ import 'package:daftary/features/cloud_sync/domain/usecases/set_sync_enabled.dar
 import 'package:daftary/features/cloud_sync/domain/usecases/watch_sync_status.dart';
 import 'package:daftary/features/cloud_sync/presentation/cubit/sync_notice_cubit.dart';
 import 'package:daftary/features/cloud_sync/presentation/widgets/sync_notice_sheet.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:fpdart/fpdart.dart';
 import 'package:go_router/go_router.dart';

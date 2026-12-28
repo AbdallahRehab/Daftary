@@ -11,7 +11,7 @@ import 'package:daftary/features/finance/domain/usecases/watch_categories.dart';
 import 'package:daftary/features/finance/presentation/cubit/category_management_cubit.dart';
 import 'package:daftary/features/finance/presentation/pages/category_management_page.dart';
 import 'package:daftary/features/finance/presentation/widgets/category_icon_registry.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:fpdart/fpdart.dart' hide State;
 import 'package:go_router/go_router.dart';

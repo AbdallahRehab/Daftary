@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// A large icon inside a soft tinted circular surface. Used where a single
 /// icon needs to feel like a considered illustration rather than a bare

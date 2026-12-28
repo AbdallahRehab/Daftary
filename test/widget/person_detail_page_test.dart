@@ -18,7 +18,7 @@ import 'package:daftary/features/transactions/presentation/cubit/person_detail_c
 import 'package:daftary/features/transactions/presentation/pages/person_detail_page.dart';
 import 'package:daftary/features/transactions/presentation/widgets/transaction_list_tile.dart';
 import 'package:daftary/features/currency/presentation/widgets/rate_needed_banner.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:fpdart/fpdart.dart';
 import 'package:mocktail/mocktail.dart';

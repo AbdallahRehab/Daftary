@@ -12,7 +12,7 @@ import 'package:daftary/features/currency/presentation/cubit/primary_currency_st
 import 'package:daftary/features/currency/presentation/pages/currency_settings_page.dart';
 import 'package:daftary/features/currency/presentation/pages/exchange_rate_form_page.dart';
 import 'package:daftary/features/currency/presentation/pages/exchange_rate_list_page.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';

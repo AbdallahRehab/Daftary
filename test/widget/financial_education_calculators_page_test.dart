@@ -21,7 +21,7 @@ import 'package:daftary/features/financial_education/presentation/pages/compound
 import 'package:daftary/features/financial_education/presentation/pages/doubling_time_calculator_page.dart';
 import 'package:daftary/features/financial_education/presentation/pages/savings_rate_calculator_page.dart';
 import 'package:daftary/features/financial_education/presentation/widgets/calculator_result_card.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 /// Widget coverage of the three calculator pages' result rendering and

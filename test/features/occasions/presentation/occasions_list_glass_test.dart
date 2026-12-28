@@ -10,7 +10,7 @@ import 'package:daftary/features/occasions/presentation/cubit/occasions_list_cub
 import 'package:daftary/features/occasions/presentation/cubit/occasions_list_state.dart';
 import 'package:daftary/features/occasions/presentation/pages/occasions_list_page.dart';
 import 'package:daftary/features/occasions/presentation/widgets/occasion_list_tile.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 

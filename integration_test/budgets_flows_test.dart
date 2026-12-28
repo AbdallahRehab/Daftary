@@ -18,7 +18,7 @@ import 'package:daftary/features/finance/domain/entities/finance_entry_type.dart
 import 'package:daftary/features/finance/domain/repositories/category_repository.dart';
 import 'package:daftary/features/finance/domain/repositories/finance_repository.dart';
 import 'package:daftary/main.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
 

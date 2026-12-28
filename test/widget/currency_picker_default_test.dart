@@ -21,7 +21,7 @@ import 'package:daftary/features/transactions/presentation/cubit/repayment_form_
 import 'package:daftary/features/transactions/presentation/cubit/transaction_form_cubit.dart';
 import 'package:daftary/features/transactions/presentation/pages/repayment_form_page.dart';
 import 'package:daftary/features/transactions/presentation/pages/transaction_form_page.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:fpdart/fpdart.dart';

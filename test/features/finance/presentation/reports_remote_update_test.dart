@@ -22,7 +22,7 @@ import 'package:daftary/features/finance/presentation/cubit/reports_cubit.dart';
 import 'package:daftary/features/finance/presentation/pages/reports_page.dart';
 import 'package:daftary/features/finance/presentation/widgets/category_breakdown_chart.dart';
 import 'package:daftary/features/finance/presentation/widgets/monthly_trend_chart.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 

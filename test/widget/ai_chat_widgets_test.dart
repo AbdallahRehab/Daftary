@@ -6,7 +6,7 @@ import 'package:daftary/features/ai_assistant/domain/entities/ai_message.dart';
 import 'package:daftary/features/ai_assistant/presentation/widgets/ai_failure_banner.dart';
 import 'package:daftary/features/ai_assistant/presentation/widgets/chat_bubble.dart';
 import 'package:daftary/features/ai_assistant/presentation/widgets/typing_indicator.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 /// T042/T067 (+ T079/T080/T081 checks): chat bubble direction-aware

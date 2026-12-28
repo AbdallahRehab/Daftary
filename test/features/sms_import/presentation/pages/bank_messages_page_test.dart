@@ -8,7 +8,7 @@ import 'package:daftary/features/sms_import/domain/entities/pending_sms_import.d
 import 'package:daftary/features/sms_import/domain/entities/sms_import_enums.dart';
 import 'package:daftary/features/sms_import/presentation/cubit/bank_messages_cubit.dart';
 import 'package:daftary/features/sms_import/presentation/pages/bank_messages_page.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:fpdart/fpdart.dart';
 

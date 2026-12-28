@@ -7,7 +7,7 @@ import 'package:daftary/features/startup/presentation/cubit/app_startup_cubit.da
 import 'package:daftary/features/startup/presentation/cubit/app_startup_state.dart';
 import 'package:daftary/features/startup/presentation/widgets/app_startup_gate.dart';
 import 'package:daftary/features/startup/presentation/widgets/splash_view.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';

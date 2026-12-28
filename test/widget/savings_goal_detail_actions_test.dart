@@ -10,7 +10,7 @@ import 'package:daftary/features/savings/domain/usecases/watch_goal_detail.dart'
 import 'package:daftary/features/savings/presentation/cubit/goal_detail_cubit.dart';
 import 'package:daftary/features/savings/presentation/cubit/savings_goal_actions_cubit.dart';
 import 'package:daftary/features/savings/presentation/pages/goal_detail_page.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:fpdart/fpdart.dart';

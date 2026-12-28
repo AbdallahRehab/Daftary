@@ -25,7 +25,7 @@ import 'package:daftary/features/data_privacy/presentation/cubit/export_cubit.da
 import 'package:daftary/features/data_privacy/presentation/cubit/export_state.dart';
 import 'package:daftary/features/data_privacy/presentation/pages/data_export_page.dart';
 import 'package:daftary/features/data_privacy/presentation/pages/delete_data_confirmation_page.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:liquid_glass_widgets/liquid_glass_widgets.dart';

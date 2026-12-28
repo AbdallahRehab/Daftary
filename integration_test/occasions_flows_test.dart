@@ -14,7 +14,7 @@ import 'package:daftary/features/transactions/domain/entities/person_balance.dar
 import 'package:daftary/features/transactions/domain/repositories/transactions_repository.dart';
 import 'package:daftary/main.dart';
 import 'package:daftary/core/error/failure.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:fpdart/fpdart.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';

@@ -2,7 +2,7 @@ import 'package:daftary/core/design_system/tokens.dart';
 import 'package:daftary/core/l10n/app_localizations.dart';
 import 'package:daftary/features/startup/presentation/widgets/splash_mark.dart';
 import 'package:daftary/features/startup/presentation/widgets/splash_view.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 /// 019 US1: the splash surface in both themes, both languages/directions,

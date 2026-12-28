@@ -9,7 +9,7 @@ import 'package:daftary/features/cloud_sync/domain/usecases/resolve_sync_conflic
 import 'package:daftary/features/cloud_sync/domain/usecases/watch_sync_conflicts.dart';
 import 'package:daftary/features/cloud_sync/presentation/cubit/sync_conflicts_cubit.dart';
 import 'package:daftary/features/cloud_sync/presentation/widgets/conflict_resolution_sheet.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';

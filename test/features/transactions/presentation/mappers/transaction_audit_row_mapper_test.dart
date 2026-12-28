@@ -5,7 +5,7 @@ import 'package:daftary/core/money/money.dart';
 import 'package:daftary/features/transactions/domain/entities/money_transaction.dart';
 import 'package:daftary/features/transactions/domain/entities/transaction_audit_entry.dart';
 import 'package:daftary/features/transactions/presentation/mappers/transaction_audit_row_mapper.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/date_symbol_data_local.dart';
 

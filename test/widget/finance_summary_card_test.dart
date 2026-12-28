@@ -7,7 +7,7 @@ import 'package:daftary/features/finance/domain/entities/finance_history_filter.
 import 'package:daftary/features/finance/domain/entities/finance_summary.dart';
 import 'package:daftary/features/finance/presentation/widgets/category_breakdown_bar.dart';
 import 'package:daftary/features/finance/presentation/widgets/finance_summary_card.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 /// 018 FR-009: a blocked total is replaced by the RateNeededBanner naming the

@@ -23,7 +23,7 @@ import 'package:daftary/features/transactions/domain/usecases/watch_person_histo
 import 'package:daftary/features/transactions/presentation/cubit/person_detail_cubit.dart';
 import 'package:daftary/features/transactions/presentation/pages/person_detail_page.dart';
 import 'package:daftary/features/transactions/presentation/widgets/transaction_list_tile.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../../../core/sync/fakes/server_rows.dart';

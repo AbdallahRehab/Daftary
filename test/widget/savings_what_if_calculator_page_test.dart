@@ -13,7 +13,7 @@ import 'package:daftary/features/savings/domain/usecases/edit_savings_goal.dart'
 import 'package:daftary/features/savings/domain/usecases/get_goal_detail.dart';
 import 'package:daftary/features/savings/presentation/cubit/what_if_cubit.dart';
 import 'package:daftary/features/savings/presentation/pages/what_if_calculator_page.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:fpdart/fpdart.dart';

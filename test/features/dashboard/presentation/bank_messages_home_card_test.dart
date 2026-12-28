@@ -16,7 +16,7 @@ import 'package:daftary/features/sms_import/domain/entities/sms_import_settings.
 import 'package:daftary/features/sms_import/domain/usecases/get_sms_capability.dart';
 import 'package:daftary/features/sms_import/presentation/cubit/bank_messages_home_cubit.dart';
 import 'package:daftary/features/transactions/domain/entities/overview_summary.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';

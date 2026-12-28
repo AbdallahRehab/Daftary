@@ -10,7 +10,7 @@ import 'package:daftary/features/people/domain/usecases/delete_person.dart';
 import 'package:daftary/features/people/domain/usecases/edit_person.dart';
 import 'package:daftary/features/people/presentation/cubit/person_form_cubit.dart';
 import 'package:daftary/features/people/presentation/pages/person_form_page.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:fpdart/fpdart.dart' hide State;
 import 'package:go_router/go_router.dart';

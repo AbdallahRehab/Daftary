@@ -6,7 +6,7 @@ import 'package:daftary/features/insights_notifications/presentation/cubit/notif
 import 'package:daftary/features/insights_notifications/presentation/cubit/notification_settings_state.dart';
 import 'package:daftary/features/insights_notifications/presentation/pages/notification_settings_page.dart';
 import 'package:daftary/features/insights_notifications/presentation/widgets/permission_denied_banner.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';

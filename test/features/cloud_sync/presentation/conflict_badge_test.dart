@@ -16,7 +16,7 @@ import 'package:daftary/features/finance/domain/entities/finance_entry_type.dart
 import 'package:daftary/features/finance/presentation/widgets/finance_entry_list_tile.dart';
 import 'package:daftary/features/transactions/domain/entities/money_transaction.dart';
 import 'package:daftary/features/transactions/presentation/widgets/transaction_list_tile.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:fpdart/fpdart.dart';

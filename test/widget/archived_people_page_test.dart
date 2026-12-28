@@ -7,7 +7,7 @@ import 'package:daftary/features/people/domain/usecases/restore_person.dart';
 import 'package:daftary/features/people/domain/usecases/watch_archived_people.dart';
 import 'package:daftary/features/people/presentation/cubit/archived_people_cubit.dart';
 import 'package:daftary/features/people/presentation/pages/archived_people_page.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:fpdart/fpdart.dart';
 import 'package:go_router/go_router.dart';

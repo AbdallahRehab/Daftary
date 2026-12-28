@@ -12,7 +12,7 @@ import 'package:daftary/features/occasions/presentation/widgets/participant_row.
 import 'package:daftary/features/occasions/presentation/widgets/settlement_status_badge.dart';
 import 'package:daftary/features/transactions/domain/entities/money_transaction.dart';
 import 'package:daftary/features/transactions/domain/entities/person_balance.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 /// T084 — the RTL/LTR and light/dark pass, written as assertions rather

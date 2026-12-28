@@ -4,7 +4,7 @@ import 'package:daftary/core/money/currency.dart';
 import 'package:daftary/features/budgets/domain/entities/budget_trend_point.dart';
 import 'package:daftary/features/budgets/presentation/widgets/budget_trend_chart.dart';
 import 'package:fl_chart/fl_chart.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {

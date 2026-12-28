@@ -10,7 +10,7 @@ import 'package:daftary/features/ocr/presentation/widgets/direction_default_togg
 import 'package:daftary/features/ocr/presentation/widgets/scan_failure_state.dart';
 import 'package:daftary/features/ocr/presentation/widgets/scan_processing_overlay.dart';
 import 'package:daftary/features/transactions/domain/entities/money_transaction.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 /// T070 — the RTL/LTR and light/dark pass for 009, written as assertions

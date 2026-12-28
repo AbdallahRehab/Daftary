@@ -2,7 +2,7 @@ import 'package:daftary/core/design_system/glass/app_glass_scope.dart';
 import 'package:daftary/core/design_system/glass/app_glass_style.dart';
 import 'package:daftary/core/design_system/glass/app_glass_tokens.dart';
 import 'package:daftary/core/design_system/tokens.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Glass ON at the Medium levels, as the app's default preference maps.
 const onStyle = AppGlassStyle(

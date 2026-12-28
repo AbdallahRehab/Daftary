@@ -37,6 +37,9 @@ dependencies:
 
   flutter_localizations:
     sdk: flutter
+  # Material and Cupertino moved out of the Flutter SDK in 3.50.
+  material_ui: ^1.6.0
+  cupertino_ui: ^1.1.1
   flutter_bloc: ^9.1.0
   # Held at the 2.x line (not ^3.0.0) because fl_chart (010) still
   # depends on equatable ^2.0.7 and uses `EquatableMixin`, which 3.0 removed.

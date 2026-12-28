@@ -11,7 +11,7 @@ import 'package:daftary/features/ai_assistant/domain/usecases/update_provider_cr
 import 'package:daftary/features/ai_assistant/presentation/cubit/ai_settings_cubit.dart';
 import 'package:daftary/features/ai_assistant/presentation/pages/ai_settings_page.dart';
 import 'package:daftary/features/ai_assistant/presentation/widgets/consent_disclosure_sheet.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:fpdart/fpdart.dart';

@@ -1,5 +1,5 @@
 import 'package:daftary/core/design_system/tokens.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 /// Custom rows (AppTypography) and Material components (textTheme) must

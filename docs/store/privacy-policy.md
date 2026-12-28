@@ -18,6 +18,12 @@
 
 مبنرفعش صور المناسبات، ولا صور الورق الممسوح، ولا نص رسايل البنك، ولا محادثات المساعد الذكي، ولا رقم القفل.
 
+**ملف النسخة الاحتياطية (اختياري).** بيتعمل على موبايلك ومقفول بباسورد إنت بتختاره. إنت اللي بتقرر تحفظه فين، ومبيوصلناش.
+
+**جهات الاتصال.** لو اخترت شخص من جهات الاتصال، بناخد اسمه ورقمه هو بس. مبنقراش القايمة.
+
+**تقرير المشاكل.** الأخطاء بتتسجل على موبايلك بس، من غير أسماء ولا مبالغ. مبتتبعتش إلا لو إنت بعتها.
+
 **رسايل البنك.** بتتقري على الموبايل بس، ولو إنت سمحت. النص بيتشفّر ويتمسح بعد ما تقرر.
 
 **مسح الورق.** التعرّف على الكلام بيحصل على الموبايل. مكتبة Google ML Kit بتبعت لجوجل بيانات تشخيص، زي نوع الجهاز وأداء المكتبة، مش صورك.
@@ -44,6 +50,12 @@
 - Your email, if you link one
 
 We do not upload occasion photos, scanned pages, bank message text, assistant conversations or your PIN.
+
+**Backup file (optional).** Made on your phone and locked with a password you choose. You decide where to keep it; we never receive it.
+
+**Contacts.** If you pick a person from your contacts, we get that person's name and number only. We do not read the list.
+
+**Problem report.** Errors are noted on your phone only, without names or amounts. They are sent only if you send them.
 
 **Bank messages.** Read on the phone only, and only if you allow it. The text is encrypted and deleted once you decide.
 

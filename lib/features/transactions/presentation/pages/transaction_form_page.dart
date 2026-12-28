@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../../../core/design_system/app_button.dart';
 import '../../../../core/design_system/app_confirm_dialog.dart';
@@ -21,6 +22,7 @@ import '../cubit/transaction_form_cubit.dart';
 import '../cubit/transaction_form_state.dart';
 import '../widgets/duplicate_warning_sheet.dart';
 import '../widgets/person_picker_field.dart';
+import 'split_bill_page.dart';
 
 /// Record (or edit) a money transaction: pick/inline-create a person,
 /// amount, direction, date, and an optional note (FR-004, and edit mode for
@@ -116,6 +118,24 @@ class _TransactionFormViewState extends State<_TransactionFormView> {
                 : l10n.transactionFormCreateTitle,
           ),
         ),
+        actions: [
+          // 024: a bill is paid for several people, so it is offered only
+          // while no person is chosen yet.
+          BlocSelector<TransactionFormCubit, TransactionFormState, bool>(
+            selector: (state) =>
+                !state.isEditMode &&
+                state.selectedPerson == null &&
+                state.direction == TransactionDirection.given,
+            builder: (context, offer) => offer
+                ? IconButton(
+                    icon: const Icon(Icons.call_split),
+                    tooltip: l10n.splitTitle,
+                    onPressed: () =>
+                        context.pushReplacement(SplitBillPage.location),
+                  )
+                : const SizedBox.shrink(),
+          ),
+        ],
       ),
       body: MultiBlocListener(
         listeners: [

@@ -34,6 +34,10 @@ import '../../features/financial_education/presentation/pages/doubling_time_calc
 import '../../features/financial_education/presentation/pages/savings_rate_calculator_page.dart';
 import '../../features/finance/presentation/pages/recurring_entries_page.dart';
 import '../../features/finance/presentation/pages/reports_page.dart';
+import '../../features/gameya/presentation/pages/gameya_detail_page.dart';
+import '../../features/gameya/presentation/pages/gameya_form_page.dart';
+import '../../features/gameya/presentation/pages/gameya_list_page.dart';
+import '../../features/transactions/presentation/pages/split_bill_page.dart';
 import '../../features/occasions/presentation/pages/archived_occasions_page.dart';
 import '../../features/occasions/presentation/pages/occasion_detail_page.dart';
 import '../../features/occasions/presentation/pages/occasion_form_page.dart';
@@ -146,6 +150,10 @@ final GoRouter appRouter = GoRouter(
               path: '/people/:id/edit',
               builder: (context, state) =>
                   PersonEditPage(personId: state.pathParameters['id']!),
+            ),
+            GoRoute(
+              path: SplitBillPage.location,
+              builder: (context, state) => const SplitBillPage(),
             ),
             GoRoute(
               path: '/transactions/new',
@@ -271,6 +279,19 @@ final GoRouter appRouter = GoRouter(
             GoRoute(
               path: '/finance/reports',
               builder: (context, state) => const ReportsPage(),
+            ),
+            GoRoute(
+              path: GameyaListPage.location,
+              builder: (context, state) => const GameyaListPage(),
+            ),
+            GoRoute(
+              path: GameyaListPage.newLocation,
+              builder: (context, state) => const GameyaFormPage(),
+            ),
+            GoRoute(
+              path: '/gameya/:id',
+              builder: (context, state) =>
+                  GameyaDetailPage(gameyaId: state.pathParameters['id']!),
             ),
             GoRoute(
               path: RecurringEntriesPage.location,

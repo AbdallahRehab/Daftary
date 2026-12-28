@@ -10,7 +10,7 @@ android
 
 ## Stack
 
-Flutter (Dart SDK ^3.10.0, pinned to Flutter 3.47.0 via fvm), Material 3, `flutter_bloc`/Cubit for state, `go_router` for navigation (`StatefulShellRoute`), `drift` (SQLite) for local persistence, `get_it` + `injectable` for DI, `flutter_localizations`/`intl` for i18n, `flutter_local_notifications` for on-device reminders. Existing codebase — not a stack decision for design work.
+Flutter (Dart SDK ^3.10.0, pinned to Flutter 3.50.3 via fvm), Material 3, `flutter_bloc`/Cubit for state, `go_router` for navigation (`StatefulShellRoute`), `drift` (SQLite) for local persistence, `get_it` + `injectable` for DI, `flutter_localizations`/`intl` for i18n, `flutter_local_notifications` for on-device reminders. Existing codebase — not a stack decision for design work.
 
 ## Users
 

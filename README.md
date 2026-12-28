@@ -7,7 +7,7 @@
 Track who owes you and who you owe, then manage your own income, budgets and savings, all in one notebook that works without internet.
 
 [![CI](https://github.com/AbdallahRehab/Daftary/actions/workflows/ci.yml/badge.svg)](https://github.com/AbdallahRehab/Daftary/actions/workflows/ci.yml)
-![Flutter](https://img.shields.io/badge/Flutter-3.47-02569B?logo=flutter&logoColor=white)
+![Flutter](https://img.shields.io/badge/Flutter-3.50-02569B?logo=flutter&logoColor=white)
 ![Dart](https://img.shields.io/badge/Dart-3.10-0175C2?logo=dart&logoColor=white)
 ![Architecture](https://img.shields.io/badge/Architecture-Clean%20%2B%20BLoC-6A1B9A)
 ![Database](https://img.shields.io/badge/Local%20DB-Drift%20(SQLite)-003B57?logo=sqlite&logoColor=white)
@@ -222,7 +222,7 @@ sequenceDiagram
 
 | Concern | Choice |
 |---|---|
-| UI | Flutter 3.47, Material 3, `liquid_glass_widgets`, `fl_chart` |
+| UI | Flutter 3.50, Material 3, `liquid_glass_widgets`, `fl_chart` |
 | State | `flutter_bloc` (Cubit), `equatable` |
 | Navigation | `go_router` (`StatefulShellRoute`) |
 | Persistence | `drift` + SQLite (schema v13, with tested migrations) |
@@ -293,7 +293,7 @@ fvm flutter test integration_test -d <device>
 
 ## Getting started
 
-**Requirements:** [FVM](https://fvm.app) (the project pins Flutter 3.47.0), Xcode and/or Android Studio.
+**Requirements:** [FVM](https://fvm.app) (the project pins Flutter 3.50.3), Xcode and/or Android Studio.
 
 ```sh
 git clone https://github.com/AbdallahRehab/Daftary.git

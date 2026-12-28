@@ -28,30 +28,20 @@ OnboardingContent onboardingContentFor(
 ) {
   final l10n = AppLocalizations.of(context)!;
   return switch (topic) {
-    OnboardingTopic.understandingMoney => OnboardingContent(
-      title: l10n.onboardingUnderstandingMoneyTitle,
-      description: l10n.onboardingUnderstandingMoneyDescription,
-      icon: Icons.insights_outlined,
-    ),
     OnboardingTopic.moneyBetweenPeople => OnboardingContent(
       title: l10n.onboardingMoneyBetweenPeopleTitle,
       description: l10n.onboardingMoneyBetweenPeopleDescription,
       icon: Icons.people_outline,
     ),
-    OnboardingTopic.socialOccasions => OnboardingContent(
-      title: l10n.onboardingSocialOccasionsTitle,
-      description: l10n.onboardingSocialOccasionsDescription,
-      icon: Icons.celebration_outlined,
-    ),
-    OnboardingTopic.scanningRecords => OnboardingContent(
-      title: l10n.onboardingScanningRecordsTitle,
-      description: l10n.onboardingScanningRecordsDescription,
-      icon: Icons.history_outlined,
-    ),
     OnboardingTopic.incomeExpense => OnboardingContent(
       title: l10n.onboardingIncomeExpenseTitle,
       description: l10n.onboardingIncomeExpenseDescription,
       icon: Icons.account_balance_wallet_outlined,
+    ),
+    OnboardingTopic.privateByDefault => OnboardingContent(
+      title: l10n.onboardingPrivateTitle,
+      description: l10n.onboardingPrivateDescription,
+      icon: Icons.lock_outline,
     ),
   };
 }

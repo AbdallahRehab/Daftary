@@ -10,7 +10,7 @@ import '../widgets/onboarding_controls.dart';
 import '../widgets/onboarding_progress_indicator.dart';
 import '../widgets/onboarding_screen_view.dart';
 
-/// The 5-screen onboarding sequence (FR-002), a `PageView.builder` over
+/// The onboarding sequence (FR-002), a `PageView.builder` over
 /// [OnboardingTopic.values] (research.md Decision 4). The current step
 /// index is held as local widget state via [PageController]/
 /// `onPageChanged` (research.md Decision 5 — not [OnboardingCubit] state).

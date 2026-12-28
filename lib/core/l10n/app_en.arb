@@ -244,6 +244,18 @@
   "balanceAfterSettled": "After this, you're settled",
   "statementShareAction": "Send statement",
   "statementShareFailed": "Couldn't open sharing. Try again.",
+  "statementPageTitle": "Statement",
+  "statementShareImageAction": "Send as picture",
+  "statementShareTextAction": "Send as text",
+  "statementEarlier": "{count, plural, =1{1 earlier entry not listed} other{{count} earlier entries not listed}}",
+  "@statementEarlier": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "statementMadeWith": "Made with Daftary",
   "personWhatsAppAction": "WhatsApp",
   "personCallAction": "Call",
   "personContactFailed": "Couldn't open it. Check that the app is installed.",
@@ -368,16 +380,12 @@
       }
     }
   },
-  "onboardingUnderstandingMoneyTitle": "Understand your money at a glance",
-  "onboardingUnderstandingMoneyDescription": "See who owes you, who you owe, and how things stand overall — all in one place.",
-  "onboardingMoneyBetweenPeopleTitle": "Track money between you and people",
-  "onboardingMoneyBetweenPeopleDescription": "Add someone, record what you gave or received, and Daftary keeps the running total for you.",
-  "onboardingSocialOccasionsTitle": "Keep social exchanges straight",
-  "onboardingSocialOccasionsDescription": "Lending a friend cash, splitting a gift, or covering someone at a gathering — record it with that person so nothing gets forgotten.",
-  "onboardingScanningRecordsTitle": "Look back whenever you need to",
-  "onboardingScanningRecordsDescription": "Every entry is saved with its date, so you can scan your full history with any person at any time.",
+  "onboardingMoneyBetweenPeopleTitle": "Who owes you, and who you owe",
+  "onboardingMoneyBetweenPeopleDescription": "Write down what you gave or got. Daftary keeps the balance with each person, reminds you on payback day, and sends them a clear statement.",
   "onboardingIncomeExpenseTitle": "See where your own money goes",
-  "onboardingIncomeExpenseDescription": "Record your income and spending by category, and see each month's totals alongside what people owe you.",
+  "onboardingIncomeExpenseDescription": "Record your income and spending, set a budget for the month, and save for what you want.",
+  "onboardingPrivateTitle": "It stays on your phone",
+  "onboardingPrivateDescription": "No account and no internet needed. Backup is optional, and you decide.",
   "onboardingBackAction": "Back",
   "onboardingNextAction": "Next",
   "onboardingGetStartedAction": "Get started",

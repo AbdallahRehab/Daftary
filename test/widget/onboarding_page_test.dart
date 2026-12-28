@@ -63,7 +63,7 @@ void main() {
     return AppLocalizations.of(tester.element(find.byType(OnboardingPage)))!;
   }
 
-  testWidgets('renders the 5 topics in OnboardingTopic.values order with no '
+  testWidgets('renders the topics in OnboardingTopic.values order with no '
       'accounting jargon, and the progress indicator shows the correct '
       'step/total, under LTR', (tester) async {
     final l10n = await pumpAndGetL10n(tester);
@@ -72,18 +72,16 @@ void main() {
     );
 
     final expectedTitles = [
-      l10n.onboardingUnderstandingMoneyTitle,
       l10n.onboardingMoneyBetweenPeopleTitle,
-      l10n.onboardingSocialOccasionsTitle,
-      l10n.onboardingScanningRecordsTitle,
       l10n.onboardingIncomeExpenseTitle,
+      l10n.onboardingPrivateTitle,
     ];
 
     for (var i = 0; i < expectedTitles.length; i++) {
       state.pageController.jumpToPage(i);
       await tester.pumpAndSettle();
       expect(find.text(expectedTitles[i]), findsOneWidget);
-      expect(find.text(l10n.onboardingStepProgress(i + 1, 5)), findsOneWidget);
+      expect(find.text(l10n.onboardingStepProgress(i + 1, 3)), findsOneWidget);
     }
 
     // No jargon: none of the app's own accounting-term ARB strings leak
@@ -95,8 +93,8 @@ void main() {
   testWidgets('renders correctly under RTL (Arabic)', (tester) async {
     final l10n = await pumpAndGetL10n(tester, locale: const Locale('ar'));
 
-    expect(find.text(l10n.onboardingUnderstandingMoneyTitle), findsOneWidget);
-    expect(find.text(l10n.onboardingStepProgress(1, 5)), findsOneWidget);
+    expect(find.text(l10n.onboardingMoneyBetweenPeopleTitle), findsOneWidget);
+    expect(find.text(l10n.onboardingStepProgress(1, 3)), findsOneWidget);
     final directionality = tester.widget<Directionality>(
       find
           .ancestor(
@@ -114,16 +112,16 @@ void main() {
     (tester) async {
       final l10n = await pumpAndGetL10n(tester);
 
-      for (var step = 0; step < 4; step++) {
+      for (var step = 0; step < 2; step++) {
         expect(
-          find.text(l10n.onboardingStepProgress(step + 1, 5)),
+          find.text(l10n.onboardingStepProgress(step + 1, 3)),
           findsOneWidget,
         );
         await tester.tap(find.text(l10n.onboardingNextAction));
         await tester.pumpAndSettle();
       }
 
-      expect(find.text(l10n.onboardingStepProgress(5, 5)), findsOneWidget);
+      expect(find.text(l10n.onboardingStepProgress(3, 3)), findsOneWidget);
     },
   );
 
@@ -137,12 +135,12 @@ void main() {
       );
       state.pageController.jumpToPage(2);
       await tester.pumpAndSettle();
-      expect(find.text(l10n.onboardingStepProgress(3, 5)), findsOneWidget);
+      expect(find.text(l10n.onboardingStepProgress(3, 3)), findsOneWidget);
 
       await tester.tap(find.text(l10n.onboardingBackAction));
       await tester.pumpAndSettle();
 
-      expect(find.text(l10n.onboardingStepProgress(2, 5)), findsOneWidget);
+      expect(find.text(l10n.onboardingStepProgress(2, 3)), findsOneWidget);
     },
   );
 
@@ -152,7 +150,7 @@ void main() {
     final state = tester.state<OnboardingPageState>(
       find.byType(OnboardingPage),
     );
-    state.pageController.jumpToPage(4);
+    state.pageController.jumpToPage(2);
     await tester.pumpAndSettle();
 
     expect(find.text(l10n.onboardingGetStartedAction), findsOneWidget);
@@ -169,7 +167,7 @@ void main() {
     // Skip navigates away from OnboardingPage each time (context.go('/')
     // once the cubit call resolves), so each step needs its own fresh
     // boot rather than reusing one still-mounted PageController.
-    for (final step in [0, 2, 4]) {
+    for (final step in [0, 1, 2]) {
       final l10n = await pumpAndGetL10n(tester);
       final state = tester.state<OnboardingPageState>(
         find.byType(OnboardingPage),
@@ -200,7 +198,7 @@ void main() {
 
       final l10n = await pumpAndGetL10n(tester);
 
-      expect(find.text(l10n.onboardingUnderstandingMoneyTitle), findsOneWidget);
+      expect(find.text(l10n.onboardingMoneyBetweenPeopleTitle), findsOneWidget);
       expect(find.text(l10n.onboardingNextAction), findsOneWidget);
       expect(find.text(l10n.onboardingSkipAction), findsOneWidget);
       expect(tester.takeException(), isNull);
@@ -233,12 +231,12 @@ void main() {
     await tester.pumpAndSettle();
     final en = await AppLocalizations.delegate.load(const Locale('en'));
     final ar = await AppLocalizations.delegate.load(const Locale('ar'));
-    expect(find.text(en.onboardingUnderstandingMoneyTitle), findsOneWidget);
+    expect(find.text(en.onboardingMoneyBetweenPeopleTitle), findsOneWidget);
 
     locale.value = const Locale('ar');
     await tester.pumpAndSettle();
 
-    expect(find.text(ar.onboardingUnderstandingMoneyTitle), findsOneWidget);
-    expect(find.text(en.onboardingUnderstandingMoneyTitle), findsNothing);
+    expect(find.text(ar.onboardingMoneyBetweenPeopleTitle), findsOneWidget);
+    expect(find.text(en.onboardingMoneyBetweenPeopleTitle), findsNothing);
   });
 }

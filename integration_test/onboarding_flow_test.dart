@@ -197,7 +197,7 @@ void main() {
   });
 
   testWidgets(
-    'stepping through all 5 screens with Next/Back shows correct progress '
+    'stepping through all the screens with Next/Back shows correct progress '
     'and content at each step, and the final CTA lands on the main app\'s '
     'People list, completing in under 60 seconds (US2, SC-002)',
     (tester) async {
@@ -206,20 +206,18 @@ void main() {
       final stopwatch = Stopwatch()..start();
 
       final titles = [
-        l10n.onboardingUnderstandingMoneyTitle,
         l10n.onboardingMoneyBetweenPeopleTitle,
-        l10n.onboardingSocialOccasionsTitle,
-        l10n.onboardingScanningRecordsTitle,
         l10n.onboardingIncomeExpenseTitle,
+        l10n.onboardingPrivateTitle,
       ];
 
-      for (var step = 0; step < 5; step++) {
+      for (var step = 0; step < 3; step++) {
         expect(find.text(titles[step]), findsOneWidget);
         expect(
-          find.text(l10n.onboardingStepProgress(step + 1, 5)),
+          find.text(l10n.onboardingStepProgress(step + 1, 3)),
           findsOneWidget,
         );
-        if (step < 4) {
+        if (step < 2) {
           await tester.tap(find.text(l10n.onboardingNextAction));
           await tester.pumpAndSettle();
         }
@@ -248,12 +246,12 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.text(l10n.onboardingNextAction));
     await tester.pumpAndSettle();
-    expect(find.text(l10n.onboardingStepProgress(3, 5)), findsOneWidget);
+    expect(find.text(l10n.onboardingStepProgress(3, 3)), findsOneWidget);
 
     await tester.tap(find.text(l10n.onboardingBackAction));
     await tester.pumpAndSettle();
 
-    expect(find.text(l10n.onboardingStepProgress(2, 5)), findsOneWidget);
+    expect(find.text(l10n.onboardingStepProgress(2, 3)), findsOneWidget);
   });
 
   testWidgets('completing onboarding persists, and a simulated restart goes '
@@ -262,7 +260,7 @@ void main() {
     await bootApp(tester, freshInstall: true);
     final l10n = await l10nOf(tester);
 
-    for (var i = 0; i < 4; i++) {
+    for (var i = 0; i < 2; i++) {
       await tester.tap(find.text(l10n.onboardingNextAction));
       await tester.pumpAndSettle();
     }
@@ -285,20 +283,20 @@ void main() {
       await bootApp(tester, freshInstall: true);
       final l10n = await l10nOf(tester);
 
-      // Advance to screen 3 of 5, then "kill" the app without completing
+      // Advance to screen 3 of 3, then "kill" the app without completing
       // or skipping.
       await tester.tap(find.text(l10n.onboardingNextAction));
       await tester.pumpAndSettle();
       await tester.tap(find.text(l10n.onboardingNextAction));
       await tester.pumpAndSettle();
-      expect(find.text(l10n.onboardingStepProgress(3, 5)), findsOneWidget);
+      expect(find.text(l10n.onboardingStepProgress(3, 3)), findsOneWidget);
 
       // Simulated restart — no completeOnboarding()/skipOnboarding() was
       // ever called.
       await bootApp(tester);
 
       expect(find.byType(OnboardingPage), findsOneWidget);
-      expect(find.text(l10n.onboardingStepProgress(1, 5)), findsOneWidget);
+      expect(find.text(l10n.onboardingStepProgress(1, 3)), findsOneWidget);
 
       final rows = await getIt<AppDatabase>()
           .select(getIt<AppDatabase>().onboardingStatus)
@@ -338,17 +336,17 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.text(l10n.onboardingNextAction));
     await tester.pumpAndSettle();
-    expect(find.text(l10n.onboardingStepProgress(3, 5)), findsOneWidget);
+    expect(find.text(l10n.onboardingStepProgress(3, 3)), findsOneWidget);
 
     await getIt<SettingsCubit>().changeLanguage(AppLanguage.arabic);
     await tester.pumpAndSettle();
     l10n = await AppLocalizations.delegate.load(const Locale('ar'));
-    expect(find.text(l10n.onboardingStepProgress(3, 5)), findsOneWidget);
-    expect(find.text(l10n.onboardingSocialOccasionsTitle), findsOneWidget);
+    expect(find.text(l10n.onboardingStepProgress(3, 3)), findsOneWidget);
+    expect(find.text(l10n.onboardingPrivateTitle), findsOneWidget);
 
     await getIt<SettingsCubit>().changeThemeMode(AppThemeMode.dark);
     await tester.pumpAndSettle();
-    expect(find.text(l10n.onboardingStepProgress(3, 5)), findsOneWidget);
+    expect(find.text(l10n.onboardingStepProgress(3, 3)), findsOneWidget);
     expect(find.byType(OnboardingPage), findsOneWidget);
   });
 }

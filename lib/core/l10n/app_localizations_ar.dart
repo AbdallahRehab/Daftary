@@ -497,6 +497,31 @@ class AppLocalizationsAr extends AppLocalizations {
   String get statementShareFailed => 'المشاركة مفتحتش. جرّب تاني.';
 
   @override
+  String get statementPageTitle => 'كشف الحساب';
+
+  @override
+  String get statementShareImageAction => 'ابعت كصورة';
+
+  @override
+  String get statementShareTextAction => 'ابعت كنص';
+
+  @override
+  String statementEarlier(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count حركة أقدم مش مكتوبة هنا',
+      few: '$count حركات أقدم مش مكتوبة هنا',
+      two: 'حركتين أقدم مش مكتوبين هنا',
+      one: 'حركة واحدة أقدم مش مكتوبة هنا',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get statementMadeWith => 'معمول بدفتري';
+
+  @override
   String get personWhatsAppAction => 'واتساب';
 
   @override
@@ -656,42 +681,25 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get onboardingUnderstandingMoneyTitle =>
-      'افهم وضعك المالي بنظرة واحدة';
-
-  @override
-  String get onboardingUnderstandingMoneyDescription =>
-      'شاهد من يدين لك، ومن تدين له، والوضع العام كله في مكان واحد.';
-
-  @override
-  String get onboardingMoneyBetweenPeopleTitle =>
-      'تتبّع الأموال بينك وبين الأشخاص';
+  String get onboardingMoneyBetweenPeopleTitle => 'مين ليك عنده، ومين له عندك';
 
   @override
   String get onboardingMoneyBetweenPeopleDescription =>
-      'أضف شخصًا، سجّل ما أعطيته أو استلمته، ويحتفظ دفتري بالمجموع الجاري نيابة عنك.';
+      'اكتب اديت إيه وخدت إيه. دفتري بيحسب الباقي مع كل واحد، ويفكّرك يوم السداد، ويبعتله كشف حساب واضح.';
 
   @override
-  String get onboardingSocialOccasionsTitle =>
-      'حافظ على وضوح التبادلات الاجتماعية';
-
-  @override
-  String get onboardingSocialOccasionsDescription =>
-      'إقراض صديق نقودًا، أو تقاسم هدية، أو تغطية شخص في مناسبة — سجّلها مع هذا الشخص حتى لا تُنسى.';
-
-  @override
-  String get onboardingScanningRecordsTitle => 'راجع سجلك وقتما احتجت';
-
-  @override
-  String get onboardingScanningRecordsDescription =>
-      'يُحفظ كل إدخال بتاريخه، لذا يمكنك مراجعة سجلك الكامل مع أي شخص في أي وقت.';
-
-  @override
-  String get onboardingIncomeExpenseTitle => 'اعرف أين تذهب أموالك';
+  String get onboardingIncomeExpenseTitle => 'اعرف فلوسك بتروح فين';
 
   @override
   String get onboardingIncomeExpenseDescription =>
-      'سجّل دخلك ومصروفاتك حسب الفئة، وشاهد إجماليات كل شهر بجانب ما لك عند الناس.';
+      'سجّل دخلك ومصروفاتك، واعمل ميزانية للشهر، ووفّر للي نفسك فيه.';
+
+  @override
+  String get onboardingPrivateTitle => 'كله على موبايلك';
+
+  @override
+  String get onboardingPrivateDescription =>
+      'من غير حساب ومن غير إنترنت. والنسخ الاحتياطي اختياري، وإنت اللي تقرر.';
 
   @override
   String get onboardingBackAction => 'رجوع';

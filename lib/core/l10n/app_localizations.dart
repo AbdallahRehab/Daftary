@@ -971,6 +971,36 @@ abstract class AppLocalizations {
   /// **'Couldn\'t open sharing. Try again.'**
   String get statementShareFailed;
 
+  /// No description provided for @statementPageTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Statement'**
+  String get statementPageTitle;
+
+  /// No description provided for @statementShareImageAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Send as picture'**
+  String get statementShareImageAction;
+
+  /// No description provided for @statementShareTextAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Send as text'**
+  String get statementShareTextAction;
+
+  /// No description provided for @statementEarlier.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 earlier entry not listed} other{{count} earlier entries not listed}}'**
+  String statementEarlier(int count);
+
+  /// No description provided for @statementMadeWith.
+  ///
+  /// In en, this message translates to:
+  /// **'Made with Daftary'**
+  String get statementMadeWith;
+
   /// No description provided for @personWhatsAppAction.
   ///
   /// In en, this message translates to:
@@ -1235,53 +1265,17 @@ abstract class AppLocalizations {
   /// **'Step {current} of {total}'**
   String onboardingStepProgress(int current, int total);
 
-  /// No description provided for @onboardingUnderstandingMoneyTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Understand your money at a glance'**
-  String get onboardingUnderstandingMoneyTitle;
-
-  /// No description provided for @onboardingUnderstandingMoneyDescription.
-  ///
-  /// In en, this message translates to:
-  /// **'See who owes you, who you owe, and how things stand overall — all in one place.'**
-  String get onboardingUnderstandingMoneyDescription;
-
   /// No description provided for @onboardingMoneyBetweenPeopleTitle.
   ///
   /// In en, this message translates to:
-  /// **'Track money between you and people'**
+  /// **'Who owes you, and who you owe'**
   String get onboardingMoneyBetweenPeopleTitle;
 
   /// No description provided for @onboardingMoneyBetweenPeopleDescription.
   ///
   /// In en, this message translates to:
-  /// **'Add someone, record what you gave or received, and Daftary keeps the running total for you.'**
+  /// **'Write down what you gave or got. Daftary keeps the balance with each person, reminds you on payback day, and sends them a clear statement.'**
   String get onboardingMoneyBetweenPeopleDescription;
-
-  /// No description provided for @onboardingSocialOccasionsTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Keep social exchanges straight'**
-  String get onboardingSocialOccasionsTitle;
-
-  /// No description provided for @onboardingSocialOccasionsDescription.
-  ///
-  /// In en, this message translates to:
-  /// **'Lending a friend cash, splitting a gift, or covering someone at a gathering — record it with that person so nothing gets forgotten.'**
-  String get onboardingSocialOccasionsDescription;
-
-  /// No description provided for @onboardingScanningRecordsTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Look back whenever you need to'**
-  String get onboardingScanningRecordsTitle;
-
-  /// No description provided for @onboardingScanningRecordsDescription.
-  ///
-  /// In en, this message translates to:
-  /// **'Every entry is saved with its date, so you can scan your full history with any person at any time.'**
-  String get onboardingScanningRecordsDescription;
 
   /// No description provided for @onboardingIncomeExpenseTitle.
   ///
@@ -1292,8 +1286,20 @@ abstract class AppLocalizations {
   /// No description provided for @onboardingIncomeExpenseDescription.
   ///
   /// In en, this message translates to:
-  /// **'Record your income and spending by category, and see each month\'s totals alongside what people owe you.'**
+  /// **'Record your income and spending, set a budget for the month, and save for what you want.'**
   String get onboardingIncomeExpenseDescription;
+
+  /// No description provided for @onboardingPrivateTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'It stays on your phone'**
+  String get onboardingPrivateTitle;
+
+  /// No description provided for @onboardingPrivateDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'No account and no internet needed. Backup is optional, and you decide.'**
+  String get onboardingPrivateDescription;
 
   /// No description provided for @onboardingBackAction.
   ///

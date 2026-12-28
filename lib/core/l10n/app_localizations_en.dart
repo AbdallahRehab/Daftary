@@ -506,6 +506,29 @@ class AppLocalizationsEn extends AppLocalizations {
   String get statementShareFailed => 'Couldn\'t open sharing. Try again.';
 
   @override
+  String get statementPageTitle => 'Statement';
+
+  @override
+  String get statementShareImageAction => 'Send as picture';
+
+  @override
+  String get statementShareTextAction => 'Send as text';
+
+  @override
+  String statementEarlier(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count earlier entries not listed',
+      one: '1 earlier entry not listed',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get statementMadeWith => 'Made with Daftary';
+
+  @override
   String get personWhatsAppAction => 'WhatsApp';
 
   @override
@@ -666,41 +689,26 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get onboardingUnderstandingMoneyTitle =>
-      'Understand your money at a glance';
-
-  @override
-  String get onboardingUnderstandingMoneyDescription =>
-      'See who owes you, who you owe, and how things stand overall — all in one place.';
-
-  @override
   String get onboardingMoneyBetweenPeopleTitle =>
-      'Track money between you and people';
+      'Who owes you, and who you owe';
 
   @override
   String get onboardingMoneyBetweenPeopleDescription =>
-      'Add someone, record what you gave or received, and Daftary keeps the running total for you.';
-
-  @override
-  String get onboardingSocialOccasionsTitle => 'Keep social exchanges straight';
-
-  @override
-  String get onboardingSocialOccasionsDescription =>
-      'Lending a friend cash, splitting a gift, or covering someone at a gathering — record it with that person so nothing gets forgotten.';
-
-  @override
-  String get onboardingScanningRecordsTitle => 'Look back whenever you need to';
-
-  @override
-  String get onboardingScanningRecordsDescription =>
-      'Every entry is saved with its date, so you can scan your full history with any person at any time.';
+      'Write down what you gave or got. Daftary keeps the balance with each person, reminds you on payback day, and sends them a clear statement.';
 
   @override
   String get onboardingIncomeExpenseTitle => 'See where your own money goes';
 
   @override
   String get onboardingIncomeExpenseDescription =>
-      'Record your income and spending by category, and see each month\'s totals alongside what people owe you.';
+      'Record your income and spending, set a budget for the month, and save for what you want.';
+
+  @override
+  String get onboardingPrivateTitle => 'It stays on your phone';
+
+  @override
+  String get onboardingPrivateDescription =>
+      'No account and no internet needed. Backup is optional, and you decide.';
 
   @override
   String get onboardingBackAction => 'Back';

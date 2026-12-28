@@ -559,6 +559,8 @@ const _specs = {
     'import_source',
     // 028 (024): the payback date.
     'due_on',
+    // 029 (024): a debt let go.
+    'is_forgiven',
   ]),
   SyncEntityType.transactionAudit: _EntitySpec(_Policy.append, [
     'transaction_id',
@@ -588,6 +590,9 @@ const _specs = {
     'deleted_at',
     // 027 (023): provenance joins the "same create" comparison.
     'import_source',
+    // 029 (024): the rate the entry was recorded at.
+    'rate_micros',
+    'rate_currency_code',
   ]),
   SyncEntityType.exchangeRate: _EntitySpec(_Policy.lww, [
     'currency_code',

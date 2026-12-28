@@ -53,11 +53,11 @@ void main() {
       addTearDown(db.close);
       final row = await db.select(db.moneyTransactions).getSingle();
 
-      expect(raw.select('PRAGMA user_version').single.values.single, 14);
+      expect(raw.select('PRAGMA user_version').single.values.single, 15);
       expect(row.dueDate, isNull);
       expect(
         {...raw.select('SELECT * FROM money_transactions').single},
-        {...before, 'due_date': null},
+        {...before, 'due_date': null, 'is_forgiven': null},
       );
     });
   }

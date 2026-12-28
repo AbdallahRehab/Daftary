@@ -268,4 +268,18 @@ void main() {
       );
     });
   });
+
+  test('024: a forgiven repayment travels, and is never downgraded', () {
+    final forgiven = row.copyWith(isForgiven: const Value(true));
+    expect(mapper.toWire(row), isNot(contains('is_forgiven')));
+    final wire = overTheWire(mapper.toWire(forgiven));
+    expect(wire['is_forgiven'], isTrue);
+    expect(mapper.fromWire(wire).isForgiven, const Value(true));
+    expect(
+      mapper
+          .fromWire({...wire, 'is_forgiven': null}, existingLocal: forgiven)
+          .isForgiven,
+      const Value(true),
+    );
+  });
 }

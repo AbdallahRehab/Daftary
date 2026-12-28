@@ -170,4 +170,36 @@ void main() {
       );
     });
   });
+
+  test('024: the recorded rate travels, an edit can drop it, and an older '
+      'server never clears it', () {
+    final rated = row.copyWith(
+      currencyCode: 'USD',
+      rateMicros: const Value(48500000),
+      rateCurrencyCode: const Value('EGP'),
+    );
+    expect(mapper.toWire(row), isNot(contains('rate_micros')));
+
+    final wire = overTheWire(mapper.toWire(rated));
+    expect(wire['rate_micros'], 48500000);
+    final back = mapper.fromWire(wire);
+    expect(back.rateMicros, const Value(48500000));
+    expect(back.rateCurrencyCode, const Value('EGP'));
+
+    final older = {...wire}
+      ..remove('rate_micros')
+      ..remove('rate_currency_code');
+    expect(
+      mapper.fromWire(older, existingLocal: rated).rateMicros,
+      const Value(48500000),
+    );
+
+    final dropped = overTheWire(
+      mapper.toWire(row.copyWith(editedAt: const Value(1790000100000))),
+    );
+    expect(
+      mapper.fromWire(dropped, existingLocal: rated).rateMicros,
+      const Value<int?>(null),
+    );
+  });
 }

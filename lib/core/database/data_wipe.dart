@@ -75,6 +75,8 @@ extension DataWipe on AppDatabase {
       await delete(smsSenderMutes).go();
       await delete(smsMerchantCategoryMappings).go();
       await delete(smsImportSettings).go();
+      // recurring entries (024)
+      await delete(recurringEntries).go();
       // single-row preference tables
       await delete(appSettings).go();
       await delete(onboardingStatus).go();

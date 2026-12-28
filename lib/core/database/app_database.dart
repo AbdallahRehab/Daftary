@@ -16,6 +16,7 @@ import 'migrations/v10_merge_features.dart';
 import 'migrations/v12_finance_entry_audits.dart';
 import 'migrations/v13_sms_import.dart';
 import 'migrations/v14_due_date.dart';
+import 'migrations/v15_forgiven_rate_recurring.dart';
 import 'sync_tables.dart';
 
 export 'sync_tables.dart';
@@ -110,6 +111,12 @@ class MoneyTransactions extends Table {
   /// default and no backfill; declared last for the same reason as
   /// [importSource].
   IntColumn get dueDate => integer().nullable()();
+
+  /// 024: `TRUE` on a repayment that was let go instead of paid; `NULL`
+  /// otherwise. It moves the balance exactly as a repayment does, so an app
+  /// that does not know the column still shows the right balance. Added by
+  /// v15; declared last.
+  BoolColumn get isForgiven => boolean().nullable()();
 
   @override
   Set<Column> get primaryKey => {id};
@@ -352,6 +359,15 @@ class FinanceEntries extends Table {
   /// [MoneyTransactions.importSource]. Added by v13 with no default, no
   /// backfill and no index.
   TextColumn get importSource => text().nullable()();
+
+  /// 024: the exchange rate in force when the entry was recorded, from
+  /// [currencyCode] to [rateCurrencyCode], scaled like
+  /// [ExchangeRates.rateMicros]. Totals use it, so a new rate never rewrites
+  /// past months. Both are `NULL` for an entry in the primary currency, one
+  /// recorded before v15, or one recorded with no rate set; those use
+  /// today's rate.
+  IntColumn get rateMicros => integer().nullable()();
+  TextColumn get rateCurrencyCode => text().nullable()();
 
   @override
   Set<Column> get primaryKey => {id};
@@ -647,6 +663,38 @@ class ExchangeRates extends Table {
   TextColumn get relativeToCurrencyCode => text()();
   IntColumn get rateMicros => integer()();
   IntColumn get lastUpdatedAt => integer()();
+
+  @override
+  Set<Column> get primaryKey => {id};
+}
+
+/// 024: income or an expense that repeats (rent, salary). Local to the
+/// device. A row is only a reminder of what to record: it becomes a
+/// [FinanceEntries] row when the user says so, one occurrence at a time.
+///
+/// [categoryId] is plain text with no FK, so deleting a category is never
+/// blocked.
+@DataClassName('RecurringEntryRow')
+class RecurringEntries extends Table {
+  TextColumn get id => text()();
+
+  /// `'income'` | `'expense'`.
+  TextColumn get type => text()();
+  TextColumn get categoryId => text()();
+  IntColumn get amountMinorUnits => integer()();
+  TextColumn get currencyCode => text()();
+  TextColumn get note => text().nullable()();
+
+  /// `'weekly'` | `'monthly'`.
+  TextColumn get repeats => text()();
+
+  /// The day of the month a monthly one started on, so one that began on the
+  /// 31st returns to the 31st after a shorter month.
+  IntColumn get anchorDay => integer()();
+
+  /// The next occurrence not yet recorded or skipped, local midnight.
+  IntColumn get nextDate => integer()();
+  IntColumn get createdAt => integer()();
 
   @override
   Set<Column> get primaryKey => {id};
@@ -955,6 +1003,8 @@ class SmsImportSettings extends Table {
     SmsSenderMutes,
     SmsMerchantCategoryMappings,
     SmsImportSettings,
+    // 024 (local-only).
+    RecurringEntries,
   ],
 )
 class AppDatabase extends _$AppDatabase {
@@ -971,7 +1021,7 @@ class AppDatabase extends _$AppDatabase {
   final SyncBootstrap? _syncBootstrap;
 
   @override
-  int get schemaVersion => 14;
+  int get schemaVersion => 15;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -1061,6 +1111,11 @@ class AppDatabase extends _$AppDatabase {
         // 024 due dates: one nullable column on money_transactions, no
         // existing row read or written (v14_due_date.dart).
         await migrateToDueDate(this, m);
+      }
+      if (from < 15) {
+        // 024: three nullable columns and one table, no existing row read or
+        // written (v15_forgiven_rate_recurring.dart).
+        await migrateToForgivenRateRecurring(this, m);
       }
     },
     beforeOpen: (details) async {

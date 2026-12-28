@@ -153,7 +153,8 @@ void main() {
   });
 
   test('the local-only list is the device settings, the device-file and AI '
-      'tables, the sync tables and the bank SMS import tables', () {
+      'tables, the sync tables, the bank SMS import tables and the '
+      'recurring entries', () {
     expect(localOnlyTables, {
       'app_settings',
       'onboarding_status',
@@ -174,6 +175,7 @@ void main() {
       'sms_sender_mutes',
       'sms_merchant_category_mappings',
       'sms_import_settings',
+      'recurring_entries',
     });
     expect(syncedTables(), contains('conflict_resolutions'));
   });

@@ -33,10 +33,30 @@ void dropFinanceEntryAuditAdditions(Database raw) {
   }
 }
 
+/// Removes exactly what the 024 v15 step adds (`is_forgiven`, the two rate
+/// columns and `recurring_entries`), turning today's schema back into its
+/// v14 shape. Tolerates any of them already being gone.
+void dropForgivenRateRecurringAdditions(Database raw) {
+  raw.execute('DROP TABLE IF EXISTS recurring_entries;');
+  for (final (table, column) in v15Columns) {
+    final hasColumn = raw
+        .select('PRAGMA table_info("$table")')
+        .any((c) => c['name'] == column);
+    if (hasColumn) raw.execute('ALTER TABLE $table DROP COLUMN $column;');
+  }
+}
+
+const v15Columns = [
+  ('money_transactions', 'is_forgiven'),
+  ('finance_entries', 'rate_micros'),
+  ('finance_entries', 'rate_currency_code'),
+];
+
 /// Removes exactly what the 024 v14 step adds (nullable `due_date` on
 /// `money_transactions`), turning today's schema back into its v13 shape.
 /// Tolerates the column already being gone.
 void dropDueDateAddition(Database raw) {
+  dropForgivenRateRecurringAdditions(raw);
   final hasColumn = raw
       .select('PRAGMA table_info("money_transactions")')
       .any((c) => c['name'] == 'due_date');
@@ -67,17 +87,24 @@ void dropSmsImportAdditions(Database raw) {
   }
 }
 
-/// [row] as a plain map without 023's `import_source` and 024's `due_date`
-/// columns, after checking that they are NULL. Lets the older "every existing row is
+/// [row] as a plain map without 023's `import_source` and 024's columns,
+/// after checking that they are NULL. Lets the older "every existing row is
 /// unchanged" assertions keep comparing full rows across an upgrade that
 /// now also runs v13, which only adds that nullable column
 /// (`v13_migration_test.dart` covers the column itself).
 Map<String, Object?> withoutImportSource(Map<String, Object?> row) {
   expect(row['import_source'], isNull, reason: 'v13 must not backfill');
   expect(row['due_date'], isNull, reason: 'v14 must not backfill');
+  final added = {
+    'import_source',
+    'due_date',
+    for (final (_, column) in v15Columns) column,
+  };
+  for (final (_, column) in v15Columns) {
+    expect(row[column], isNull, reason: 'v15 must not backfill');
+  }
   return {
     for (final entry in row.entries)
-      if (entry.key != 'import_source' && entry.key != 'due_date')
-        entry.key: entry.value,
+      if (!added.contains(entry.key)) entry.key: entry.value,
   };
 }

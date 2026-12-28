@@ -314,6 +314,12 @@ void main() {
       "VALUES ('rate_USD_EGP', 'USD', 'EGP', 48500000, $t)",
     );
     await db.customStatement(
+      'INSERT INTO recurring_entries (id, type, category_id, '
+      'amount_minor_units, currency_code, repeats, anchor_day, next_date, '
+      "created_at) VALUES ('re1', 'expense', 'c1', 300000, 'EGP', "
+      "'monthly', 1, $t, $t)",
+    );
+    await db.customStatement(
       'INSERT INTO sync_outbox (op_id, entity_type, entity_id, op_type, '
       'payload_json, depends_on_rank, status, created_at) '
       "VALUES ('op1', 'person', 'p1', 'upsert', '{}', 0, 'pending', $t)",

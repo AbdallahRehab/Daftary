@@ -82,4 +82,7 @@ const Set<String> localOnlyTables = {
   'sms_sender_mutes',
   'sms_merchant_category_mappings',
   'sms_import_settings',
+  // Recurring entries (024): a reminder on this device of what to record.
+  // The entries recorded from it sync like any other.
+  'recurring_entries',
 };

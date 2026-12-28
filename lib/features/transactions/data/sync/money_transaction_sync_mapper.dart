@@ -43,6 +43,8 @@ class MoneyTransactionSyncMapper extends SyncMapper<MoneyTransaction> {
     // 023 (027): provenance travels only when set, so a pre-023 row keeps
     // its exact v1.0.1 wire shape and a null never travels over a value.
     if (row.importSource != null) 'import_source': row.importSource,
+    // 024 (029): set once, when the row is recorded, and never changed.
+    if (row.isForgiven != null) 'is_forgiven': row.isForgiven,
     // 024 (028): the due date is a calendar day. A never-edited row without
     // one keeps its earlier wire shape; an edited row always sends the key,
     // so clearing the date travels too.
@@ -97,6 +99,10 @@ class MoneyTransactionSyncMapper extends SyncMapper<MoneyTransaction> {
     importSource: Value(
       SyncWire.stringOrNull(json, 'import_source') ??
           existingLocal?.importSource,
+    ),
+    // 024 (029): never downgraded by a server or a row without it.
+    isForgiven: Value(
+      (json['is_forgiven'] as bool?) ?? existingLocal?.isForgiven,
     ),
     // 024 (028): a server before 028 sends no key, which must not clear the
     // date on this device; a null is a cleared date.

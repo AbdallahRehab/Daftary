@@ -35,6 +35,12 @@ class FinanceEntrySyncMapper extends SyncMapper<FinanceEntry> {
     // 023 (027): provenance travels only when set, so a pre-023 row keeps
     // its exact v1.0.1 wire shape and a null never travels over a value.
     if (row.importSource != null) 'import_source': row.importSource,
+    // 024 (029): the rate the entry was recorded at. An edited row always
+    // sends both keys, so dropping the rate with its currency travels too.
+    if (row.rateMicros != null || row.editedAt != null) ...{
+      'rate_micros': row.rateMicros,
+      'rate_currency_code': row.rateCurrencyCode,
+    },
   };
 
   @override
@@ -65,6 +71,18 @@ class FinanceEntrySyncMapper extends SyncMapper<FinanceEntry> {
     importSource: Value(
       SyncWire.stringOrNull(json, 'import_source') ??
           existingLocal?.importSource,
+    ),
+    // 024 (029): a server before 029 sends no key, which must not clear the
+    // rate on this device.
+    rateMicros: Value(
+      json.containsKey('rate_micros')
+          ? (json['rate_micros'] as num?)?.toInt()
+          : existingLocal?.rateMicros,
+    ),
+    rateCurrencyCode: Value(
+      json.containsKey('rate_currency_code')
+          ? SyncWire.stringOrNull(json, 'rate_currency_code')
+          : existingLocal?.rateCurrencyCode,
     ),
   );
 }

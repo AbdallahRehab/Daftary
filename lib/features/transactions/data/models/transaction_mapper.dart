@@ -44,6 +44,7 @@ extension MoneyTransactionMapper on db.MoneyTransaction {
         : DateTime.fromMillisecondsSinceEpoch(deletedAt!),
     // 023: never throws; an unknown string is kept as-is (FR-086).
     importSource: ImportProvenance.fromWire(importSource),
+    isForgiven: isForgiven ?? false,
     dueDate: dueDate == null
         ? null
         : DateTime.fromMillisecondsSinceEpoch(dueDate!),

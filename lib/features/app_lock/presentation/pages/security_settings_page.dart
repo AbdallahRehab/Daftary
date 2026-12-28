@@ -10,6 +10,7 @@ import '../../../../core/design_system/glass/app_top_bar.dart';
 import '../../../../core/design_system/tokens.dart';
 import '../../../../core/di/injection.dart';
 import '../../../../core/l10n/app_localizations.dart';
+import '../../../../core/security/screenshot_setting.dart';
 import '../../domain/entities/app_lock_config.dart';
 import '../../domain/entities/app_lock_failures.dart';
 import '../../domain/entities/lockout_state.dart';
@@ -19,8 +20,8 @@ import '../widgets/unlock_method_toggle_tile.dart';
 import 'pin_setup_page.dart';
 
 /// Settings → Security (User Story 6): App Lock on/off, biometric unlock,
-/// the inactivity timeout and Change PIN, plus a read-only note that
-/// screenshot protection is always on (FR-020 — deliberately not a toggle).
+/// the inactivity timeout and Change PIN, plus whether screenshots are
+/// allowed (off by default; 024 made FR-020's protection a choice).
 class SecuritySettingsPage extends StatelessWidget {
   const SecuritySettingsPage({super.key});
 
@@ -162,11 +163,7 @@ class _SecuritySettingsList extends StatelessWidget {
         _SecuritySection(
           icon: Icons.screenshot_monitor_outlined,
           title: l10n.appLockSettingsScreenshotProtectionTitle,
-          child: ListTile(
-            leading: const Icon(Icons.visibility_off_outlined),
-            title: Text(l10n.appLockSettingsScreenshotProtectionStatus),
-            subtitle: Text(l10n.appLockSettingsScreenshotProtectionBody),
-          ),
+          child: const _AllowScreenshotsTile(),
         ),
       ],
     );
@@ -364,6 +361,58 @@ class _LoadFailure extends StatelessWidget {
           ],
         ),
       ),
+    );
+  }
+}
+
+/// Whether the app may appear in screenshots, recordings and the recent-apps
+/// view (024). The switch stays off until the saved choice is read.
+class _AllowScreenshotsTile extends StatefulWidget {
+  const _AllowScreenshotsTile();
+
+  @override
+  State<_AllowScreenshotsTile> createState() => _AllowScreenshotsTileState();
+}
+
+class _AllowScreenshotsTileState extends State<_AllowScreenshotsTile> {
+  final ScreenshotSetting _setting = getIt<ScreenshotSetting>();
+  bool? _allowed;
+
+  @override
+  void initState() {
+    super.initState();
+    _load();
+  }
+
+  Future<void> _load() async {
+    final allowed = await _setting.areAllowed();
+    if (mounted) setState(() => _allowed = allowed);
+  }
+
+  Future<void> _change(bool allowed) async {
+    final l10n = AppLocalizations.of(context)!;
+    final messenger = ScaffoldMessenger.of(context);
+    setState(() => _allowed = allowed);
+    try {
+      await _setting.setAllowed(allowed);
+    } on Exception {
+      if (mounted) setState(() => _allowed = !allowed);
+      messenger
+        ..hideCurrentSnackBar()
+        ..showSnackBar(SnackBar(content: Text(l10n.appLockSettingsSaveFailed)));
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    final allowed = _allowed;
+    return SwitchListTile(
+      secondary: const Icon(Icons.screenshot_outlined),
+      title: Text(l10n.screenshotsAllowTitle),
+      subtitle: Text(l10n.screenshotsAllowSubtitle),
+      value: allowed ?? false,
+      onChanged: allowed == null ? null : _change,
     );
   }
 }

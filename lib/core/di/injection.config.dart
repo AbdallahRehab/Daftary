@@ -825,6 +825,7 @@ import '../routing/notification_tap_router.dart' as _i172;
 import '../security/app_lifecycle_observer.dart' as _i500;
 import '../security/app_lock_status_provider.dart' as _i439;
 import '../security/screenshot_protection_service.dart' as _i1042;
+import '../security/screenshot_setting.dart' as _i9024;
 import '../sync/backoff_policy.dart' as _i902;
 import '../sync/connectivity_monitor.dart' as _i972;
 import '../sync/local/conflict_resolver.dart' as _i219;
@@ -971,6 +972,12 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.lazySingleton<_i1042.ScreenshotProtectionService>(
       () => _i1042.PlatformScreenshotProtectionService(),
+    );
+    gh.lazySingleton<_i9024.ScreenshotSetting>(
+      () => _i9024.ScreenshotSetting(
+        gh<_i558.FlutterSecureStorage>(),
+        gh<_i1042.ScreenshotProtectionService>(),
+      ),
     );
     gh.lazySingleton<_i876.ScanCoordinator>(
       () => _i499.InMemoryScanCoordinator(),

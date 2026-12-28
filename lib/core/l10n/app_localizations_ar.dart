@@ -553,7 +553,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get deleteTransactionConfirmMessage =>
-      'ستُحذف من سجل هذا الشخص ومن رصيده. لا يمكن التراجع عن ذلك.';
+      'ستُحذف من سجل هذا الشخص. لا يمكن التراجع عن ذلك.';
 
   @override
   String get deleteTransactionTooltip => 'حذف المعاملة';
@@ -1777,7 +1777,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get occasionArchivedEmptyMessage =>
-      'المناسبات التي تقوم بأرشفتها ستظهر هنا، مع الاحتفاظ بمساهماتها وأرصدتها كاملة.';
+      'المناسبات التي تقوم بأرشفتها ستظهر هنا، مع الاحتفاظ بمساهماتها كاملة.';
 
   @override
   String get occasionArchivedLabel => 'مؤرشفة';
@@ -1948,7 +1948,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get occasionRemoveParticipantConfirmMessage =>
-      'ستختفي أيضًا من سجل هذا الشخص ومن رصيده. لا يمكن التراجع عن هذا الإجراء.';
+      'ستختفي أيضًا من سجل هذا الشخص. لا يمكن التراجع عن هذا الإجراء.';
 
   @override
   String get occasionDeleteConfirmTitle => 'حذف هذه المناسبة؟';
@@ -1959,15 +1959,15 @@ class AppLocalizationsAr extends AppLocalizations {
       count,
       locale: localeName,
       other:
-          'سيتم أيضًا حذف $count مساهمة وتحديث أرصدة أصحابها. لا يمكن التراجع عن هذا الإجراء.',
+          'سيتم أيضًا حذف $count مساهمة من سجل أصحابها. لا يمكن التراجع عن هذا الإجراء.',
       many:
-          'سيتم أيضًا حذف $count مساهمة وتحديث أرصدة أصحابها. لا يمكن التراجع عن هذا الإجراء.',
+          'سيتم أيضًا حذف $count مساهمة من سجل أصحابها. لا يمكن التراجع عن هذا الإجراء.',
       few:
-          'سيتم أيضًا حذف $count مساهمات وتحديث أرصدة أصحابها. لا يمكن التراجع عن هذا الإجراء.',
+          'سيتم أيضًا حذف $count مساهمات من سجل أصحابها. لا يمكن التراجع عن هذا الإجراء.',
       two:
-          'سيتم أيضًا حذف مساهمتين وتحديث رصيد صاحبيهما. لا يمكن التراجع عن هذا الإجراء.',
+          'سيتم أيضًا حذف مساهمتين من سجل صاحبيهما. لا يمكن التراجع عن هذا الإجراء.',
       one:
-          'سيتم أيضًا حذف مساهمة واحدة وتحديث رصيد صاحبها. لا يمكن التراجع عن هذا الإجراء.',
+          'سيتم أيضًا حذف مساهمة واحدة من سجل صاحبها. لا يمكن التراجع عن هذا الإجراء.',
       zero:
           'لا توجد مساهمات مسجلة في هذه المناسبة. لا يمكن التراجع عن هذا الإجراء.',
     );
@@ -1979,7 +1979,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get occasionArchiveConfirmMessage =>
-      'ستنتقل إلى المناسبات المؤرشفة. تبقى مساهماتها في سجل كل شخص وفي رصيده، ويمكنك استعادتها في أي وقت.';
+      'ستنتقل إلى المناسبات المؤرشفة. تبقى مساهماتها في سجل كل شخص، ويمكنك استعادتها في أي وقت.';
 
   @override
   String get occasionRestoreConfirmTitle => 'استعادة هذه المناسبة؟';
@@ -2940,11 +2940,11 @@ class AppLocalizationsAr extends AppLocalizations {
       'الحماية من لقطات الشاشة';
 
   @override
-  String get appLockSettingsScreenshotProtectionStatus => 'مفعّلة دائمًا';
+  String get screenshotsAllowTitle => 'السماح بتصوير الشاشة';
 
   @override
-  String get appLockSettingsScreenshotProtectionBody =>
-      'لا يمكن للقطات الشاشة أو تسجيلها التقاط بياناتك، وتعرض قائمة التطبيقات الأخيرة غطاءً بدلًا منها. تبقى المشاركة والتصدير متاحتين.';
+  String get screenshotsAllowSubtitle =>
+      'لو شغّلته، بياناتك ممكن تظهر في صور الشاشة وتسجيلها وفي قايمة التطبيقات الأخيرة.';
 
   @override
   String get appLockSettingsDisableTitle => 'إيقاف قفل التطبيق؟';

@@ -3188,7 +3188,7 @@ abstract class AppLocalizations {
   /// No description provided for @occasionArchivedEmptyMessage.
   ///
   /// In en, this message translates to:
-  /// **'Occasions you archive will appear here, with their contributions and balances intact.'**
+  /// **'Occasions you archive will appear here, with their contributions intact.'**
   String get occasionArchivedEmptyMessage;
 
   /// No description provided for @occasionArchivedLabel.
@@ -3512,7 +3512,7 @@ abstract class AppLocalizations {
   /// No description provided for @occasionRemoveParticipantConfirmMessage.
   ///
   /// In en, this message translates to:
-  /// **'It will also disappear from this person\'s history and balance. This can\'t be undone.'**
+  /// **'It will also disappear from this person\'s history. This can\'t be undone.'**
   String get occasionRemoveParticipantConfirmMessage;
 
   /// No description provided for @occasionDeleteConfirmTitle.
@@ -3524,7 +3524,7 @@ abstract class AppLocalizations {
   /// No description provided for @occasionDeleteConfirmMessage.
   ///
   /// In en, this message translates to:
-  /// **'{count, plural, =0{This occasion has no contributions recorded yet. This can\'t be undone.} =1{This also removes 1 contribution and updates that person\'s balance. This can\'t be undone.} other{This also removes {count} contributions and updates the balance of everyone who took part. This can\'t be undone.}}'**
+  /// **'{count, plural, =0{This occasion has no contributions recorded yet. This can\'t be undone.} =1{This also removes 1 contribution from that person\'s history. This can\'t be undone.} other{This also removes {count} contributions from the history of everyone who took part. This can\'t be undone.}}'**
   String occasionDeleteConfirmMessage(int count);
 
   /// No description provided for @occasionArchiveConfirmTitle.
@@ -3536,7 +3536,7 @@ abstract class AppLocalizations {
   /// No description provided for @occasionArchiveConfirmMessage.
   ///
   /// In en, this message translates to:
-  /// **'It moves to archived occasions. Its contributions stay in everyone\'s history and balances, and you can restore it any time.'**
+  /// **'It moves to archived occasions. Its contributions stay in everyone\'s history, and you can restore it any time.'**
   String get occasionArchiveConfirmMessage;
 
   /// No description provided for @occasionRestoreConfirmTitle.
@@ -5261,17 +5261,17 @@ abstract class AppLocalizations {
   /// **'Screenshot protection'**
   String get appLockSettingsScreenshotProtectionTitle;
 
-  /// No description provided for @appLockSettingsScreenshotProtectionStatus.
+  /// No description provided for @screenshotsAllowTitle.
   ///
   /// In en, this message translates to:
-  /// **'Always on'**
-  String get appLockSettingsScreenshotProtectionStatus;
+  /// **'Allow screenshots'**
+  String get screenshotsAllowTitle;
 
-  /// No description provided for @appLockSettingsScreenshotProtectionBody.
+  /// No description provided for @screenshotsAllowSubtitle.
   ///
   /// In en, this message translates to:
-  /// **'Screenshots and screen recordings can\'t capture your data, and the recent-apps view shows a placeholder instead. Sharing and exporting still work.'**
-  String get appLockSettingsScreenshotProtectionBody;
+  /// **'When on, your data can appear in screenshots, screen recordings and the recent-apps view.'**
+  String get screenshotsAllowSubtitle;
 
   /// No description provided for @appLockSettingsDisableTitle.
   ///

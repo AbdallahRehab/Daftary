@@ -13,6 +13,7 @@ import 'core/routing/notification_tap_router.dart';
 import 'core/security/app_lifecycle_observer.dart';
 import 'core/security/app_lock_gate.dart';
 import 'core/security/screenshot_protection_service.dart';
+import 'core/security/screenshot_setting.dart';
 import 'core/sync/sync_scheduler.dart';
 import 'features/app_lock/presentation/pages/lock_screen_page.dart';
 import 'features/insights_notifications/presentation/notification_recompute_trigger.dart';
@@ -32,11 +33,13 @@ Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   // Registration only — no I/O (research.md Decision 1).
   await configureDependencies();
-  // 015 FR-020/FR-021 (T065): screenshot/recording protection is always on,
+  // 015 FR-020/FR-021 (T065): screenshot/recording protection starts on,
   // independent of whether App Lock is ever enabled, and on before App
   // Lock's state is read at all — that read is a startup step below. One
   // non-throwing platform call, so awaiting it costs the splash nothing.
+  // 024: then lifted, behind the splash, for a user who allowed screenshots.
   await getIt<ScreenshotProtectionService>().enable();
+  unawaited(getIt<ScreenshotSetting>().applyAtStartup());
   // Startup I/O (saved language/theme, onboarding gate) runs behind the
   // splash instead of before the first frame (019, FR-011). AppStartupGate
   // mounts the router only once it is ready, so appRouter's redirect still

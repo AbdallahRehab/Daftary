@@ -2,9 +2,9 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:injectable/injectable.dart';
 
-/// Always-on foreground screenshot / screen-recording protection
-/// (015 FR-020/FR-021, research.md Decision 1). Enabled unconditionally at
-/// startup — independent of whether App Lock itself is ever turned on.
+/// Foreground screenshot / screen-recording protection (015 FR-020/FR-021,
+/// research.md Decision 1). Enabled at startup, independent of whether App
+/// Lock is ever turned on; only `ScreenshotSetting` lifts it.
 ///
 /// Never interferes with the app's own share-sheet exports (FR-022): the
 /// platform side only blocks *capture of this window*, not data the app

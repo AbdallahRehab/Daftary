@@ -1791,7 +1791,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get occasionArchivedEmptyMessage =>
-      'Occasions you archive will appear here, with their contributions and balances intact.';
+      'Occasions you archive will appear here, with their contributions intact.';
 
   @override
   String get occasionArchivedLabel => 'Archived';
@@ -1963,7 +1963,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get occasionRemoveParticipantConfirmMessage =>
-      'It will also disappear from this person\'s history and balance. This can\'t be undone.';
+      'It will also disappear from this person\'s history. This can\'t be undone.';
 
   @override
   String get occasionDeleteConfirmTitle => 'Delete this occasion?';
@@ -1974,9 +1974,9 @@ class AppLocalizationsEn extends AppLocalizations {
       count,
       locale: localeName,
       other:
-          'This also removes $count contributions and updates the balance of everyone who took part. This can\'t be undone.',
+          'This also removes $count contributions from the history of everyone who took part. This can\'t be undone.',
       one:
-          'This also removes 1 contribution and updates that person\'s balance. This can\'t be undone.',
+          'This also removes 1 contribution from that person\'s history. This can\'t be undone.',
       zero:
           'This occasion has no contributions recorded yet. This can\'t be undone.',
     );
@@ -1988,7 +1988,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get occasionArchiveConfirmMessage =>
-      'It moves to archived occasions. Its contributions stay in everyone\'s history and balances, and you can restore it any time.';
+      'It moves to archived occasions. Its contributions stay in everyone\'s history, and you can restore it any time.';
 
   @override
   String get occasionRestoreConfirmTitle => 'Restore this occasion?';
@@ -2957,11 +2957,11 @@ class AppLocalizationsEn extends AppLocalizations {
       'Screenshot protection';
 
   @override
-  String get appLockSettingsScreenshotProtectionStatus => 'Always on';
+  String get screenshotsAllowTitle => 'Allow screenshots';
 
   @override
-  String get appLockSettingsScreenshotProtectionBody =>
-      'Screenshots and screen recordings can\'t capture your data, and the recent-apps view shows a placeholder instead. Sharing and exporting still work.';
+  String get screenshotsAllowSubtitle =>
+      'When on, your data can appear in screenshots, screen recordings and the recent-apps view.';
 
   @override
   String get appLockSettingsDisableTitle => 'Turn off app lock?';

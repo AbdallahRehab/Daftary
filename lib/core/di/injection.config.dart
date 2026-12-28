@@ -374,6 +374,11 @@ import '../../features/financial_education/presentation/cubit/doubling_time_calc
     as _i811;
 import '../../features/financial_education/presentation/cubit/savings_rate_calculator_cubit.dart'
     as _i66;
+import '../../features/gameya/data/repositories/gameya_repository_impl.dart'
+    as _i887;
+import '../../features/gameya/domain/repositories/gameya_repository.dart'
+    as _i145;
+import '../../features/gameya/presentation/cubit/gameya_cubit.dart' as _i749;
 import '../../features/insights_notifications/data/datasources/budgets_insights_source.dart'
     as _i582;
 import '../../features/insights_notifications/data/datasources/in_memory_notification_last_run_store.dart'
@@ -815,6 +820,7 @@ import '../../features/transactions/domain/usecases/preview_transaction_deletion
     as _i144;
 import '../../features/transactions/domain/usecases/record_repayment.dart'
     as _i426;
+import '../../features/transactions/domain/usecases/split_bill.dart' as _i715;
 import '../../features/transactions/domain/usecases/watch_overview.dart'
     as _i615;
 import '../../features/transactions/domain/usecases/watch_person_balance.dart'
@@ -1282,6 +1288,9 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i56.BudgetAllocationSyncMapper>(),
       ),
     );
+    gh.lazySingleton<_i145.GameyaRepository>(
+      () => _i887.GameyaRepositoryImpl(gh<_i982.AppDatabase>()),
+    );
     gh.factory<_i853.LockScreenCubit>(
       () => _i853.LockScreenCubit(
         gh<_i485.GetAppLockConfig>(),
@@ -1316,6 +1325,9 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.factory<_i95.ParseMessages>(
       () => _i95.ParseMessages(gh<_i924.SmsMessageParser>()),
+    );
+    gh.factory<_i749.GameyaCubit>(
+      () => _i749.GameyaCubit(gh<_i145.GameyaRepository>()),
     );
     gh.lazySingleton<_i754.AIAssistantRepository>(
       () => _i988.AIAssistantRepositoryImpl(
@@ -1684,6 +1696,9 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.factory<_i426.RecordRepayment>(
       () => _i426.RecordRepayment(gh<_i957.TransactionsRepository>()),
+    );
+    gh.factory<_i715.SplitBill>(
+      () => _i715.SplitBill(gh<_i957.TransactionsRepository>()),
     );
     gh.factory<_i615.WatchOverview>(
       () => _i615.WatchOverview(gh<_i957.TransactionsRepository>()),

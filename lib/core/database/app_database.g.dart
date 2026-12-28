@@ -21207,6 +21207,845 @@ class RecurringEntriesCompanion extends UpdateCompanion<RecurringEntryRow> {
   }
 }
 
+class $GameyasTable extends Gameyas with TableInfo<$GameyasTable, GameyaRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $GameyasTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _nameMeta = const VerificationMeta('name');
+  @override
+  late final GeneratedColumn<String> name = GeneratedColumn<String>(
+    'name',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _amountMinorUnitsMeta = const VerificationMeta(
+    'amountMinorUnits',
+  );
+  @override
+  late final GeneratedColumn<int> amountMinorUnits = GeneratedColumn<int>(
+    'amount_minor_units',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _currencyCodeMeta = const VerificationMeta(
+    'currencyCode',
+  );
+  @override
+  late final GeneratedColumn<String> currencyCode = GeneratedColumn<String>(
+    'currency_code',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _membersMeta = const VerificationMeta(
+    'members',
+  );
+  @override
+  late final GeneratedColumn<int> members = GeneratedColumn<int>(
+    'members',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _myTurnMeta = const VerificationMeta('myTurn');
+  @override
+  late final GeneratedColumn<int> myTurn = GeneratedColumn<int>(
+    'my_turn',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _repeatsMeta = const VerificationMeta(
+    'repeats',
+  );
+  @override
+  late final GeneratedColumn<String> repeats = GeneratedColumn<String>(
+    'repeats',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _startDateMeta = const VerificationMeta(
+    'startDate',
+  );
+  @override
+  late final GeneratedColumn<int> startDate = GeneratedColumn<int>(
+    'start_date',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _createdAtMeta = const VerificationMeta(
+    'createdAt',
+  );
+  @override
+  late final GeneratedColumn<int> createdAt = GeneratedColumn<int>(
+    'created_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    name,
+    amountMinorUnits,
+    currencyCode,
+    members,
+    myTurn,
+    repeats,
+    startDate,
+    createdAt,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'gameyas';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<GameyaRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('name')) {
+      context.handle(
+        _nameMeta,
+        name.isAcceptableOrUnknown(data['name']!, _nameMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_nameMeta);
+    }
+    if (data.containsKey('amount_minor_units')) {
+      context.handle(
+        _amountMinorUnitsMeta,
+        amountMinorUnits.isAcceptableOrUnknown(
+          data['amount_minor_units']!,
+          _amountMinorUnitsMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_amountMinorUnitsMeta);
+    }
+    if (data.containsKey('currency_code')) {
+      context.handle(
+        _currencyCodeMeta,
+        currencyCode.isAcceptableOrUnknown(
+          data['currency_code']!,
+          _currencyCodeMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_currencyCodeMeta);
+    }
+    if (data.containsKey('members')) {
+      context.handle(
+        _membersMeta,
+        members.isAcceptableOrUnknown(data['members']!, _membersMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_membersMeta);
+    }
+    if (data.containsKey('my_turn')) {
+      context.handle(
+        _myTurnMeta,
+        myTurn.isAcceptableOrUnknown(data['my_turn']!, _myTurnMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_myTurnMeta);
+    }
+    if (data.containsKey('repeats')) {
+      context.handle(
+        _repeatsMeta,
+        repeats.isAcceptableOrUnknown(data['repeats']!, _repeatsMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_repeatsMeta);
+    }
+    if (data.containsKey('start_date')) {
+      context.handle(
+        _startDateMeta,
+        startDate.isAcceptableOrUnknown(data['start_date']!, _startDateMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_startDateMeta);
+    }
+    if (data.containsKey('created_at')) {
+      context.handle(
+        _createdAtMeta,
+        createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_createdAtMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  GameyaRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return GameyaRow(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      name: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}name'],
+      )!,
+      amountMinorUnits: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}amount_minor_units'],
+      )!,
+      currencyCode: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}currency_code'],
+      )!,
+      members: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}members'],
+      )!,
+      myTurn: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}my_turn'],
+      )!,
+      repeats: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}repeats'],
+      )!,
+      startDate: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}start_date'],
+      )!,
+      createdAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}created_at'],
+      )!,
+    );
+  }
+
+  @override
+  $GameyasTable createAlias(String alias) {
+    return $GameyasTable(attachedDatabase, alias);
+  }
+}
+
+class GameyaRow extends DataClass implements Insertable<GameyaRow> {
+  final String id;
+  final String name;
+
+  /// What each member pays every time.
+  final int amountMinorUnits;
+  final String currencyCode;
+  final int members;
+
+  /// The user's place in the order, from 1.
+  final int myTurn;
+
+  /// `'weekly'` | `'monthly'`.
+  final String repeats;
+
+  /// The first payment, local midnight.
+  final int startDate;
+  final int createdAt;
+  const GameyaRow({
+    required this.id,
+    required this.name,
+    required this.amountMinorUnits,
+    required this.currencyCode,
+    required this.members,
+    required this.myTurn,
+    required this.repeats,
+    required this.startDate,
+    required this.createdAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['name'] = Variable<String>(name);
+    map['amount_minor_units'] = Variable<int>(amountMinorUnits);
+    map['currency_code'] = Variable<String>(currencyCode);
+    map['members'] = Variable<int>(members);
+    map['my_turn'] = Variable<int>(myTurn);
+    map['repeats'] = Variable<String>(repeats);
+    map['start_date'] = Variable<int>(startDate);
+    map['created_at'] = Variable<int>(createdAt);
+    return map;
+  }
+
+  GameyasCompanion toCompanion(bool nullToAbsent) {
+    return GameyasCompanion(
+      id: Value(id),
+      name: Value(name),
+      amountMinorUnits: Value(amountMinorUnits),
+      currencyCode: Value(currencyCode),
+      members: Value(members),
+      myTurn: Value(myTurn),
+      repeats: Value(repeats),
+      startDate: Value(startDate),
+      createdAt: Value(createdAt),
+    );
+  }
+
+  factory GameyaRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return GameyaRow(
+      id: serializer.fromJson<String>(json['id']),
+      name: serializer.fromJson<String>(json['name']),
+      amountMinorUnits: serializer.fromJson<int>(json['amountMinorUnits']),
+      currencyCode: serializer.fromJson<String>(json['currencyCode']),
+      members: serializer.fromJson<int>(json['members']),
+      myTurn: serializer.fromJson<int>(json['myTurn']),
+      repeats: serializer.fromJson<String>(json['repeats']),
+      startDate: serializer.fromJson<int>(json['startDate']),
+      createdAt: serializer.fromJson<int>(json['createdAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'name': serializer.toJson<String>(name),
+      'amountMinorUnits': serializer.toJson<int>(amountMinorUnits),
+      'currencyCode': serializer.toJson<String>(currencyCode),
+      'members': serializer.toJson<int>(members),
+      'myTurn': serializer.toJson<int>(myTurn),
+      'repeats': serializer.toJson<String>(repeats),
+      'startDate': serializer.toJson<int>(startDate),
+      'createdAt': serializer.toJson<int>(createdAt),
+    };
+  }
+
+  GameyaRow copyWith({
+    String? id,
+    String? name,
+    int? amountMinorUnits,
+    String? currencyCode,
+    int? members,
+    int? myTurn,
+    String? repeats,
+    int? startDate,
+    int? createdAt,
+  }) => GameyaRow(
+    id: id ?? this.id,
+    name: name ?? this.name,
+    amountMinorUnits: amountMinorUnits ?? this.amountMinorUnits,
+    currencyCode: currencyCode ?? this.currencyCode,
+    members: members ?? this.members,
+    myTurn: myTurn ?? this.myTurn,
+    repeats: repeats ?? this.repeats,
+    startDate: startDate ?? this.startDate,
+    createdAt: createdAt ?? this.createdAt,
+  );
+  GameyaRow copyWithCompanion(GameyasCompanion data) {
+    return GameyaRow(
+      id: data.id.present ? data.id.value : this.id,
+      name: data.name.present ? data.name.value : this.name,
+      amountMinorUnits: data.amountMinorUnits.present
+          ? data.amountMinorUnits.value
+          : this.amountMinorUnits,
+      currencyCode: data.currencyCode.present
+          ? data.currencyCode.value
+          : this.currencyCode,
+      members: data.members.present ? data.members.value : this.members,
+      myTurn: data.myTurn.present ? data.myTurn.value : this.myTurn,
+      repeats: data.repeats.present ? data.repeats.value : this.repeats,
+      startDate: data.startDate.present ? data.startDate.value : this.startDate,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('GameyaRow(')
+          ..write('id: $id, ')
+          ..write('name: $name, ')
+          ..write('amountMinorUnits: $amountMinorUnits, ')
+          ..write('currencyCode: $currencyCode, ')
+          ..write('members: $members, ')
+          ..write('myTurn: $myTurn, ')
+          ..write('repeats: $repeats, ')
+          ..write('startDate: $startDate, ')
+          ..write('createdAt: $createdAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    name,
+    amountMinorUnits,
+    currencyCode,
+    members,
+    myTurn,
+    repeats,
+    startDate,
+    createdAt,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is GameyaRow &&
+          other.id == this.id &&
+          other.name == this.name &&
+          other.amountMinorUnits == this.amountMinorUnits &&
+          other.currencyCode == this.currencyCode &&
+          other.members == this.members &&
+          other.myTurn == this.myTurn &&
+          other.repeats == this.repeats &&
+          other.startDate == this.startDate &&
+          other.createdAt == this.createdAt);
+}
+
+class GameyasCompanion extends UpdateCompanion<GameyaRow> {
+  final Value<String> id;
+  final Value<String> name;
+  final Value<int> amountMinorUnits;
+  final Value<String> currencyCode;
+  final Value<int> members;
+  final Value<int> myTurn;
+  final Value<String> repeats;
+  final Value<int> startDate;
+  final Value<int> createdAt;
+  final Value<int> rowid;
+  const GameyasCompanion({
+    this.id = const Value.absent(),
+    this.name = const Value.absent(),
+    this.amountMinorUnits = const Value.absent(),
+    this.currencyCode = const Value.absent(),
+    this.members = const Value.absent(),
+    this.myTurn = const Value.absent(),
+    this.repeats = const Value.absent(),
+    this.startDate = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  GameyasCompanion.insert({
+    required String id,
+    required String name,
+    required int amountMinorUnits,
+    required String currencyCode,
+    required int members,
+    required int myTurn,
+    required String repeats,
+    required int startDate,
+    required int createdAt,
+    this.rowid = const Value.absent(),
+  }) : id = Value(id),
+       name = Value(name),
+       amountMinorUnits = Value(amountMinorUnits),
+       currencyCode = Value(currencyCode),
+       members = Value(members),
+       myTurn = Value(myTurn),
+       repeats = Value(repeats),
+       startDate = Value(startDate),
+       createdAt = Value(createdAt);
+  static Insertable<GameyaRow> custom({
+    Expression<String>? id,
+    Expression<String>? name,
+    Expression<int>? amountMinorUnits,
+    Expression<String>? currencyCode,
+    Expression<int>? members,
+    Expression<int>? myTurn,
+    Expression<String>? repeats,
+    Expression<int>? startDate,
+    Expression<int>? createdAt,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (name != null) 'name': name,
+      if (amountMinorUnits != null) 'amount_minor_units': amountMinorUnits,
+      if (currencyCode != null) 'currency_code': currencyCode,
+      if (members != null) 'members': members,
+      if (myTurn != null) 'my_turn': myTurn,
+      if (repeats != null) 'repeats': repeats,
+      if (startDate != null) 'start_date': startDate,
+      if (createdAt != null) 'created_at': createdAt,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  GameyasCompanion copyWith({
+    Value<String>? id,
+    Value<String>? name,
+    Value<int>? amountMinorUnits,
+    Value<String>? currencyCode,
+    Value<int>? members,
+    Value<int>? myTurn,
+    Value<String>? repeats,
+    Value<int>? startDate,
+    Value<int>? createdAt,
+    Value<int>? rowid,
+  }) {
+    return GameyasCompanion(
+      id: id ?? this.id,
+      name: name ?? this.name,
+      amountMinorUnits: amountMinorUnits ?? this.amountMinorUnits,
+      currencyCode: currencyCode ?? this.currencyCode,
+      members: members ?? this.members,
+      myTurn: myTurn ?? this.myTurn,
+      repeats: repeats ?? this.repeats,
+      startDate: startDate ?? this.startDate,
+      createdAt: createdAt ?? this.createdAt,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (name.present) {
+      map['name'] = Variable<String>(name.value);
+    }
+    if (amountMinorUnits.present) {
+      map['amount_minor_units'] = Variable<int>(amountMinorUnits.value);
+    }
+    if (currencyCode.present) {
+      map['currency_code'] = Variable<String>(currencyCode.value);
+    }
+    if (members.present) {
+      map['members'] = Variable<int>(members.value);
+    }
+    if (myTurn.present) {
+      map['my_turn'] = Variable<int>(myTurn.value);
+    }
+    if (repeats.present) {
+      map['repeats'] = Variable<String>(repeats.value);
+    }
+    if (startDate.present) {
+      map['start_date'] = Variable<int>(startDate.value);
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<int>(createdAt.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('GameyasCompanion(')
+          ..write('id: $id, ')
+          ..write('name: $name, ')
+          ..write('amountMinorUnits: $amountMinorUnits, ')
+          ..write('currencyCode: $currencyCode, ')
+          ..write('members: $members, ')
+          ..write('myTurn: $myTurn, ')
+          ..write('repeats: $repeats, ')
+          ..write('startDate: $startDate, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $GameyaPaymentsTable extends GameyaPayments
+    with TableInfo<$GameyaPaymentsTable, GameyaPaymentRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $GameyaPaymentsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _gameyaIdMeta = const VerificationMeta(
+    'gameyaId',
+  );
+  @override
+  late final GeneratedColumn<String> gameyaId = GeneratedColumn<String>(
+    'gameya_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES gameyas (id)',
+    ),
+  );
+  static const VerificationMeta _turnMeta = const VerificationMeta('turn');
+  @override
+  late final GeneratedColumn<int> turn = GeneratedColumn<int>(
+    'turn',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _paidAtMeta = const VerificationMeta('paidAt');
+  @override
+  late final GeneratedColumn<int> paidAt = GeneratedColumn<int>(
+    'paid_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [gameyaId, turn, paidAt];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'gameya_payments';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<GameyaPaymentRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('gameya_id')) {
+      context.handle(
+        _gameyaIdMeta,
+        gameyaId.isAcceptableOrUnknown(data['gameya_id']!, _gameyaIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_gameyaIdMeta);
+    }
+    if (data.containsKey('turn')) {
+      context.handle(
+        _turnMeta,
+        turn.isAcceptableOrUnknown(data['turn']!, _turnMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_turnMeta);
+    }
+    if (data.containsKey('paid_at')) {
+      context.handle(
+        _paidAtMeta,
+        paidAt.isAcceptableOrUnknown(data['paid_at']!, _paidAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_paidAtMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {gameyaId, turn};
+  @override
+  GameyaPaymentRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return GameyaPaymentRow(
+      gameyaId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}gameya_id'],
+      )!,
+      turn: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}turn'],
+      )!,
+      paidAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}paid_at'],
+      )!,
+    );
+  }
+
+  @override
+  $GameyaPaymentsTable createAlias(String alias) {
+    return $GameyaPaymentsTable(attachedDatabase, alias);
+  }
+}
+
+class GameyaPaymentRow extends DataClass
+    implements Insertable<GameyaPaymentRow> {
+  final String gameyaId;
+  final int turn;
+  final int paidAt;
+  const GameyaPaymentRow({
+    required this.gameyaId,
+    required this.turn,
+    required this.paidAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['gameya_id'] = Variable<String>(gameyaId);
+    map['turn'] = Variable<int>(turn);
+    map['paid_at'] = Variable<int>(paidAt);
+    return map;
+  }
+
+  GameyaPaymentsCompanion toCompanion(bool nullToAbsent) {
+    return GameyaPaymentsCompanion(
+      gameyaId: Value(gameyaId),
+      turn: Value(turn),
+      paidAt: Value(paidAt),
+    );
+  }
+
+  factory GameyaPaymentRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return GameyaPaymentRow(
+      gameyaId: serializer.fromJson<String>(json['gameyaId']),
+      turn: serializer.fromJson<int>(json['turn']),
+      paidAt: serializer.fromJson<int>(json['paidAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'gameyaId': serializer.toJson<String>(gameyaId),
+      'turn': serializer.toJson<int>(turn),
+      'paidAt': serializer.toJson<int>(paidAt),
+    };
+  }
+
+  GameyaPaymentRow copyWith({String? gameyaId, int? turn, int? paidAt}) =>
+      GameyaPaymentRow(
+        gameyaId: gameyaId ?? this.gameyaId,
+        turn: turn ?? this.turn,
+        paidAt: paidAt ?? this.paidAt,
+      );
+  GameyaPaymentRow copyWithCompanion(GameyaPaymentsCompanion data) {
+    return GameyaPaymentRow(
+      gameyaId: data.gameyaId.present ? data.gameyaId.value : this.gameyaId,
+      turn: data.turn.present ? data.turn.value : this.turn,
+      paidAt: data.paidAt.present ? data.paidAt.value : this.paidAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('GameyaPaymentRow(')
+          ..write('gameyaId: $gameyaId, ')
+          ..write('turn: $turn, ')
+          ..write('paidAt: $paidAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(gameyaId, turn, paidAt);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is GameyaPaymentRow &&
+          other.gameyaId == this.gameyaId &&
+          other.turn == this.turn &&
+          other.paidAt == this.paidAt);
+}
+
+class GameyaPaymentsCompanion extends UpdateCompanion<GameyaPaymentRow> {
+  final Value<String> gameyaId;
+  final Value<int> turn;
+  final Value<int> paidAt;
+  final Value<int> rowid;
+  const GameyaPaymentsCompanion({
+    this.gameyaId = const Value.absent(),
+    this.turn = const Value.absent(),
+    this.paidAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  GameyaPaymentsCompanion.insert({
+    required String gameyaId,
+    required int turn,
+    required int paidAt,
+    this.rowid = const Value.absent(),
+  }) : gameyaId = Value(gameyaId),
+       turn = Value(turn),
+       paidAt = Value(paidAt);
+  static Insertable<GameyaPaymentRow> custom({
+    Expression<String>? gameyaId,
+    Expression<int>? turn,
+    Expression<int>? paidAt,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (gameyaId != null) 'gameya_id': gameyaId,
+      if (turn != null) 'turn': turn,
+      if (paidAt != null) 'paid_at': paidAt,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  GameyaPaymentsCompanion copyWith({
+    Value<String>? gameyaId,
+    Value<int>? turn,
+    Value<int>? paidAt,
+    Value<int>? rowid,
+  }) {
+    return GameyaPaymentsCompanion(
+      gameyaId: gameyaId ?? this.gameyaId,
+      turn: turn ?? this.turn,
+      paidAt: paidAt ?? this.paidAt,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (gameyaId.present) {
+      map['gameya_id'] = Variable<String>(gameyaId.value);
+    }
+    if (turn.present) {
+      map['turn'] = Variable<int>(turn.value);
+    }
+    if (paidAt.present) {
+      map['paid_at'] = Variable<int>(paidAt.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('GameyaPaymentsCompanion(')
+          ..write('gameyaId: $gameyaId, ')
+          ..write('turn: $turn, ')
+          ..write('paidAt: $paidAt, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$AppDatabase extends GeneratedDatabase {
   _$AppDatabase(QueryExecutor e) : super(e);
   $AppDatabaseManager get managers => $AppDatabaseManager(this);
@@ -21270,6 +22109,8 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   late final $RecurringEntriesTable recurringEntries = $RecurringEntriesTable(
     this,
   );
+  late final $GameyasTable gameyas = $GameyasTable(this);
+  late final $GameyaPaymentsTable gameyaPayments = $GameyaPaymentsTable(this);
   late final Index idxPeopleNormalizedName = Index(
     'idx_people_normalized_name',
     'CREATE INDEX idx_people_normalized_name ON people (normalized_name)',
@@ -21478,6 +22319,8 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     smsMerchantCategoryMappings,
     smsImportSettings,
     recurringEntries,
+    gameyas,
+    gameyaPayments,
     idxPeopleNormalizedName,
     idxPeopleArchived,
     idxTransactionsPersonId,
@@ -35215,6 +36058,675 @@ typedef $$RecurringEntriesTableProcessedTableManager =
       RecurringEntryRow,
       PrefetchHooks Function()
     >;
+typedef $$GameyasTableCreateCompanionBuilder =
+    GameyasCompanion Function({
+      required String id,
+      required String name,
+      required int amountMinorUnits,
+      required String currencyCode,
+      required int members,
+      required int myTurn,
+      required String repeats,
+      required int startDate,
+      required int createdAt,
+      Value<int> rowid,
+    });
+typedef $$GameyasTableUpdateCompanionBuilder =
+    GameyasCompanion Function({
+      Value<String> id,
+      Value<String> name,
+      Value<int> amountMinorUnits,
+      Value<String> currencyCode,
+      Value<int> members,
+      Value<int> myTurn,
+      Value<String> repeats,
+      Value<int> startDate,
+      Value<int> createdAt,
+      Value<int> rowid,
+    });
+
+final class $$GameyasTableReferences
+    extends BaseReferences<_$AppDatabase, $GameyasTable, GameyaRow> {
+  $$GameyasTableReferences(super.$_db, super.$_table, super.$_typedResult);
+
+  static MultiTypedResultKey<$GameyaPaymentsTable, List<GameyaPaymentRow>>
+  _gameyaPaymentsRefsTable(_$AppDatabase db) => MultiTypedResultKey.fromTable(
+    db.gameyaPayments,
+    aliasName: 'gameyas__id__gameya_payments__gameya_id',
+  );
+
+  $$GameyaPaymentsTableProcessedTableManager get gameyaPaymentsRefs {
+    final manager = $$GameyaPaymentsTableTableManager(
+      $_db,
+      $_db.gameyaPayments,
+    ).filter((f) => f.gameyaId.id.sqlEquals($_itemColumn<String>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(_gameyaPaymentsRefsTable($_db));
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
+    );
+  }
+}
+
+class $$GameyasTableFilterComposer
+    extends Composer<_$AppDatabase, $GameyasTable> {
+  $$GameyasTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get name => $composableBuilder(
+    column: $table.name,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get amountMinorUnits => $composableBuilder(
+    column: $table.amountMinorUnits,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get currencyCode => $composableBuilder(
+    column: $table.currencyCode,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get members => $composableBuilder(
+    column: $table.members,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get myTurn => $composableBuilder(
+    column: $table.myTurn,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get repeats => $composableBuilder(
+    column: $table.repeats,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get startDate => $composableBuilder(
+    column: $table.startDate,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  Expression<bool> gameyaPaymentsRefs(
+    Expression<bool> Function($$GameyaPaymentsTableFilterComposer f) f,
+  ) {
+    final $$GameyaPaymentsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.gameyaPayments,
+      getReferencedColumn: (t) => t.gameyaId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$GameyaPaymentsTableFilterComposer(
+            $db: $db,
+            $table: $db.gameyaPayments,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+}
+
+class $$GameyasTableOrderingComposer
+    extends Composer<_$AppDatabase, $GameyasTable> {
+  $$GameyasTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get name => $composableBuilder(
+    column: $table.name,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get amountMinorUnits => $composableBuilder(
+    column: $table.amountMinorUnits,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get currencyCode => $composableBuilder(
+    column: $table.currencyCode,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get members => $composableBuilder(
+    column: $table.members,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get myTurn => $composableBuilder(
+    column: $table.myTurn,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get repeats => $composableBuilder(
+    column: $table.repeats,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get startDate => $composableBuilder(
+    column: $table.startDate,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$GameyasTableAnnotationComposer
+    extends Composer<_$AppDatabase, $GameyasTable> {
+  $$GameyasTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get name =>
+      $composableBuilder(column: $table.name, builder: (column) => column);
+
+  GeneratedColumn<int> get amountMinorUnits => $composableBuilder(
+    column: $table.amountMinorUnits,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get currencyCode => $composableBuilder(
+    column: $table.currencyCode,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get members =>
+      $composableBuilder(column: $table.members, builder: (column) => column);
+
+  GeneratedColumn<int> get myTurn =>
+      $composableBuilder(column: $table.myTurn, builder: (column) => column);
+
+  GeneratedColumn<String> get repeats =>
+      $composableBuilder(column: $table.repeats, builder: (column) => column);
+
+  GeneratedColumn<int> get startDate =>
+      $composableBuilder(column: $table.startDate, builder: (column) => column);
+
+  GeneratedColumn<int> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+
+  Expression<T> gameyaPaymentsRefs<T extends Object>(
+    Expression<T> Function($$GameyaPaymentsTableAnnotationComposer a) f,
+  ) {
+    final $$GameyaPaymentsTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.gameyaPayments,
+      getReferencedColumn: (t) => t.gameyaId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$GameyaPaymentsTableAnnotationComposer(
+            $db: $db,
+            $table: $db.gameyaPayments,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+}
+
+class $$GameyasTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $GameyasTable,
+          GameyaRow,
+          $$GameyasTableFilterComposer,
+          $$GameyasTableOrderingComposer,
+          $$GameyasTableAnnotationComposer,
+          $$GameyasTableCreateCompanionBuilder,
+          $$GameyasTableUpdateCompanionBuilder,
+          (GameyaRow, $$GameyasTableReferences),
+          GameyaRow,
+          PrefetchHooks Function({bool gameyaPaymentsRefs})
+        > {
+  $$GameyasTableTableManager(_$AppDatabase db, $GameyasTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$GameyasTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$GameyasTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$GameyasTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<String> name = const Value.absent(),
+                Value<int> amountMinorUnits = const Value.absent(),
+                Value<String> currencyCode = const Value.absent(),
+                Value<int> members = const Value.absent(),
+                Value<int> myTurn = const Value.absent(),
+                Value<String> repeats = const Value.absent(),
+                Value<int> startDate = const Value.absent(),
+                Value<int> createdAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => GameyasCompanion(
+                id: id,
+                name: name,
+                amountMinorUnits: amountMinorUnits,
+                currencyCode: currencyCode,
+                members: members,
+                myTurn: myTurn,
+                repeats: repeats,
+                startDate: startDate,
+                createdAt: createdAt,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String id,
+                required String name,
+                required int amountMinorUnits,
+                required String currencyCode,
+                required int members,
+                required int myTurn,
+                required String repeats,
+                required int startDate,
+                required int createdAt,
+                Value<int> rowid = const Value.absent(),
+              }) => GameyasCompanion.insert(
+                id: id,
+                name: name,
+                amountMinorUnits: amountMinorUnits,
+                currencyCode: currencyCode,
+                members: members,
+                myTurn: myTurn,
+                repeats: repeats,
+                startDate: startDate,
+                createdAt: createdAt,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$GameyasTable, GameyaRow>(table),
+                  $$GameyasTableReferences(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: ({gameyaPaymentsRefs = false}) {
+            return PrefetchHooks(
+              db: db,
+              explicitlyWatchedTables: [
+                if (gameyaPaymentsRefs) db.gameyaPayments,
+              ],
+              addJoins: null,
+              getPrefetchedDataCallback: (items) async {
+                return [
+                  if (gameyaPaymentsRefs)
+                    await $_getPrefetchedData<
+                      GameyaRow,
+                      $GameyasTable,
+                      GameyaPaymentRow
+                    >(
+                      currentTable: table,
+                      referencedTable: $$GameyasTableReferences
+                          ._gameyaPaymentsRefsTable(db),
+                      managerFromTypedResult: (p0) => $$GameyasTableReferences(
+                        db,
+                        table,
+                        p0,
+                      ).gameyaPaymentsRefs,
+                      referencedItemsForCurrentItem: (item, referencedItems) =>
+                          referencedItems.where((e) => e.gameyaId == item.id),
+                      typedResults: items,
+                    ),
+                ];
+              },
+            );
+          },
+        ),
+      );
+}
+
+typedef $$GameyasTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $GameyasTable,
+      GameyaRow,
+      $$GameyasTableFilterComposer,
+      $$GameyasTableOrderingComposer,
+      $$GameyasTableAnnotationComposer,
+      $$GameyasTableCreateCompanionBuilder,
+      $$GameyasTableUpdateCompanionBuilder,
+      (GameyaRow, $$GameyasTableReferences),
+      GameyaRow,
+      PrefetchHooks Function({bool gameyaPaymentsRefs})
+    >;
+typedef $$GameyaPaymentsTableCreateCompanionBuilder =
+    GameyaPaymentsCompanion Function({
+      required String gameyaId,
+      required int turn,
+      required int paidAt,
+      Value<int> rowid,
+    });
+typedef $$GameyaPaymentsTableUpdateCompanionBuilder =
+    GameyaPaymentsCompanion Function({
+      Value<String> gameyaId,
+      Value<int> turn,
+      Value<int> paidAt,
+      Value<int> rowid,
+    });
+
+final class $$GameyaPaymentsTableReferences
+    extends
+        BaseReferences<_$AppDatabase, $GameyaPaymentsTable, GameyaPaymentRow> {
+  $$GameyaPaymentsTableReferences(
+    super.$_db,
+    super.$_table,
+    super.$_typedResult,
+  );
+
+  static $GameyasTable _gameyaIdTable(_$AppDatabase db) =>
+      db.gameyas.createAlias('gameya_payments__gameya_id__gameyas__id');
+
+  $$GameyasTableProcessedTableManager get gameyaId {
+    final $_column = $_itemColumn<String>('gameya_id')!;
+
+    final manager = $$GameyasTableTableManager(
+      $_db,
+      $_db.gameyas,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_gameyaIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+}
+
+class $$GameyaPaymentsTableFilterComposer
+    extends Composer<_$AppDatabase, $GameyaPaymentsTable> {
+  $$GameyaPaymentsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<int> get turn => $composableBuilder(
+    column: $table.turn,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get paidAt => $composableBuilder(
+    column: $table.paidAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  $$GameyasTableFilterComposer get gameyaId {
+    final $$GameyasTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.gameyaId,
+      referencedTable: $db.gameyas,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$GameyasTableFilterComposer(
+            $db: $db,
+            $table: $db.gameyas,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$GameyaPaymentsTableOrderingComposer
+    extends Composer<_$AppDatabase, $GameyaPaymentsTable> {
+  $$GameyaPaymentsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<int> get turn => $composableBuilder(
+    column: $table.turn,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get paidAt => $composableBuilder(
+    column: $table.paidAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  $$GameyasTableOrderingComposer get gameyaId {
+    final $$GameyasTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.gameyaId,
+      referencedTable: $db.gameyas,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$GameyasTableOrderingComposer(
+            $db: $db,
+            $table: $db.gameyas,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$GameyaPaymentsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $GameyaPaymentsTable> {
+  $$GameyaPaymentsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<int> get turn =>
+      $composableBuilder(column: $table.turn, builder: (column) => column);
+
+  GeneratedColumn<int> get paidAt =>
+      $composableBuilder(column: $table.paidAt, builder: (column) => column);
+
+  $$GameyasTableAnnotationComposer get gameyaId {
+    final $$GameyasTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.gameyaId,
+      referencedTable: $db.gameyas,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$GameyasTableAnnotationComposer(
+            $db: $db,
+            $table: $db.gameyas,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$GameyaPaymentsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $GameyaPaymentsTable,
+          GameyaPaymentRow,
+          $$GameyaPaymentsTableFilterComposer,
+          $$GameyaPaymentsTableOrderingComposer,
+          $$GameyaPaymentsTableAnnotationComposer,
+          $$GameyaPaymentsTableCreateCompanionBuilder,
+          $$GameyaPaymentsTableUpdateCompanionBuilder,
+          (GameyaPaymentRow, $$GameyaPaymentsTableReferences),
+          GameyaPaymentRow,
+          PrefetchHooks Function({bool gameyaId})
+        > {
+  $$GameyaPaymentsTableTableManager(
+    _$AppDatabase db,
+    $GameyaPaymentsTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$GameyaPaymentsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$GameyaPaymentsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$GameyaPaymentsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> gameyaId = const Value.absent(),
+                Value<int> turn = const Value.absent(),
+                Value<int> paidAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => GameyaPaymentsCompanion(
+                gameyaId: gameyaId,
+                turn: turn,
+                paidAt: paidAt,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String gameyaId,
+                required int turn,
+                required int paidAt,
+                Value<int> rowid = const Value.absent(),
+              }) => GameyaPaymentsCompanion.insert(
+                gameyaId: gameyaId,
+                turn: turn,
+                paidAt: paidAt,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$GameyaPaymentsTable, GameyaPaymentRow>(table),
+                  $$GameyaPaymentsTableReferences(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: ({gameyaId = false}) {
+            return PrefetchHooks(
+              db: db,
+              explicitlyWatchedTables: [],
+              addJoins:
+                  <
+                    T extends TableManagerState<
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic
+                    >
+                  >(state) {
+                    if (gameyaId) {
+                      state =
+                          state.withJoin(
+                                currentTable: table,
+                                currentColumn: table.gameyaId,
+                                referencedTable: $$GameyaPaymentsTableReferences
+                                    ._gameyaIdTable(db),
+                                referencedColumn:
+                                    $$GameyaPaymentsTableReferences
+                                        ._gameyaIdTable(db)
+                                        .id,
+                              )
+                              as T;
+                    }
+
+                    return state;
+                  },
+              getPrefetchedDataCallback: (items) async {
+                return [];
+              },
+            );
+          },
+        ),
+      );
+}
+
+typedef $$GameyaPaymentsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $GameyaPaymentsTable,
+      GameyaPaymentRow,
+      $$GameyaPaymentsTableFilterComposer,
+      $$GameyaPaymentsTableOrderingComposer,
+      $$GameyaPaymentsTableAnnotationComposer,
+      $$GameyaPaymentsTableCreateCompanionBuilder,
+      $$GameyaPaymentsTableUpdateCompanionBuilder,
+      (GameyaPaymentRow, $$GameyaPaymentsTableReferences),
+      GameyaPaymentRow,
+      PrefetchHooks Function({bool gameyaId})
+    >;
 
 class $AppDatabaseManager {
   final _$AppDatabase _db;
@@ -35308,4 +36820,8 @@ class $AppDatabaseManager {
       $$SmsImportSettingsTableTableManager(_db, _db.smsImportSettings);
   $$RecurringEntriesTableTableManager get recurringEntries =>
       $$RecurringEntriesTableTableManager(_db, _db.recurringEntries);
+  $$GameyasTableTableManager get gameyas =>
+      $$GameyasTableTableManager(_db, _db.gameyas);
+  $$GameyaPaymentsTableTableManager get gameyaPayments =>
+      $$GameyaPaymentsTableTableManager(_db, _db.gameyaPayments);
 }

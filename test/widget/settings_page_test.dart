@@ -33,10 +33,7 @@ void main() {
     return MaterialApp(
       localizationsDelegates: AppLocalizations.localizationsDelegates,
       supportedLocales: AppLocalizations.supportedLocales,
-      home: BlocProvider<SettingsCubit>.value(
-        value: cubit,
-        child: page,
-      ),
+      home: BlocProvider<SettingsCubit>.value(value: cubit, child: page),
     );
   }
 

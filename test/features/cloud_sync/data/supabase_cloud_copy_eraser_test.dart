@@ -45,9 +45,7 @@ void main() {
     storage = _MockStorage();
     supabase = _UnreachableSupabase();
     localWipes = 0;
-    when(
-      () => storage.delete(key: any(named: 'key')),
-    ).thenAnswer((_) async {});
+    when(() => storage.delete(key: any(named: 'key'))).thenAnswer((_) async {});
   });
   tearDown(() => h.close());
 

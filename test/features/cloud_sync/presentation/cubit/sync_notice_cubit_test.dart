@@ -21,10 +21,8 @@ void main() {
     ).thenAnswer((_) async => const Right(unit));
   });
 
-  SyncNoticeCubit build() => SyncNoticeCubit(
-    WatchSyncStatus(repository),
-    SetSyncEnabled(repository),
-  );
+  SyncNoticeCubit build() =>
+      SyncNoticeCubit(WatchSyncStatus(repository), SetSyncEnabled(repository));
 
   void statusIs({required bool available, required bool noticeShown}) =>
       when(() => repository.watchStatus()).thenAnswer(
@@ -46,10 +44,7 @@ void main() {
     },
     expect: () => const [
       SyncNoticeState(visibility: SyncNoticeVisibility.show),
-      SyncNoticeState(
-        visibility: SyncNoticeVisibility.hidden,
-        isSaving: true,
-      ),
+      SyncNoticeState(visibility: SyncNoticeVisibility.hidden, isSaving: true),
       SyncNoticeState(visibility: SyncNoticeVisibility.hidden),
     ],
     verify: (_) {

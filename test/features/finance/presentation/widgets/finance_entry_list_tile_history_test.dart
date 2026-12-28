@@ -126,11 +126,7 @@ void main() {
       if (locale.languageCode == 'en') {
         expect(
           find.text(
-            l10n.changeHistoryChange(
-              l10n.amountLabel,
-              '300 EGP',
-              '450 EGP',
-            ),
+            l10n.changeHistoryChange(l10n.amountLabel, '300 EGP', '450 EGP'),
           ),
           findsOneWidget,
         );

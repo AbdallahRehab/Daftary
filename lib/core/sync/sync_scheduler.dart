@@ -168,7 +168,9 @@ class SyncScheduler {
   /// Either answer is the user's own choice, so it also settles the
   /// first-run question ([_mayReachCloud]) in the same write.
   Future<void> setEnabled(bool enabled) async {
-    await _store.writeState((s) => s.copyWith(enabled: enabled, noticeShown: true));
+    await _store.writeState(
+      (s) => s.copyWith(enabled: enabled, noticeShown: true),
+    );
     if (!enabled) {
       _supabase.stopAutoRefresh();
       _setStatus(SchedulerState.disabled);

@@ -44,10 +44,7 @@ class SyncNoticeCubit extends Cubit<SyncNoticeState> {
   Future<bool> answer({required bool enableBackup}) async {
     if (state.visibility != SyncNoticeVisibility.show) return false;
     emit(
-      state.copyWith(
-        visibility: SyncNoticeVisibility.hidden,
-        isSaving: true,
-      ),
+      state.copyWith(visibility: SyncNoticeVisibility.hidden, isSaving: true),
     );
     final result = await _setEnabled(enableBackup);
     if (!isClosed) emit(state.copyWith(isSaving: false));

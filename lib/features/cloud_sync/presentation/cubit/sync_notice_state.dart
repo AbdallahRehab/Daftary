@@ -14,10 +14,7 @@ class SyncNoticeState extends Equatable {
   final SyncNoticeVisibility visibility;
   final bool isSaving;
 
-  SyncNoticeState copyWith({
-    SyncNoticeVisibility? visibility,
-    bool? isSaving,
-  }) {
+  SyncNoticeState copyWith({SyncNoticeVisibility? visibility, bool? isSaving}) {
     return SyncNoticeState(
       visibility: visibility ?? this.visibility,
       isSaving: isSaving ?? this.isSaving,

@@ -169,9 +169,8 @@ void main() {
         followsDeviceLanguage: true,
       ),
     ],
-    verify: (_) => verify(
-      () => settingsRepository.setLanguagePreference(null),
-    ).called(1),
+    verify: (_) =>
+        verify(() => settingsRepository.setLanguagePreference(null)).called(1),
   );
 
   group('initialize', () {

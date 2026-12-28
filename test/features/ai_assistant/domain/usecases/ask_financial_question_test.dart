@@ -137,10 +137,7 @@ void main() {
         expect(value.question.status, MessageStatus.sent);
         expect(value.question.content, 'How much on food this month?');
         expect(value.answer.sender, MessageSender.assistant);
-        expect(
-          value.answer.content,
-          'You spent 3,500 EGP on Food this month.',
-        );
+        expect(value.answer.content, 'You spent 3,500 EGP on Food this month.');
         expect(refs(value.answer.groundingRefsJson), [
           {
             'toolName': 'getCategorySpend',

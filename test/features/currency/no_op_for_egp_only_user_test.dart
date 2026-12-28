@@ -384,10 +384,7 @@ void main() {
       expect(summary.nativeNets, isEmpty);
     }
 
-    expect(
-      formatter.formatWithSymbol(overview.totalOwedToUser!),
-      '1,100 EGP',
-    );
+    expect(formatter.formatWithSymbol(overview.totalOwedToUser!), '1,100 EGP');
     expect(formatter.formatWithSymbol(overview.totalUserOwes!), '750.25 EGP');
   });
 

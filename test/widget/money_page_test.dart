@@ -17,10 +17,7 @@ void main() {
     final router = GoRouter(
       initialLocation: MoneyPage.location,
       routes: [
-        GoRoute(
-          path: MoneyPage.location,
-          builder: (_, _) => const MoneyPage(),
-        ),
+        GoRoute(path: MoneyPage.location, builder: (_, _) => const MoneyPage()),
         for (final path in [
           '/finance',
           '/finance/reports',
@@ -31,10 +28,8 @@ void main() {
         ])
           GoRoute(
             path: path,
-            builder: (_, state) => Scaffold(
-              appBar: AppBar(),
-              body: Text('stub:${state.uri}'),
-            ),
+            builder: (_, state) =>
+                Scaffold(appBar: AppBar(), body: Text('stub:${state.uri}')),
           ),
       ],
     );

@@ -24,8 +24,7 @@ String personStatementText({
   // Isolated so an amount or a date never reorders inside Arabic text. Its
   // own first letter sets the direction: `1,700 ج.م` reads right to left.
   String isolate(String text) => '\u2068$text\u2069';
-  String money(Money amount) =>
-      isolate(amounts.formatWithSymbol(amount.abs()));
+  String money(Money amount) => isolate(amounts.formatWithSymbol(amount.abs()));
 
   final counted = history.where(countsInBalance).toList();
   final balances = runningBalances(counted);

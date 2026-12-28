@@ -177,10 +177,8 @@ void main() {
     expect(tester.widget<SwitchListTile>(tile).value, isTrue);
     expect(screenshotCalls, ['disable']);
     verify(
-      () => secureStorage.write(
-        key: ScreenshotSetting.storageKey,
-        value: 'true',
-      ),
+      () =>
+          secureStorage.write(key: ScreenshotSetting.storageKey, value: 'true'),
     ).called(1);
 
     await tester.tap(tile);

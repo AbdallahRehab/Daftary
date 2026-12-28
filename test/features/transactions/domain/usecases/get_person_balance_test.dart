@@ -120,15 +120,18 @@ void main() {
       expect(await netOf('p1'), Money.zero(Currency.egp));
     });
 
-    test('a contribution expected back is not a loan either (022 Q1)', () async {
-      await contribute(
-        key: 'c1',
-        minorUnits: 100000,
-        countsTowardBalance: true,
-      );
+    test(
+      'a contribution expected back is not a loan either (022 Q1)',
+      () async {
+        await contribute(
+          key: 'c1',
+          minorUnits: 100000,
+          countsTowardBalance: true,
+        );
 
-      expect(await netOf('p1'), Money.zero(Currency.egp));
-    });
+        expect(await netOf('p1'), Money.zero(Currency.egp));
+      },
+    );
 
     test('ordinary and repayment rows are unaffected by the new predicate '
         '(FR-023)', () async {

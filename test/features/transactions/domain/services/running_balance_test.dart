@@ -30,11 +30,7 @@ void main() {
       runningBalances([
         row(const Money.egp(150000), given),
         row(const Money.egp(100000), given),
-        row(
-          const Money.egp(250000),
-          received,
-          kind: TransactionKind.repayment,
-        ),
+        row(const Money.egp(250000), received, kind: TransactionKind.repayment),
         row(const Money.egp(5000), received),
       ]),
       const [

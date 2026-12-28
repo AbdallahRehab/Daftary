@@ -96,9 +96,9 @@ void main() {
     (null, findsNothing),
   ]) {
     testWidgets('call and WhatsApp for phone number $phone', (tester) async {
-      when(() => peopleRepository.getPersonById('p1')).thenAnswer(
-        (_) async => Right(ahmed.copyWith(phoneNumber: phone)),
-      );
+      when(
+        () => peopleRepository.getPersonById('p1'),
+      ).thenAnswer((_) async => Right(ahmed.copyWith(phoneNumber: phone)));
       when(() => transactionsRepository.getPersonBalance('p1')).thenAnswer(
         (_) async =>
             const Right(PersonBalance(personId: 'p1', net: Money.egp(150000))),
@@ -115,61 +115,52 @@ void main() {
     });
   }
 
-  testWidgets(
-    'renders the balance headline and lists transactions newest first'
-    ' with the balance after each',
-    (tester) async {
-      final older = MoneyTransaction(
-        id: 't1',
-        idempotencyKey: 'k1',
-        personId: 'p1',
-        amount: const Money.egp(200000),
-        direction: TransactionDirection.given,
-        kind: TransactionKind.initialExchange,
-        date: DateTime(2026, 1, 1),
-        createdAt: DateTime(2026, 1, 1),
-      );
-      final newer = MoneyTransaction(
-        id: 't2',
-        idempotencyKey: 'k2',
-        personId: 'p1',
-        amount: const Money.egp(50000),
-        direction: TransactionDirection.received,
-        kind: TransactionKind.initialExchange,
-        date: DateTime(2026, 1, 2),
-        createdAt: DateTime(2026, 1, 2),
-      );
+  testWidgets('renders the balance headline and lists transactions newest first'
+      ' with the balance after each', (tester) async {
+    final older = MoneyTransaction(
+      id: 't1',
+      idempotencyKey: 'k1',
+      personId: 'p1',
+      amount: const Money.egp(200000),
+      direction: TransactionDirection.given,
+      kind: TransactionKind.initialExchange,
+      date: DateTime(2026, 1, 1),
+      createdAt: DateTime(2026, 1, 1),
+    );
+    final newer = MoneyTransaction(
+      id: 't2',
+      idempotencyKey: 'k2',
+      personId: 'p1',
+      amount: const Money.egp(50000),
+      direction: TransactionDirection.received,
+      kind: TransactionKind.initialExchange,
+      date: DateTime(2026, 1, 2),
+      createdAt: DateTime(2026, 1, 2),
+    );
 
-      when(
-        () => peopleRepository.getPersonById('p1'),
-      ).thenAnswer((_) async => Right(ahmed));
-      when(() => transactionsRepository.getPersonBalance('p1')).thenAnswer(
-        (_) async =>
-            const Right(PersonBalance(personId: 'p1', net: Money.egp(150000))),
-      );
-      when(
-        () => transactionsRepository.getPersonHistory('p1'),
-      ).thenAnswer((_) async => Right([older, newer]));
+    when(
+      () => peopleRepository.getPersonById('p1'),
+    ).thenAnswer((_) async => Right(ahmed));
+    when(() => transactionsRepository.getPersonBalance('p1')).thenAnswer(
+      (_) async =>
+          const Right(PersonBalance(personId: 'p1', net: Money.egp(150000))),
+    );
+    when(
+      () => transactionsRepository.getPersonHistory('p1'),
+    ).thenAnswer((_) async => Right([older, newer]));
 
-      await tester.pumpWidget(wrap(const PersonDetailPage(personId: 'p1')));
-      await tester.pumpAndSettle();
+    await tester.pumpWidget(wrap(const PersonDetailPage(personId: 'p1')));
+    await tester.pumpAndSettle();
 
-      expect(find.text('Ahmed owes you 1,500 EGP'), findsOneWidget);
+    expect(find.text('Ahmed owes you 1,500 EGP'), findsOneWidget);
 
-      final tiles = tester.widgetList<TransactionListTile>(
-        find.byType(TransactionListTile),
-      );
-      expect(tiles.map((t) => t.transaction.id), ['t2', 't1']);
-      expect(
-        find.text('After this, they owe you 1,500 EGP'),
-        findsOneWidget,
-      );
-      expect(
-        find.text('After this, they owe you 2,000 EGP'),
-        findsOneWidget,
-      );
-    },
-  );
+    final tiles = tester.widgetList<TransactionListTile>(
+      find.byType(TransactionListTile),
+    );
+    expect(tiles.map((t) => t.transaction.id), ['t2', 't1']);
+    expect(find.text('After this, they owe you 1,500 EGP'), findsOneWidget);
+    expect(find.text('After this, they owe you 2,000 EGP'), findsOneWidget);
+  });
 
   testWidgets('shows "Settled" when the net balance is zero', (tester) async {
     when(

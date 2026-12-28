@@ -117,9 +117,7 @@ void main() {
 
   group('success (T012)', () {
     testWidgets('people come first: balances, quick actions, the per-person '
-        'lists, then the user\'s own finance', (
-      tester,
-    ) async {
+        'lists, then the user\'s own finance', (tester) async {
       await pump(tester, success);
 
       expect(find.text(en.homeTitle), findsOneWidget);

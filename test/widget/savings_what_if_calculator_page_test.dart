@@ -200,10 +200,7 @@ void main() {
       find.text(en.savingsWhatIfResultByDate(dateText, '6,500 EGP')),
       findsOneWidget,
     );
-    expect(
-      find.text(en.savingsWhatIfCompareMore('1,500 EGP')),
-      findsOneWidget,
-    );
+    expect(find.text(en.savingsWhatIfCompareMore('1,500 EGP')), findsOneWidget);
     expect(
       find.text(en.savingsWhatIfApplyExplainDate(dateText, '6,500 EGP')),
       findsOneWidget,

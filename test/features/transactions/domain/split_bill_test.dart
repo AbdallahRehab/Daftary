@@ -1,5 +1,4 @@
-import 'package:daftary/core/database/app_database.dart'
-    hide MoneyTransaction;
+import 'package:daftary/core/database/app_database.dart' hide MoneyTransaction;
 import 'package:daftary/core/money/money.dart';
 import 'package:daftary/features/transactions/data/repositories/transactions_repository_impl.dart';
 import 'package:daftary/features/transactions/domain/services/split_evenly.dart';

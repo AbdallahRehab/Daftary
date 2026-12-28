@@ -40,8 +40,10 @@ class _SplitBillPageState extends State<SplitBillPage> {
   /// One id for the life of the form, so a retry never records a share
   /// twice.
   final String _billId = const Uuid().v4();
-  final Stream<Either<Failure, List<Person>>> _people =
-      getIt<WatchActivePeople>()();
+  /// The people to choose from; `null` until loaded. Listened to here and not
+  /// in the list, which drops and rebuilds its rows as it scrolls.
+  Either<Failure, List<Person>>? _people;
+  late final StreamSubscription<Either<Failure, List<Person>>> _subscription;
   final TextEditingController _amount = TextEditingController();
   final TextEditingController _note = TextEditingController();
   final Set<String> _selected = {};
@@ -56,7 +58,16 @@ class _SplitBillPageState extends State<SplitBillPage> {
   bool _started = false;
 
   @override
+  void initState() {
+    super.initState();
+    _subscription = getIt<WatchActivePeople>()().listen(
+      (people) => setState(() => _people = people),
+    );
+  }
+
+  @override
   void dispose() {
+    unawaited(_subscription.cancel());
     _amount.dispose();
     _note.dispose();
     super.dispose();
@@ -143,8 +154,7 @@ class _SplitBillPageState extends State<SplitBillPage> {
             // A total too small to give everyone a share is refused too.
             errorText:
                 _checked &&
-                    (_total == null ||
-                        (_selected.isNotEmpty && shares == null))
+                    (_total == null || (_selected.isNotEmpty && shares == null))
                 ? l10n.amountInvalidError
                 : null,
             onChanged: (_) => setState(() {}),
@@ -184,43 +194,32 @@ class _SplitBillPageState extends State<SplitBillPage> {
               l10n.splitPeopleRequired,
               style: TextStyle(color: Theme.of(context).colorScheme.error),
             ),
-          StreamBuilder(
-            stream: _people,
-            builder: (context, snapshot) {
-              final result = snapshot.data;
-              if (result == null) {
-                return const Center(child: CircularProgressIndicator());
-              }
-              return result.match(
-                (failure) => Text(l10n.messageFor(failure)),
-                (people) => people.isEmpty
-                    ? Text(l10n.splitNoPeople)
-                    : Column(
-                        children: [
-                          for (final person in people)
-                            CheckboxListTile(
-                              contentPadding: EdgeInsets.zero,
-                              title: Text(person.name),
-                              secondary: switch (shares?[person.id]) {
-                                final share? => Text(
-                                  money.formatWithSymbol(share),
-                                ),
-                                null => null,
-                              },
-                              value: _selected.contains(person.id),
-                              onChanged: _started
-                                  ? null
-                                  : (value) => setState(
-                                      () => value ?? false
-                                          ? _selected.add(person.id)
-                                          : _selected.remove(person.id),
-                                    ),
-                            ),
-                        ],
-                      ),
-              );
-            },
-          ),
+          ...switch (_people) {
+            null => const [Center(child: CircularProgressIndicator())],
+            final people => people.match(
+              (failure) => [Text(l10n.messageFor(failure))],
+              (people) => [
+                if (people.isEmpty) Text(l10n.splitNoPeople),
+                for (final person in people)
+                  CheckboxListTile(
+                    contentPadding: EdgeInsets.zero,
+                    title: Text(person.name),
+                    secondary: switch (shares?[person.id]) {
+                      final share? => Text(money.formatWithSymbol(share)),
+                      null => null,
+                    },
+                    value: _selected.contains(person.id),
+                    onChanged: _started
+                        ? null
+                        : (value) => setState(
+                            () => value ?? false
+                                ? _selected.add(person.id)
+                                : _selected.remove(person.id),
+                          ),
+                  ),
+              ],
+            ),
+          },
           const SizedBox(height: AppSpacing.lg),
           AppButton(
             label: l10n.commonSave,

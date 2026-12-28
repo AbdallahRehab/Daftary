@@ -890,6 +890,24 @@ abstract class AppLocalizations {
   /// **'Settled'**
   String get personDetailSettled;
 
+  /// No description provided for @balanceAfterTheyOweYou.
+  ///
+  /// In en, this message translates to:
+  /// **'After this, they owe you {amount}'**
+  String balanceAfterTheyOweYou(String amount);
+
+  /// No description provided for @balanceAfterYouOweThem.
+  ///
+  /// In en, this message translates to:
+  /// **'After this, you owe them {amount}'**
+  String balanceAfterYouOweThem(String amount);
+
+  /// No description provided for @balanceAfterSettled.
+  ///
+  /// In en, this message translates to:
+  /// **'After this, you\'re settled'**
+  String get balanceAfterSettled;
+
   /// No description provided for @historyEmptyTitle.
   ///
   /// In en, this message translates to:

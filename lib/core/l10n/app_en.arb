@@ -216,6 +216,23 @@
     }
   },
   "personDetailSettled": "Settled",
+  "balanceAfterTheyOweYou": "After this, they owe you {amount}",
+  "@balanceAfterTheyOweYou": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "balanceAfterYouOweThem": "After this, you owe them {amount}",
+  "@balanceAfterYouOweThem": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "balanceAfterSettled": "After this, you're settled",
   "historyEmptyTitle": "No transactions yet",
   "historyEmptyMessage": "Record a transaction with {name} to start tracking your balance.",
   "@historyEmptyMessage": {

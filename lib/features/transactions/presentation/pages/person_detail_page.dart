@@ -23,6 +23,7 @@ import '../../../currency/presentation/widgets/rate_needed_banner.dart';
 import '../../../people/domain/entities/person.dart';
 import '../../domain/entities/money_transaction.dart';
 import '../../domain/entities/person_balance.dart';
+import '../../domain/services/running_balance.dart';
 import '../cubit/person_detail_cubit.dart';
 import '../cubit/person_detail_state.dart';
 import '../widgets/balance_amount_text.dart';
@@ -33,7 +34,7 @@ import '../widgets/transaction_list_tile.dart';
 import 'transaction_edit_page.dart';
 
 /// Opening a person shows their current balance/status and full
-/// chronological history (User Story 2).
+/// history, newest first (User Story 2).
 class PersonDetailPage extends StatelessWidget {
   const PersonDetailPage({required this.personId, super.key});
 
@@ -154,6 +155,7 @@ class _PersonDetailView extends StatelessWidget {
           // screen — color it the same way its amount is colored
           // everywhere else (Overview rows, the balance badge, transaction
           // amounts) instead of leaving it in the default text color.
+          final balancesAfter = runningBalances(state.history);
           final headlineColor = switch (status) {
             RelationshipStatus.theyOweYou => context.financeColors.positive,
             RelationshipStatus.youOweThem => context.financeColors.negative,
@@ -229,8 +231,8 @@ class _PersonDetailView extends StatelessWidget {
                       const EdgeInsets.only(bottom: 88) +
                       AppGlassInsets.of(context).copyWith(top: 0),
                   sliver: SliverList.separated(
-                    // Oldest first — FR-010 and US2's acceptance scenarios
-                    // both require chronological order.
+                    // Newest first (001 FR-010 as amended): the state keeps
+                    // the history oldest first, so rows are read backwards.
                     itemCount: state.history.length,
                     separatorBuilder: (context, index) => Divider(
                       height: 1,
@@ -239,7 +241,8 @@ class _PersonDetailView extends StatelessWidget {
                       color: Theme.of(context).colorScheme.outlineVariant,
                     ),
                     itemBuilder: (context, index) {
-                      final transaction = state.history[index];
+                      final row = state.history.length - 1 - index;
+                      final transaction = state.history[row];
                       return BlocSelector<
                         SyncConflictsCubit,
                         SyncConflictsState,
@@ -251,6 +254,7 @@ class _PersonDetailView extends StatelessWidget {
                         ),
                         builder: (context, conflict) => TransactionListTile(
                           transaction: transaction,
+                          balanceAfter: balancesAfter[row],
                           primaryCurrency: state.primaryCurrency,
                           occasionName:
                               state.occasionNames[transaction.occasionId],

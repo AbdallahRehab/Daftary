@@ -449,6 +449,19 @@ class AppLocalizationsAr extends AppLocalizations {
   String get personDetailSettled => 'تمت التسوية';
 
   @override
+  String balanceAfterTheyOweYou(String amount) {
+    return 'بعدها ليك عنده $amount';
+  }
+
+  @override
+  String balanceAfterYouOweThem(String amount) {
+    return 'بعدها عليك له $amount';
+  }
+
+  @override
+  String get balanceAfterSettled => 'بعدها مفيش فلوس بينكم';
+
+  @override
   String get historyEmptyTitle => 'لا توجد معاملات بعد';
 
   @override

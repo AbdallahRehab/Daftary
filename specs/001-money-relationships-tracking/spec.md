@@ -146,7 +146,7 @@ A user wants to fix a transaction they entered incorrectly (wrong amount, wrong 
 - **FR-007**: The system MUST default to Egyptian Pounds (EGP) as the transaction currency for this feature.
 - **FR-008**: The system MUST automatically compute and display each person's current net balance as the sum of all money given to them minus all money received from them — a positive result means they owe the user, a negative result means the user owes them, zero means settled — without requiring the user to do any manual math.
 - **FR-009**: The system MUST classify and clearly label each person's relationship status as one of: "They owe you," "You owe them," or "Settled," based solely on their current computed net balance.
-- **FR-010**: Users MUST be able to view a person's complete transaction history in chronological order, with each entry showing its type, amount, direction, date, and note.
+- **FR-010**: Users MUST be able to view a person's complete transaction history ordered by date, newest first, with each entry showing its type, amount, direction, date, note, and the balance right after it. *(Amended 2026-12-28; was oldest first.)*
 - **FR-011**: Users MUST be able to record a repayment transaction that reduces an existing outstanding balance, including a repayment smaller than the full outstanding amount (partial repayment).
 - **FR-012**: The system MUST accept a repayment larger than the current outstanding balance and reflect the resulting reversed-direction balance rather than blocking the entry.
 - **FR-013**: Users MUST be able to view a consolidated overview showing the total amount owed to them, the total amount they owe, and the list of people contributing to each total.

@@ -92,7 +92,8 @@ void main() {
   }
 
   testWidgets(
-    'renders the balance headline and lists transactions in chronological order',
+    'renders the balance headline and lists transactions newest first'
+    ' with the balance after each',
     (tester) async {
       final older = MoneyTransaction(
         id: 't1',
@@ -134,7 +135,15 @@ void main() {
       final tiles = tester.widgetList<TransactionListTile>(
         find.byType(TransactionListTile),
       );
-      expect(tiles.map((t) => t.transaction.id), ['t1', 't2']);
+      expect(tiles.map((t) => t.transaction.id), ['t2', 't1']);
+      expect(
+        find.text('After this, they owe you 1,500.00 EGP'),
+        findsOneWidget,
+      );
+      expect(
+        find.text('After this, they owe you 2,000.00 EGP'),
+        findsOneWidget,
+      );
     },
   );
 

@@ -44,7 +44,7 @@ Each scenario maps directly to a spec acceptance scenario; use them as a scripte
 
 ### 2. View balance and history (User Story 2)
 1. Open Ahmed's profile.
-   - **Expect**: "Ahmed owes you 1,500 EGP" and both transactions listed chronologically.
+   - **Expect**: "Ahmed owes you 1,500 EGP" and both transactions listed newest first, each with the balance after it.
 2. Record 50+ transactions against one test person, then reconcile by hand.
    - **Expect**: displayed balance exactly matches the manual sum (SC-002) — zero discrepancy.
 

@@ -6,9 +6,10 @@ import '../../../../core/design_system/currency_indicator_chip.dart';
 import '../../../../core/design_system/imported_from_sms_label.dart';
 import '../../../../core/design_system/tokens.dart';
 import '../../../../core/l10n/app_localizations.dart';
-import '../../../../core/money/currency.dart';
 import '../../../../core/money/egp_formatter.dart';
+import '../../../../core/money/money.dart';
 import '../../domain/entities/money_transaction.dart';
+import '../../domain/services/running_balance.dart';
 
 /// One row in a person's transaction history: type, amount, direction,
 /// date, note, and an "edited" marker when `editedAt != null` (FR-010,
@@ -29,10 +30,15 @@ class TransactionListTile extends StatelessWidget {
     this.onEditedTap,
     this.primaryCurrency = Currency.egp,
     this.conflictBadge,
+    this.balanceAfter,
   });
 
   final MoneyTransaction transaction;
   final Currency primaryCurrency;
+
+  /// The person's net right after this row, in this row's currency (see
+  /// `runningBalances`). Null hides the line.
+  final Money? balanceAfter;
 
   /// 021: a sync-conflict marker, set only while the record is in conflict
   /// — null leaves the row exactly as before.
@@ -62,10 +68,15 @@ class TransactionListTile extends StatelessWidget {
         occasionName.isNotEmpty;
     final colorScheme = Theme.of(context).colorScheme;
     final financeColors = context.financeColors;
-    final amountColor = isGiven
-        ? financeColors.negative
-        : financeColors.positive;
     final onSurfaceVariant = colorScheme.onSurfaceVariant;
+    // Colored by what the row does to the balance, like the headline above
+    // it: giving moves it toward "they owe you", receiving toward "you owe
+    // them". A row outside the balance does neither.
+    final amountColor = !countsInBalance(transaction)
+        ? onSurfaceVariant
+        : isGiven
+        ? financeColors.positive
+        : financeColors.negative;
     final locale = Localizations.localeOf(context).languageCode;
     final formatter = EgpFormatter(locale: locale);
     final dateLabel = AppDateFormatter(locale: locale).format(transaction.date);
@@ -134,7 +145,7 @@ class TransactionListTile extends StatelessWidget {
           ?conflictBadge,
         ],
       ),
-      subtitle: _withProvenance(
+      subtitle: _withDetails(
         Text(
           transaction.note?.isNotEmpty == true
               ? '$dateLabel · ${transaction.note}'
@@ -142,6 +153,7 @@ class TransactionListTile extends StatelessWidget {
           maxLines: 2,
           overflow: TextOverflow.ellipsis,
         ),
+        _balanceAfterLabel(l10n, formatter),
       ),
       // Capped so a large amount or a large system font never squeezes the
       // direction/date out of the row; the amount scales down to fit rather
@@ -179,14 +191,29 @@ class TransactionListTile extends StatelessWidget {
     );
   }
 
-  /// 023 FR-057: a record added from a bank message carries the
-  /// "Imported from a bank message" label; every other row is unchanged.
-  Widget _withProvenance(Widget subtitle) {
-    if (transaction.importSource?.isSms != true) return subtitle;
+  String? _balanceAfterLabel(AppLocalizations l10n, EgpFormatter formatter) {
+    final net = balanceAfter;
+    if (net == null) return null;
+    final amount = formatter.formatWithSymbol(net.abs());
+    if (net.isPositive) return l10n.balanceAfterTheyOweYou(amount);
+    if (net.isNegative) return l10n.balanceAfterYouOweThem(amount);
+    return l10n.balanceAfterSettled;
+  }
+
+  /// Adds the balance after this row, and (023 FR-057) the "Imported from a
+  /// bank message" label for a record that came from one.
+  Widget _withDetails(Widget subtitle, String? balanceAfterLabel) {
+    final isSms = transaction.importSource?.isSms ?? false;
+    if (!isSms && balanceAfterLabel == null) return subtitle;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       mainAxisSize: MainAxisSize.min,
-      children: [subtitle, const ImportedFromSmsLabel()],
+      children: [
+        subtitle,
+        if (balanceAfterLabel != null)
+          Text(balanceAfterLabel, style: AppTypography.label),
+        if (isSms) const ImportedFromSmsLabel(),
+      ],
     );
   }
 }

@@ -458,6 +458,19 @@ class AppLocalizationsEn extends AppLocalizations {
   String get personDetailSettled => 'Settled';
 
   @override
+  String balanceAfterTheyOweYou(String amount) {
+    return 'After this, they owe you $amount';
+  }
+
+  @override
+  String balanceAfterYouOweThem(String amount) {
+    return 'After this, you owe them $amount';
+  }
+
+  @override
+  String get balanceAfterSettled => 'After this, you\'re settled';
+
+  @override
   String get historyEmptyTitle => 'No transactions yet';
 
   @override

@@ -65,6 +65,25 @@ void main() {
         },
       );
 
+      testWidgets('the amount is colored by its effect on the balance', (
+        tester,
+      ) async {
+        final amount = EgpFormatter().formatWithSymbol(const Money.egp(1000));
+        for (final direction in TransactionDirection.values) {
+          await tester.pumpWidget(
+            wrap(theme.value, buildTransaction(direction: direction)),
+          );
+          final text = find.text(amount);
+          final colors = tester.element(text).financeColors;
+          expect(
+            tester.widget<Text>(text).style!.color,
+            direction == TransactionDirection.given
+                ? colors.positive
+                : colors.negative,
+          );
+        }
+      });
+
       testWidgets(
         'a received transaction always shows the direction icon alongside '
         'the amount color',

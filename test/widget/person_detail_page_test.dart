@@ -91,6 +91,30 @@ void main() {
     );
   }
 
+  for (final (phone, buttons) in [
+    ('01001234567', findsOneWidget),
+    (null, findsNothing),
+  ]) {
+    testWidgets('call and WhatsApp for phone number $phone', (tester) async {
+      when(() => peopleRepository.getPersonById('p1')).thenAnswer(
+        (_) async => Right(ahmed.copyWith(phoneNumber: phone)),
+      );
+      when(() => transactionsRepository.getPersonBalance('p1')).thenAnswer(
+        (_) async =>
+            const Right(PersonBalance(personId: 'p1', net: Money.egp(150000))),
+      );
+      when(
+        () => transactionsRepository.getPersonHistory('p1'),
+      ).thenAnswer((_) async => const Right([]));
+
+      await tester.pumpWidget(wrap(const PersonDetailPage(personId: 'p1')));
+      await tester.pumpAndSettle();
+
+      expect(find.text('WhatsApp'), buttons);
+      expect(find.text('Call'), buttons);
+    });
+  }
+
   testWidgets(
     'renders the balance headline and lists transactions newest first'
     ' with the balance after each',

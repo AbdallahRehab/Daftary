@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/date/app_date_formatter.dart';
+import '../../../../core/design_system/app_row_menu.dart';
 import '../../../../core/design_system/change_history/app_edited_marker.dart';
 import '../../../../core/design_system/currency_indicator_chip.dart';
 import '../../../../core/design_system/imported_from_sms_label.dart';
@@ -180,10 +181,13 @@ class TransactionListTile extends StatelessWidget {
               ),
             ),
             if (onDelete != null)
-              IconButton(
-                icon: const Icon(Icons.delete_outline),
-                tooltip: l10n.deleteTransactionTooltip,
-                onPressed: onDelete,
+              AppRowMenu(
+                tooltip: l10n.rowMenuTooltip(
+                  formatter.formatWithSymbol(transaction.amount),
+                ),
+                icon: Icons.delete_outline,
+                label: l10n.deleteTransactionTooltip,
+                onSelected: onDelete!,
               ),
           ],
         ),

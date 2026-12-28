@@ -90,6 +90,7 @@ class _PeopleListViewState extends State<_PeopleListView> {
         // surfacing it again here would just be a second path to the same
         // screen — this app bar keeps only the actions unique to People.
         actions: [
+          const _SortMenu(),
           IconButton(
             icon: const Icon(Icons.person_add_alt_1),
             tooltip: l10n.addPersonAction,
@@ -223,6 +224,7 @@ class _PeopleListViewState extends State<_PeopleListView> {
                     onAction: () => _addPerson(context),
                   );
                 }
+                final items = state.sortedItems;
                 return RefreshIndicator(
                   onRefresh: () =>
                       context.read<PersonListCubit>().resubscribe(),
@@ -232,7 +234,7 @@ class _PeopleListViewState extends State<_PeopleListView> {
                     padding:
                         const EdgeInsets.only(bottom: 88) +
                         AppGlassInsets.of(context).copyWith(top: 0),
-                    itemCount: state.items.length,
+                    itemCount: items.length,
                     separatorBuilder: (context, index) => Divider(
                       height: 1,
                       indent: AppSpacing.md,
@@ -240,7 +242,7 @@ class _PeopleListViewState extends State<_PeopleListView> {
                       color: Theme.of(context).colorScheme.outlineVariant,
                     ),
                     itemBuilder: (context, index) {
-                      final item = state.items[index];
+                      final item = items[index];
                       return BlocSelector<
                         PersonListCubit,
                         PersonListState,
@@ -307,6 +309,34 @@ class _PeopleListViewState extends State<_PeopleListView> {
 
   Future<void> _archive(BuildContext context, String personId) {
     return context.read<PersonListCubit>().archive(personId);
+  }
+}
+
+class _SortMenu extends StatelessWidget {
+  const _SortMenu();
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    return BlocSelector<PersonListCubit, PersonListState, PersonSort>(
+      selector: (state) => state.sort,
+      builder: (context, sort) => PopupMenuButton<PersonSort>(
+        icon: const Icon(Icons.sort),
+        tooltip: l10n.peopleSortTooltip,
+        initialValue: sort,
+        onSelected: context.read<PersonListCubit>().sortChanged,
+        itemBuilder: (context) => [
+          PopupMenuItem(
+            value: PersonSort.name,
+            child: Text(l10n.peopleSortByName),
+          ),
+          PopupMenuItem(
+            value: PersonSort.amount,
+            child: Text(l10n.peopleSortByAmount),
+          ),
+        ],
+      ),
+    );
   }
 }
 

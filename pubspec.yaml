@@ -98,6 +98,10 @@ dependencies:
   # Wrapped behind `data_privacy/ShareService`; only SharePlusService imports it.
   share_plus: ^13.3.0
 
+  # 024: opens the phone app or WhatsApp for a person's saved number. Used
+  # only by the person page.
+  url_launcher: ^6.3.2
+
   # 014 AI assistant also keeps the user's provider API key in
   # flutter_secure_storage (above), wrapped behind
   # `ai_assistant/SecureCredentialStore` — never in drift.

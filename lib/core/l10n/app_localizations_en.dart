@@ -283,6 +283,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get filterSettled => 'All square';
 
   @override
+  String get peopleSortTooltip => 'Sort';
+
+  @override
+  String get peopleSortByName => 'By name';
+
+  @override
+  String get peopleSortByAmount => 'Largest amount first';
+
+  @override
   String get emptyPeopleTitle => 'No people yet';
 
   @override
@@ -301,11 +310,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get archivedPeopleAction => 'Archived people';
-
-  @override
-  String archivePersonTooltip(String name) {
-    return 'Archive $name';
-  }
 
   @override
   String personArchivedMessage(String name) {
@@ -488,6 +492,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get statementShareFailed => 'Couldn\'t open sharing. Try again.';
 
   @override
+  String get personWhatsAppAction => 'WhatsApp';
+
+  @override
+  String get personCallAction => 'Call';
+
+  @override
+  String get personContactFailed =>
+      'Couldn\'t open it. Check that the app is installed.';
+
+  @override
   String statementTitle(String name) {
     return 'Our account: $name';
   }
@@ -540,6 +554,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get deleteTransactionTooltip => 'Delete transaction';
+
+  @override
+  String rowMenuTooltip(String name) {
+    return 'Options for $name';
+  }
 
   @override
   String get overviewTitle => 'Overview';

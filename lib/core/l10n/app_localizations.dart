@@ -569,6 +569,24 @@ abstract class AppLocalizations {
   /// **'All square'**
   String get filterSettled;
 
+  /// No description provided for @peopleSortTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Sort'**
+  String get peopleSortTooltip;
+
+  /// No description provided for @peopleSortByName.
+  ///
+  /// In en, this message translates to:
+  /// **'By name'**
+  String get peopleSortByName;
+
+  /// No description provided for @peopleSortByAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Largest amount first'**
+  String get peopleSortByAmount;
+
   /// No description provided for @emptyPeopleTitle.
   ///
   /// In en, this message translates to:
@@ -604,12 +622,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Archived people'**
   String get archivedPeopleAction;
-
-  /// No description provided for @archivePersonTooltip.
-  ///
-  /// In en, this message translates to:
-  /// **'Archive {name}'**
-  String archivePersonTooltip(String name);
 
   /// No description provided for @personArchivedMessage.
   ///
@@ -935,6 +947,24 @@ abstract class AppLocalizations {
   /// **'Couldn\'t open sharing. Try again.'**
   String get statementShareFailed;
 
+  /// No description provided for @personWhatsAppAction.
+  ///
+  /// In en, this message translates to:
+  /// **'WhatsApp'**
+  String get personWhatsAppAction;
+
+  /// No description provided for @personCallAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Call'**
+  String get personCallAction;
+
+  /// No description provided for @personContactFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t open it. Check that the app is installed.'**
+  String get personContactFailed;
+
   /// No description provided for @statementTitle.
   ///
   /// In en, this message translates to:
@@ -1012,6 +1042,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Delete transaction'**
   String get deleteTransactionTooltip;
+
+  /// No description provided for @rowMenuTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Options for {name}'**
+  String rowMenuTooltip(String name);
 
   /// No description provided for @overviewTitle.
   ///

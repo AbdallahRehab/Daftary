@@ -136,6 +136,8 @@ class PersonListCubit extends Cubit<PersonListState> {
     subscribe();
   }
 
+  void sortChanged(PersonSort sort) => emit(state.copyWith(sort: sort));
+
   void statusFilterChanged(RelationshipStatus? filter) {
     emit(
       state.copyWith(statusFilter: filter, clearStatusFilter: filter == null),

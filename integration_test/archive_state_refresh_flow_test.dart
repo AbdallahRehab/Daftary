@@ -1,4 +1,5 @@
 import 'package:daftary/core/design_system/app_button.dart';
+import 'package:daftary/core/design_system/app_row_menu.dart';
 import 'package:daftary/core/di/injection.dart';
 import 'package:daftary/core/l10n/app_localizations.dart';
 import 'package:daftary/core/routing/app_router.dart';
@@ -96,7 +97,7 @@ void main() {
 
   Finder archiveButtonFor(String name) => find.descendant(
     of: activeRowFor(name),
-    matching: find.byIcon(Icons.archive_outlined),
+    matching: find.byType(AppRowMenu),
   );
 
   // The archived list's rows are plain `ListTile`s (`ArchivedPeoplePage`),
@@ -117,6 +118,8 @@ void main() {
       // Archive from the active list (already-correct self-reload, per
       // research.md) — disappears from the active list, appears archived.
       await tester.tap(archiveButtonFor(name));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text(l10n.commonArchive));
       await tester.pumpAndSettle();
       expect(activeRowFor(name), findsNothing);
 
@@ -155,7 +158,9 @@ void main() {
       final name = await addPerson(tester, l10n);
       expect(activeRowFor(name), findsOneWidget);
 
-      final archiveButton = archiveButtonFor(name);
+      await tester.tap(archiveButtonFor(name));
+      await tester.pumpAndSettle();
+      final archiveButton = find.text(l10n.commonArchive);
       // First tap starts the archive() call (re-entrancy guard engages
       // before the repository call resolves); the second tap must be a
       // no-op since the control disables itself immediately.
@@ -184,6 +189,8 @@ void main() {
 
       final name = await addPerson(tester, l10n);
       await tester.tap(archiveButtonFor(name));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text(l10n.commonArchive));
       await tester.pumpAndSettle();
 
       await tester.tap(find.byTooltip(l10n.archivedPeopleAction));

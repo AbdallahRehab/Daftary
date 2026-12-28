@@ -94,6 +94,42 @@ void main() {
     },
   );
 
+  test('sorting by amount puts the largest balance first, whichever way it '
+      'goes, and one with no exchange rate last', () {
+    PersonListItem item(Person person, PersonBalance balance) =>
+        PersonListItem(person: person, balance: balance);
+    final omar = Person(
+      id: 'p3',
+      name: 'Omar',
+      isArchived: false,
+      createdAt: now,
+      updatedAt: now,
+    );
+    final state = PersonListState(
+      items: [
+        item(ahmed, const PersonBalance(personId: 'p1', net: Money.egp(100))),
+        item(
+          omar,
+          const PersonBalance.blocked(
+            personId: 'p3',
+            nativeNets: [Money.fromMinorUnits(900000, Currency.usd)],
+            missingRatesFor: [Currency.usd],
+          ),
+        ),
+        item(sara, const PersonBalance(personId: 'p2', net: Money.egp(-500))),
+      ],
+    );
+
+    expect(state.sortedItems, state.items);
+    expect(
+      state
+          .copyWith(sort: PersonSort.amount)
+          .sortedItems
+          .map((i) => i.person.name),
+      ['Sara', 'Ahmed', 'Omar'],
+    );
+  });
+
   blocTest<PersonListCubit, PersonListState>(
     'nameQueryChanged filters active people by name (FR-019)',
     build: buildCubit,

@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../../../../core/design_system/app_row_menu.dart';
 import '../../../../core/design_system/tokens.dart';
 import '../../../../core/l10n/app_localizations.dart';
 import '../../../../core/money/egp_formatter.dart';
@@ -33,12 +34,13 @@ class PersonListTile extends StatelessWidget {
   final VoidCallback? onArchive;
 
   /// True while an `archive()` call for this row's [person] is already in
-  /// flight (FR-006) — disables the archive control instead of hiding it,
+  /// flight (FR-006) — disables the row's menu instead of hiding it,
   /// so a rapid double-tap can't fire a second call.
   final bool isArchiving;
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     final tag = person.relationshipTag;
     final status = balance.status;
     final isSettled = status == RelationshipStatus.settled;
@@ -111,12 +113,12 @@ class PersonListTile extends StatelessWidget {
               ),
             ],
             if (onArchive != null)
-              IconButton(
-                icon: const Icon(Icons.archive_outlined),
-                tooltip: AppLocalizations.of(
-                  context,
-                )!.archivePersonTooltip(person.name),
-                onPressed: isArchiving ? null : onArchive,
+              AppRowMenu(
+                tooltip: l10n.rowMenuTooltip(person.name),
+                icon: Icons.archive_outlined,
+                label: l10n.commonArchive,
+                enabled: !isArchiving,
+                onSelected: onArchive!,
               ),
           ],
         ),

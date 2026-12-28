@@ -94,6 +94,9 @@
   "filterTheyOweYou": "They owe you",
   "filterYouOweThem": "You owe them",
   "filterSettled": "All square",
+  "peopleSortTooltip": "Sort",
+  "peopleSortByName": "By name",
+  "peopleSortByAmount": "Largest amount first",
   "emptyPeopleTitle": "No people yet",
   "emptyPeopleMessage": "Add a person to start tracking money you give or receive with them.",
   "peopleNoMatchTitle": "No matching people",
@@ -109,14 +112,6 @@
     "description": "Button on the People list no-match state that resets the name search and the status filter."
   },
   "archivedPeopleAction": "Archived people",
-  "archivePersonTooltip": "Archive {name}",
-  "@archivePersonTooltip": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
   "personArchivedMessage": "{name} archived. You can find them in Archived people.",
   "@personArchivedMessage": {
     "placeholders": {
@@ -238,6 +233,9 @@
   "balanceAfterSettled": "After this, you're settled",
   "statementShareAction": "Send statement",
   "statementShareFailed": "Couldn't open sharing. Try again.",
+  "personWhatsAppAction": "WhatsApp",
+  "personCallAction": "Call",
+  "personContactFailed": "Couldn't open it. Check that the app is installed.",
   "statementTitle": "Our account: {name}",
   "@statementTitle": {
     "placeholders": {
@@ -300,6 +298,14 @@
   "deleteTransactionConfirmTitle": "Delete this transaction?",
   "deleteTransactionConfirmMessage": "It will be removed from this person's history and balance. This can't be undone.",
   "deleteTransactionTooltip": "Delete transaction",
+  "rowMenuTooltip": "Options for {name}",
+  "@rowMenuTooltip": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "overviewTitle": "Overview",
   "overviewTotalOwedToYou": "Others owe you",
   "overviewTotalYouOwe": "You owe others",

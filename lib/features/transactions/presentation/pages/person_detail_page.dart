@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import '../../../../core/design_system/app_empty_view.dart';
 import '../../../../core/design_system/glass/app_fab.dart';
@@ -22,6 +23,7 @@ import '../../../cloud_sync/presentation/widgets/conflict_resolution_sheet.dart'
 import '../../../currency/presentation/widgets/rate_needed_banner.dart';
 import '../../../data_privacy/domain/services/share_service.dart';
 import '../../../people/domain/entities/person.dart';
+import '../../../people/presentation/contact_links.dart';
 import '../../domain/entities/money_transaction.dart';
 import '../../domain/entities/person_balance.dart';
 import '../../domain/services/running_balance.dart';
@@ -158,6 +160,15 @@ class _PersonDetailView extends StatelessWidget {
           // everywhere else (Overview rows, the balance badge, transaction
           // amounts) instead of leaving it in the default text color.
           final balancesAfter = runningBalances(state.history);
+          final call = callUri(person.phoneNumber);
+          // The statement is typed in for the user to read and send; with
+          // nothing to state yet, the chat opens empty.
+          final whatsApp = whatsAppUri(
+            person.phoneNumber,
+            message: state.history.any(countsInBalance)
+                ? _statement(context, state)
+                : '',
+          );
           final headlineColor = switch (status) {
             RelationshipStatus.theyOweYou => context.financeColors.positive,
             RelationshipStatus.youOweThem => context.financeColors.negative,
@@ -207,6 +218,18 @@ class _PersonDetailView extends StatelessWidget {
                               onPressed: () => _shareStatement(context, state),
                               icon: const Icon(Icons.ios_share_outlined),
                               label: Text(l10n.statementShareAction),
+                            ),
+                          if (whatsApp != null)
+                            OutlinedButton.icon(
+                              onPressed: () => _open(context, whatsApp),
+                              icon: const Icon(Icons.chat_outlined),
+                              label: Text(l10n.personWhatsAppAction),
+                            ),
+                          if (call != null)
+                            OutlinedButton.icon(
+                              onPressed: () => _open(context, call),
+                              icon: const Icon(Icons.call_outlined),
+                              label: Text(l10n.personCallAction),
                             ),
                         ],
                       ),
@@ -317,18 +340,38 @@ class _PersonDetailView extends StatelessWidget {
     final l10n = AppLocalizations.of(context)!;
     final messenger = ScaffoldMessenger.of(context);
     final result = await getIt<ShareService>().shareText(
-      text: personStatementText(
-        l10n: l10n,
-        locale: Localizations.localeOf(context).languageCode,
-        personName: state.person?.name ?? '',
-        history: state.history,
-        asOf: DateTime.now(),
-      ),
+      text: _statement(context, state),
     );
     if (result.isLeft()) {
       messenger
         ..hideCurrentSnackBar()
         ..showSnackBar(SnackBar(content: Text(l10n.statementShareFailed)));
+    }
+  }
+
+  String _statement(BuildContext context, PersonDetailState state) =>
+      personStatementText(
+        l10n: AppLocalizations.of(context)!,
+        locale: Localizations.localeOf(context).languageCode,
+        personName: state.person?.name ?? '',
+        history: state.history,
+        asOf: DateTime.now(),
+      );
+
+  /// Hands [uri] to the phone app or WhatsApp.
+  Future<void> _open(BuildContext context, Uri uri) async {
+    final l10n = AppLocalizations.of(context)!;
+    final messenger = ScaffoldMessenger.of(context);
+    var opened = false;
+    try {
+      opened = await launchUrl(uri, mode: LaunchMode.externalApplication);
+    } on Exception {
+      // No app on this device handles the link; reported below.
+    }
+    if (!opened) {
+      messenger
+        ..hideCurrentSnackBar()
+        ..showSnackBar(SnackBar(content: Text(l10n.personContactFailed)));
     }
   }
 

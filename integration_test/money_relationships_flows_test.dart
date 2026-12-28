@@ -1,4 +1,5 @@
 import 'package:daftary/core/database/app_database.dart';
+import 'package:daftary/core/design_system/app_row_menu.dart';
 import 'package:daftary/core/di/injection.dart';
 import 'package:daftary/core/l10n/app_localizations.dart';
 import 'package:daftary/core/routing/app_router.dart';
@@ -210,7 +211,9 @@ void main() {
       // `find.text(name)` alone would also match the search field's own
       // typed value, so scope to the list row specifically.
       expect(find.widgetWithText(ListTile, name), findsOneWidget);
-      await tester.tap(find.byIcon(Icons.archive_outlined));
+      await tester.tap(find.byType(AppRowMenu));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text(l10n.commonArchive));
       await tester.pumpAndSettle();
       expect(find.widgetWithText(ListTile, name), findsNothing);
 

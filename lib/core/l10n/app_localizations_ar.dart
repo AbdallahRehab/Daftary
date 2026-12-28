@@ -275,6 +275,15 @@ class AppLocalizationsAr extends AppLocalizations {
   String get filterSettled => 'خالصين';
 
   @override
+  String get peopleSortTooltip => 'ترتيب';
+
+  @override
+  String get peopleSortByName => 'بالاسم';
+
+  @override
+  String get peopleSortByAmount => 'الأكبر مبلغًا الأول';
+
+  @override
   String get emptyPeopleTitle => 'لا يوجد أشخاص بعد';
 
   @override
@@ -293,11 +302,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get archivedPeopleAction => 'الأشخاص المؤرشفون';
-
-  @override
-  String archivePersonTooltip(String name) {
-    return 'أرشفة $name';
-  }
 
   @override
   String personArchivedMessage(String name) {
@@ -479,6 +483,15 @@ class AppLocalizationsAr extends AppLocalizations {
   String get statementShareFailed => 'المشاركة مفتحتش. جرّب تاني.';
 
   @override
+  String get personWhatsAppAction => 'واتساب';
+
+  @override
+  String get personCallAction => 'اتصال';
+
+  @override
+  String get personContactFailed => 'مش قادر أفتحه. اتأكد إن التطبيق متثبّت.';
+
+  @override
   String statementTitle(String name) {
     return 'كشف حساب: $name';
   }
@@ -531,6 +544,11 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get deleteTransactionTooltip => 'حذف المعاملة';
+
+  @override
+  String rowMenuTooltip(String name) {
+    return 'خيارات $name';
+  }
 
   @override
   String get overviewTitle => 'نظرة عامة';

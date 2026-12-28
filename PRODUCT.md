@@ -26,7 +26,7 @@ People-first, broader finance. Unlike a generic expense tracker or ledger app, D
 
 ## Operating Context
 
-- Local-first: all data lives on-device in a Drift/SQLite database and every money feature works fully offline. **Optional cloud sync (021)** exists: the user can link an email account (one-time code) and sync their own data to Supabase through an outbox with revision-based push/pull, manual conflict resolution for money records, and append-only change history. Sync is off unless the user turns it on. Family/shared finances remain out of scope (one user, one account).
+- Local-first: all data lives on-device in a Drift/SQLite database and every money feature works fully offline. **Optional cloud sync (021)** exists: the user can link an email account (one-time code) and sync their own data to Supabase through an outbox with revision-based push/pull, manual conflict resolution for money records, and append-only change history. Nothing is uploaded until the user answers the one-time backup question with "Turn on" (021 FR-041 as amended 2026-12-28); installs that saw the earlier notice keep their setting. Family/shared finances remain out of scope (one user, one account).
 - Bilingual: Arabic and English are both first-class, with full RTL support required for Arabic (not a translated LTR layout).
 - Navigation: bottom navigation shell with People, Overview, and Settings as top-level destinations; other modules are entered from these.
 - Implemented modules:
@@ -75,7 +75,7 @@ People-first, broader finance. Unlike a generic expense tracker or ledger app, D
 2. People come first. A person's balance status (owed / owing / settled) must be understandable at a glance, in both languages, both themes, and any currency, without reading numbers carefully. Finance modules support this core and never crowd it out.
 3. Arabic is a first-class experience, not a mirrored translation — RTL layout, alignment, icon direction, numerals, and copy tone are each verified independently, not assumed from the LTR version.
 4. One consistent design language across every module: one spacing system, one component set, one interaction pattern per action type (destructive, confirm, form, etc.).
-5. Private and honest by default — data stays on the device unless the user opts in to the optional email-linked cloud sync or to the bring-your-own-key AI assistant, the app is fully usable offline without an account and never pressures the user to create one, and every number, insight, or reminder is real or clearly absent.
+5. Private and honest by default — data stays on the device unless the user opts in to the optional cloud backup and sync or to the bring-your-own-key AI assistant, the app is fully usable offline without an account and never pressures the user to create one, and every number, insight, or reminder is real or clearly absent.
 
 ## Accessibility & Inclusion
 

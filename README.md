@@ -4,7 +4,7 @@
 # Daftary · دفتري
 
 **A people-first personal finance app for Arabic-speaking users.**
-Track who owes you and who you owe, then manage your own income, budgets and savings, all in one notebook that stays on your phone.
+Track who owes you and who you owe, then manage your own income, budgets and savings, all in one notebook that works without internet.
 
 [![CI](https://github.com/AbdallahRehab/Daftary/actions/workflows/ci.yml/badge.svg)](https://github.com/AbdallahRehab/Daftary/actions/workflows/ci.yml)
 ![Flutter](https://img.shields.io/badge/Flutter-3.47-02569B?logo=flutter&logoColor=white)
@@ -58,7 +58,7 @@ It's designed for people **with no accounting background**: plain language, calm
 | 📚 **Financial education** | A bundled offline library and calculators (compound growth, doubling time, savings rate). It's general education, never personalized advice. |
 | 💱 **Multi-currency** | Every amount has an ISO 4217 currency. You enter exchange rates yourself. If a rate is missing, the total is blocked instead of guessed. |
 | 🔒 **App lock** | PIN (hashed with PBKDF2) and biometrics, auto-lock on inactivity, and screenshot/recording protection. |
-| ☁️ **Offline-first cloud sync** | Optional Supabase backup and sync across devices, built on an outbox, revision guards and manual conflict resolution for financial records. |
+| ☁️ **Offline-first cloud sync** | Optional Supabase backup and sync across devices. Off until you turn it on in the first-launch question; it uploads your records, including people's names, phone numbers and notes, and needs a linked email to restore on a new phone. Built on an outbox, revision guards and manual conflict resolution for financial records. |
 | 👋 **Onboarding** | A short first-run walkthrough and a splash screen while the app starts up. |
 | 🌍 **Arabic / English, light / dark, Liquid Glass** | Full RTL, Arabic-Indic digit input, dark theme and an optional Liquid Glass UI. |
 
@@ -180,7 +180,7 @@ flowchart LR
 
 ### Offline-first sync flow
 
-The local database is always the source of truth. The app works fully without a network or an account, and sync is an optional extra.
+The local database is always the source of truth. The app works fully without a network or an account, and nothing is uploaded until the user turns backup on.
 
 ```mermaid
 sequenceDiagram

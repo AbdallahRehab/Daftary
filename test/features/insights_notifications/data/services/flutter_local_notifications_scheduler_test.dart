@@ -426,6 +426,61 @@ void main() {
     });
   });
 
+  test('024: replaceRepaymentReminders cancels only pending repayment '
+      'reminders, then schedules the new ones', () async {
+    stubShow();
+    when(() => plugin.pendingNotificationRequests()).thenAnswer(
+      (_) async => const [
+        PendingNotificationRequest(1, 't', 'b', 'repaymentDue:p1/old'),
+        PendingNotificationRequest(2, 't', 'b', budgetPayload),
+      ],
+    );
+    when(
+      () => plugin.cancel(id: any(named: 'id')),
+    ).thenAnswer((_) async {});
+    when(
+      () => plugin.zonedSchedule(
+        id: any(named: 'id'),
+        scheduledDate: any(named: 'scheduledDate'),
+        notificationDetails: any(named: 'notificationDetails'),
+        androidScheduleMode: any(named: 'androidScheduleMode'),
+        title: any(named: 'title'),
+        body: any(named: 'body'),
+        payload: any(named: 'payload'),
+      ),
+    ).thenAnswer((_) async {});
+
+    final result = await scheduler.replaceRepaymentReminders([
+      (
+        notification: const ComposedNotification(
+          title: 'Ahmed',
+          body: 'today',
+          deepLinkTarget: NotificationDeepLinkTarget(
+            type: NotificationSourceType.repaymentDue,
+            id: 'p1/new',
+          ),
+        ),
+        deliverAt: DateTime.utc(2030, 11, 5, 8),
+      ),
+    ]);
+
+    expect(result.isRight(), isTrue);
+    verify(() => plugin.cancel(id: 1)).called(1);
+    verifyNever(() => plugin.cancel(id: 2));
+    verify(
+      () => plugin.zonedSchedule(
+        id: any(named: 'id'),
+        scheduledDate: tz.TZDateTime.utc(2030, 11, 5, 8),
+        notificationDetails: any(named: 'notificationDetails'),
+        androidScheduleMode: any(named: 'androidScheduleMode'),
+        title: 'Ahmed',
+        body: 'today',
+        payload: 'repaymentDue:p1/new',
+      ),
+    ).called(1);
+    verifyNeverShown();
+  });
+
   test('notification ids are stable per payload and non-negative', () {
     final id = FlutterLocalNotificationsScheduler.notificationIdFor(
       'savingsGoal:goal-1',

@@ -386,6 +386,11 @@ class _RecordingScheduler implements NotificationScheduler {
   }
 
   @override
+  Future<Either<Failure, Unit>> replaceRepaymentReminders(
+    List<ScheduledNotification> reminders,
+  ) async => const Right(unit);
+
+  @override
   Stream<NotificationDeepLinkTarget> get taps => const Stream.empty();
 
   @override

@@ -38,6 +38,16 @@ class SavingsGoalDestination extends NotificationTapDestination {
   List<Object?> get props => [goalId];
 }
 
+/// The page of the person a loan is with (024).
+class RepaymentDueDestination extends NotificationTapDestination {
+  const RepaymentDueDestination({required this.personId});
+
+  final String personId;
+
+  @override
+  List<Object?> get props => [personId];
+}
+
 /// The budget/category or goal the notification was about has since been
 /// deleted — the caller shows a graceful "no longer exists" state rather
 /// than a broken screen (FR-014, spec Edge Cases).
@@ -77,6 +87,10 @@ class HandleNotificationTap {
           return await _savings.goalExists(target.id)
               ? SavingsGoalDestination(goalId: target.id)
               : SourceNoLongerExists(target.type);
+        case NotificationSourceType.repaymentDue:
+          // `<personId>/<transactionId>`: the person page says so itself
+          // when the person is gone.
+          return RepaymentDueDestination(personId: target.id.split('/').first);
       }
     } catch (_) {
       // A source that cannot be confirmed is treated as gone, never as a

@@ -78,7 +78,7 @@ void main() {
     when(() => cubit.state).thenReturn(ready(off));
     await tester.pumpWidget(wrap());
 
-    expect(find.text('Budget & savings reminders'), findsOneWidget);
+    expect(find.text('Reminders'), findsOneWidget);
     expect(
       tester
           .widget<SwitchListTile>(

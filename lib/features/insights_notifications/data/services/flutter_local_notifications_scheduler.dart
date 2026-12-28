@@ -9,6 +9,7 @@ import 'package:timezone/timezone.dart' as tz;
 import '../../../../core/error/failure.dart';
 import '../../domain/entities/composed_notification.dart';
 import '../../domain/entities/notification_failures.dart';
+import '../../domain/entities/notification_source_type.dart';
 import '../../domain/services/notification_scheduler.dart';
 
 /// [NotificationScheduler] over `flutter_local_notifications`.
@@ -144,17 +145,7 @@ class FlutterLocalNotificationsScheduler implements NotificationScheduler {
     final id = notificationIdFor(payload);
     try {
       if (deliverAt != null && deliverAt.isAfter(DateTime.now())) {
-        // An absolute instant, so UTC is exact and needs no local-zone
-        // lookup; the OS still fires at the right local wall-clock time.
-        await _plugin.zonedSchedule(
-          id: id,
-          scheduledDate: tz.TZDateTime.from(deliverAt, tz.UTC),
-          notificationDetails: _details,
-          androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
-          title: notification.title,
-          body: notification.body,
-          payload: payload,
-        );
+        await _schedule(notification, deliverAt);
       } else {
         await _plugin.show(
           id: id,
@@ -168,6 +159,48 @@ class FlutterLocalNotificationsScheduler implements NotificationScheduler {
     } catch (e) {
       return Left(NotificationSchedulingFailure('Failed to deliver: $e'));
     }
+  }
+
+  @override
+  Future<Either<Failure, Unit>> replaceRepaymentReminders(
+    List<ScheduledNotification> reminders,
+  ) async {
+    if (!_isSupported) return const Right(unit);
+    try {
+      await _ensureInitialized();
+      for (final pending in await _plugin.pendingNotificationRequests()) {
+        final target = NotificationDeepLinkTarget.decode(pending.payload);
+        if (target?.type == NotificationSourceType.repaymentDue) {
+          await _plugin.cancel(id: pending.id);
+        }
+      }
+      if (reminders.isEmpty || !await hasPermission()) return const Right(unit);
+      for (final (:notification, :deliverAt) in reminders) {
+        await _schedule(notification, deliverAt);
+      }
+      return const Right(unit);
+    } catch (e) {
+      return Left(NotificationSchedulingFailure('Failed to schedule: $e'));
+    }
+  }
+
+  /// [deliverAt] is an absolute instant, so UTC is exact and needs no
+  /// local-zone lookup; the OS still fires at the right local wall-clock
+  /// time.
+  Future<void> _schedule(
+    ComposedNotification notification,
+    DateTime deliverAt,
+  ) {
+    final payload = notification.deepLinkTarget.encode();
+    return _plugin.zonedSchedule(
+      id: notificationIdFor(payload),
+      scheduledDate: tz.TZDateTime.from(deliverAt, tz.UTC),
+      notificationDetails: _details,
+      androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
+      title: notification.title,
+      body: notification.body,
+      payload: payload,
+    );
   }
 
   @override

@@ -95,6 +95,27 @@ class LocalizedNotificationComposer implements NotificationComposer {
     );
   }
 
+  @override
+  ComposedNotification composeRepaymentDue({
+    required String personId,
+    required String transactionId,
+    required String personName,
+    required bool theyPayYou,
+    required String languageCode,
+  }) {
+    final l10n = _l10n(languageCode);
+    return ComposedNotification(
+      title: l10n.notificationRepaymentTitle(personName),
+      body: theyPayYou
+          ? l10n.notificationRepaymentTheyPayBody
+          : l10n.notificationRepaymentYouPayBody,
+      deepLinkTarget: NotificationDeepLinkTarget(
+        type: NotificationSourceType.repaymentDue,
+        id: '$personId/$transactionId',
+      ),
+    );
+  }
+
   static AppLocalizations _l10n(String languageCode) {
     final supported = AppLocalizations.supportedLocales.any(
       (l) => l.languageCode == languageCode,

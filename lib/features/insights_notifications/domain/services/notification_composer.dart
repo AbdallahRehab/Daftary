@@ -19,4 +19,15 @@ abstract class NotificationComposer {
     SavingsGoalNotificationCandidate candidate, {
     required String languageCode,
   });
+
+  /// The reminder that a loan with [personName] is due today (024). It names
+  /// the person but no amount: a notification can show on a locked phone.
+  /// [theyPayYou] is `false` when the user is the one to pay.
+  ComposedNotification composeRepaymentDue({
+    required String personId,
+    required String transactionId,
+    required String personName,
+    required bool theyPayYou,
+    required String languageCode,
+  });
 }

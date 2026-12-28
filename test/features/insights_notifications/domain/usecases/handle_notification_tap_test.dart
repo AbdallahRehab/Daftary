@@ -100,4 +100,14 @@ void main() {
       );
     });
   });
+
+  test('024: a repayment reminder opens the person, with no lookup', () async {
+    final target = NotificationDeepLinkTarget.decode('repaymentDue:p1/t1');
+    expect(
+      await handleTap(target!),
+      const RepaymentDueDestination(personId: 'p1'),
+    );
+    verifyZeroInteractions(budgets);
+    verifyZeroInteractions(savings);
+  });
 }

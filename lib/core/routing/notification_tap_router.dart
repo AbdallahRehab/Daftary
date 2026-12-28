@@ -53,6 +53,8 @@ class NotificationTapRouter {
         router.go(budgetMonthPath(month));
       case SavingsGoalDestination(:final goalId):
         router.go(savingsGoalPath(goalId));
+      case RepaymentDueDestination(:final personId):
+        router.go('/people/$personId');
       case SourceNoLongerExists(:final sourceType):
         _showNoLongerExists(sourceType);
     }
@@ -70,6 +72,7 @@ class NotificationTapRouter {
             l10n.notificationBudgetNoLongerExists,
           NotificationSourceType.savingsGoal =>
             l10n.notificationSavingsGoalNoLongerExists,
+          NotificationSourceType.repaymentDue => l10n.errorNotFound,
         }),
       ),
     );

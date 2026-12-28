@@ -3,6 +3,12 @@ import 'package:fpdart/fpdart.dart';
 import '../../../../core/error/failure.dart';
 import '../entities/composed_notification.dart';
 
+/// A notification and the moment it is to appear.
+typedef ScheduledNotification = ({
+  ComposedNotification notification,
+  DateTime deliverAt,
+});
+
 /// The platform notification boundary (contracts/notification_engine.md).
 /// The only Domain-visible way to reach the OS notification system.
 abstract class NotificationScheduler {
@@ -26,6 +32,13 @@ abstract class NotificationScheduler {
     ComposedNotification notification, {
     DateTime? deliverAt,
   });
+
+  /// Replaces every not yet delivered `repaymentDue`
+  /// notification with [reminders] (024), so a loan that was paid, changed
+  /// or deleted is never announced. With no permission it only clears them.
+  Future<Either<Failure, Unit>> replaceRepaymentReminders(
+    List<ScheduledNotification> reminders,
+  );
 
   /// Every notification the user taps while the app is running, already
   /// decoded. Taps on payloads that no longer decode are dropped.

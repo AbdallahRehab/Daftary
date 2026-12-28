@@ -7,4 +7,8 @@ enum NotificationSourceType {
 
   /// A savings goal (011 Savings Goals). Not month-scoped.
   savingsGoal,
+
+  /// A loan due to be paid back (024). Scheduled ahead for its day rather
+  /// than evaluated in bands, so it never has a history row.
+  repaymentDue,
 }

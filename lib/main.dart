@@ -16,6 +16,7 @@ import 'core/security/screenshot_protection_service.dart';
 import 'core/security/screenshot_setting.dart';
 import 'core/sync/sync_scheduler.dart';
 import 'features/app_lock/presentation/pages/lock_screen_page.dart';
+import 'features/insights_notifications/data/services/repayment_reminders.dart';
 import 'features/insights_notifications/presentation/notification_recompute_trigger.dart';
 import 'features/onboarding/presentation/cubit/onboarding_cubit.dart';
 import 'features/settings/domain/entities/app_theme_mode.dart';
@@ -54,6 +55,7 @@ Future<void> main() async {
     startup.whenReady.then((_) {
       if (!startup.state.isReady) return;
       getIt<NotificationRecomputeTrigger>().start();
+      getIt<RepaymentReminders>().start();
       unawaited(getIt<NotificationTapRouter>().start(appRouter));
       // 021: cloud sync starts only once startup is ready. It initializes
       // Supabase lazily, and never when unconfigured or switched off.

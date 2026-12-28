@@ -311,7 +311,12 @@ void main() {
         (await detail(wedding.id)).summary.totalReceived,
         const Money.egp(1),
       );
-      expect(await env.net('ahmed'), -1);
+      expect(
+        socialNets(
+          unwrapOrThrow(await env.transactions.getPersonHistory('ahmed')),
+        ),
+        const [Money.egp(-1)],
+      );
 
       unwrapOrThrow(await env.occasions.removeParticipantContribution(row.id));
       final summary = (await detail(wedding.id)).summary;

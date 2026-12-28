@@ -15,6 +15,7 @@ import 'package:daftary/features/people/domain/entities/people_failures.dart';
 import 'package:daftary/features/people/domain/usecases/find_possible_duplicate_person.dart';
 import 'package:daftary/features/transactions/data/repositories/transactions_repository_impl.dart';
 import 'package:daftary/features/transactions/domain/entities/money_transaction.dart';
+import 'package:daftary/features/transactions/domain/entities/person_balance.dart';
 import 'package:drift/native.dart';
 import 'package:fpdart/fpdart.dart';
 import 'package:flutter_test/flutter_test.dart';

@@ -4,6 +4,7 @@ import 'package:daftary/core/di/injection.dart';
 import 'package:daftary/core/l10n/app_localizations.dart';
 import 'package:daftary/core/security/app_lifecycle_observer.dart';
 import 'package:daftary/core/security/app_lock_status_provider.dart';
+import 'package:daftary/core/security/screenshot_setting.dart';
 import 'package:daftary/features/app_lock/data/repositories/app_lock_repository_impl.dart';
 import 'package:daftary/features/app_lock/domain/services/biometric_service.dart';
 import 'package:daftary/features/app_lock/domain/services/lockout_policy.dart';
@@ -40,6 +41,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:fpdart/fpdart.dart';
 import 'package:mocktail/mocktail.dart';
 
+import '../features/app_lock/helpers/fake_screenshot_setting.dart';
 import '../features/app_lock/helpers/fake_secure_app_lock_storage.dart';
 
 class _FakeBiometricService implements BiometricService {
@@ -142,6 +144,7 @@ void main() {
 
     getIt
       ..registerSingleton<AppLifecycleObserver>(observer)
+      ..registerSingleton<ScreenshotSetting>(FakeScreenshotSetting())
       ..registerFactory<LockScreenCubit>(
         () => LockScreenCubit(
           GetAppLockConfig(repository),

@@ -231,6 +231,8 @@ void main() {
 
     final retry = find.widgetWithText(FilledButton, l10n.retry);
     expect(isEnabled(tester, retry), isTrue);
+    await tester.ensureVisible(retry);
+    await tester.pumpAndSettle();
     await tester.tap(retry);
     await tester.pumpAndSettle();
     verify(() => deleteAllUserData()).called(2);

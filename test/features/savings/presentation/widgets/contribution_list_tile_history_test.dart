@@ -106,7 +106,7 @@ void main() {
       expect(find.text(l10n.changeHistoryTitle), findsOneWidget);
       expect(find.text(l10n.changeHistoryEdited), findsWidgets); // marker + row
       expect(
-        find.textContaining(RegExp(r'1,?000\.00.*800\.00')),
+        find.textContaining(RegExp(r'1,?000 (EGP|ج\.م).*800 (EGP|ج\.م)')),
         findsOneWidget,
       );
       expect(find.text(l10n.changeHistoryCreated), findsOneWidget);

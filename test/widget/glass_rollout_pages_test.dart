@@ -6,6 +6,7 @@ import 'package:daftary/core/design_system/glass/app_scaffold.dart';
 import 'package:daftary/core/design_system/tokens.dart';
 import 'package:daftary/core/di/injection.dart';
 import 'package:daftary/core/l10n/app_localizations.dart';
+import 'package:daftary/core/security/screenshot_setting.dart';
 import 'package:daftary/features/ai_assistant/domain/entities/ai_message.dart';
 import 'package:daftary/features/ai_assistant/presentation/cubit/ai_settings_cubit.dart';
 import 'package:daftary/features/ai_assistant/presentation/cubit/ai_settings_state.dart';
@@ -32,6 +33,7 @@ import 'package:liquid_glass_widgets/liquid_glass_widgets.dart';
 import 'package:mocktail/mocktail.dart';
 
 import '../core/design_system/glass/glass_test_harness.dart';
+import '../features/app_lock/helpers/fake_screenshot_setting.dart';
 
 class MockAISettingsCubit extends MockCubit<AISettingsState>
     implements AISettingsCubit {}
@@ -180,6 +182,7 @@ void main() {
     () => find.text(en.appLockSettingsSectionTitle),
     setUp: () {
       getIt.allowReassignment = true;
+      getIt.registerSingleton<ScreenshotSetting>(FakeScreenshotSetting());
       getIt.registerFactory<AppLockSettingsCubit>(() {
         final cubit = MockAppLockSettingsCubit();
         when(() => cubit.state).thenReturn(

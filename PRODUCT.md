@@ -28,7 +28,7 @@ People-first, broader finance. Unlike a generic expense tracker or ledger app, D
 
 - Local-first: all data lives on-device in a Drift/SQLite database and every money feature works fully offline. **Optional cloud sync (021)** exists: the user can link an email account (one-time code) and sync their own data to Supabase through an outbox with revision-based push/pull, manual conflict resolution for money records, and append-only change history. Nothing is uploaded until the user answers the one-time backup question with "Turn on" (021 FR-041 as amended 2026-12-28); installs that saw the earlier notice keep their setting. Family/shared finances remain out of scope (one user, one account).
 - Bilingual: Arabic and English are both first-class, with full RTL support required for Arabic (not a translated LTR layout).
-- Navigation: bottom navigation shell with People, Overview, and Settings as top-level destinations; other modules are entered from these.
+- Navigation: bottom navigation shell with People, Home, Money, and Settings as top-level destinations; other modules are entered from these.
 - Implemented modules:
   - **People & transactions** (001): add/edit/archive/restore a person; record money given or received; record partial repayments; view a person's balance and full history; duplicate-person warning on add.
   - **Overview**: totals of owed-to-me / owed-by-me across all people, plus entry to finance.

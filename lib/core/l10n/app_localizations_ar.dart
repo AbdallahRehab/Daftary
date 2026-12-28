@@ -2628,6 +2628,15 @@ class AppLocalizationsAr extends AppLocalizations {
   String get homeSectionsTitle => 'الأقسام';
 
   @override
+  String get moneyTabTitle => 'فلوسي';
+
+  @override
+  String get moneyFinanceSubtitle => 'دخلك ومصروفاتك';
+
+  @override
+  String get moneyReportsSubtitle => 'فلوسك بتروح فين كل شهر';
+
+  @override
   String get homeUpcomingTitle => 'القادم';
 
   @override

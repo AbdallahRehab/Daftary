@@ -4,7 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 
-/// A minimal 3-branch shell router mirroring `appRouter`'s People/Overview/
+/// A minimal 4-branch shell router mirroring `appRouter`'s People/Home/Money/
 /// Settings branch structure, using placeholder pages so this test doesn't
 /// depend on the real pages' DI-registered Cubits.
 GoRouter _buildTestRouter() {
@@ -33,6 +33,17 @@ GoRouter _buildTestRouter() {
                 builder: (context, state) => const Scaffold(
                   key: Key('page_Overview'),
                   body: Text('Overview'),
+                ),
+              ),
+            ],
+          ),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: '/money',
+                builder: (context, state) => const Scaffold(
+                  key: Key('page_Money'),
+                  body: Text('Money page'),
                 ),
               ),
             ],
@@ -78,8 +89,8 @@ const _phone = Size(390, 844);
 const _tablet = Size(1280, 800);
 
 void main() {
-  testWidgets('renders the 3 destinations in People/Home/Settings order '
-      'under LTR', (tester) async {
+  testWidgets('renders the 4 destinations in People/Home/Money/Settings '
+      'order under LTR', (tester) async {
     await _setSize(tester, _phone);
     await tester.pumpWidget(_wrap(const Locale('en')));
     await tester.pumpAndSettle();
@@ -88,10 +99,11 @@ void main() {
         .widgetList<NavigationDestination>(find.byType(NavigationDestination))
         .toList();
 
-    expect(destinations, hasLength(3));
+    expect(destinations, hasLength(4));
     expect(destinations[0].label, 'People');
     expect(destinations[1].label, 'Home');
-    expect(destinations[2].label, 'Settings');
+    expect(destinations[2].label, 'Money');
+    expect(destinations[3].label, 'Settings');
 
     // LTR: destinations lay out left-to-right, so x offsets increase.
     final offsets = destinations
@@ -99,6 +111,7 @@ void main() {
         .toList();
     expect(offsets[0], lessThan(offsets[1]));
     expect(offsets[1], lessThan(offsets[2]));
+    expect(offsets[2], lessThan(offsets[3]));
   });
 
   testWidgets('mirrors destination layout order under RTL', (tester) async {
@@ -110,11 +123,12 @@ void main() {
         .widgetList<NavigationDestination>(find.byType(NavigationDestination))
         .toList();
 
-    expect(destinations, hasLength(3));
+    expect(destinations, hasLength(4));
     // Underlying destination order/icons are unchanged (Arabic labels)...
     expect(destinations[0].label, 'الأشخاص');
     expect(destinations[1].label, 'الرئيسية');
-    expect(destinations[2].label, 'الإعدادات');
+    expect(destinations[2].label, 'فلوسي');
+    expect(destinations[3].label, 'الإعدادات');
 
     // ...but under RTL, NavigationBar mirrors layout automatically: the
     // first-declared destination renders on the right, not the left.
@@ -123,6 +137,7 @@ void main() {
         .toList();
     expect(offsets[0], greaterThan(offsets[1]));
     expect(offsets[1], greaterThan(offsets[2]));
+    expect(offsets[2], greaterThan(offsets[3]));
   });
 
   group('medium and wider windows', () {

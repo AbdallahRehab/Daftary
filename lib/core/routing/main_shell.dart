@@ -7,8 +7,8 @@ import '../design_system/tokens.dart';
 import '../../features/cloud_sync/presentation/widgets/sync_notice_sheet.dart';
 import '../l10n/app_localizations.dart';
 
-/// The app shell for the three top-level sections: People (home),
-/// Overview, Settings. Built on `StatefulShellRoute`'s
+/// The app shell for the four top-level sections: People, Home, Money,
+/// Settings. Built on `StatefulShellRoute`'s
 /// `StatefulNavigationShell`, so each branch keeps its own navigator/state
 /// across tab switches (FR-014).
 ///
@@ -44,6 +44,11 @@ class MainShell extends StatelessWidget {
     final destinations = [
       (Icons.people_outline, Icons.people, l10n.peopleListTitle),
       (Icons.pie_chart_outline, Icons.pie_chart, l10n.homeTitle),
+      (
+        Icons.account_balance_wallet_outlined,
+        Icons.account_balance_wallet,
+        l10n.moneyTabTitle,
+      ),
       (Icons.settings_outlined, Icons.settings, l10n.settingsTitle),
     ];
 

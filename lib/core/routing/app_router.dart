@@ -17,6 +17,7 @@ import '../../features/budgets/presentation/pages/budget_form_page.dart';
 import '../../features/budgets/presentation/pages/budget_month_page.dart';
 import '../../features/budgets/presentation/pages/budget_trend_page.dart';
 import '../../features/dashboard/presentation/pages/home_page.dart';
+import '../../features/dashboard/presentation/pages/money_page.dart';
 import '../../features/data_privacy/presentation/pages/data_export_page.dart';
 import '../../features/data_privacy/presentation/pages/delete_data_confirmation_page.dart';
 import '../../features/finance/domain/entities/finance_entry_type.dart';
@@ -78,12 +79,14 @@ final GlobalKey<NavigatorState> _peopleBranchNavigatorKey =
     GlobalKey<NavigatorState>(debugLabel: 'peopleBranch');
 final GlobalKey<NavigatorState> _overviewBranchNavigatorKey =
     GlobalKey<NavigatorState>(debugLabel: 'overviewBranch');
+final GlobalKey<NavigatorState> _moneyBranchNavigatorKey =
+    GlobalKey<NavigatorState>(debugLabel: 'moneyBranch');
 final GlobalKey<NavigatorState> _settingsBranchNavigatorKey =
     GlobalKey<NavigatorState>(debugLabel: 'settingsBranch');
 
 /// The app's single declarative router (constitution: centralized navigation,
-/// no per-widget navigation decisions). Three `StatefulShellRoute.indexedStack`
-/// branches — People (home), Overview, Settings — each keep their own
+/// no per-widget navigation decisions). Four `StatefulShellRoute.indexedStack`
+/// branches — People, Home, Money, Settings — each keep their own
 /// `Navigator`/state automatically (research.md Decision 1), so switching
 /// tabs or the app language never discards a branch's navigation position
 /// (FR-014). No route paths were removed from the prior flat route list.
@@ -166,9 +169,97 @@ final GoRouter appRouter = GoRouter(
               builder: (context, state) =>
                   RepaymentFormPage(personId: state.pathParameters['id']!),
             ),
-            // The finance section lives in the People branch rather than a
-            // fourth bottom-nav tab (research.md Decision 9); it is reached
-            // from the Overview summary card and from the quick actions.
+            // Occasions share the People branch: they are about people, and
+            // the section is reached from Home rather than from a tab of
+            // its own. The static `/occasions/...` paths are
+            // declared before `/occasions/:id` so `new` and `archived` are
+            // never captured as an occasion id.
+            GoRoute(
+              path: '/occasions',
+              builder: (context, state) => const OccasionsListPage(),
+            ),
+            GoRoute(
+              path: '/occasions/new',
+              builder: (context, state) => const OccasionFormPage(),
+            ),
+            GoRoute(
+              path: '/occasions/archived',
+              builder: (context, state) => const ArchivedOccasionsPage(),
+            ),
+            GoRoute(
+              path: '/occasions/:id/edit',
+              builder: (context, state) => OccasionFormPage(
+                editingOccasionId: state.pathParameters['id']!,
+              ),
+            ),
+            GoRoute(
+              path: '/occasions/:id/participants/new',
+              builder: (context, state) =>
+                  ParticipantFormPage(occasionId: state.pathParameters['id']!),
+            ),
+            GoRoute(
+              path: '/occasions/:id/participants/:transactionId/edit',
+              builder: (context, state) => ParticipantFormPage(
+                occasionId: state.pathParameters['id']!,
+                editingTransactionId: state.pathParameters['transactionId']!,
+              ),
+            ),
+            GoRoute(
+              path: '/occasions/:id',
+              builder: (context, state) =>
+                  OccasionDetailPage(occasionId: state.pathParameters['id']!),
+            ),
+            // The scan flow lives in the People branch like occasions: it
+            // reads lists of people, and is reached from Home rather than
+            // from a tab of its own. As with occasions, the static
+            // `/ocr/...` paths are declared before `/ocr/history/:scanId`
+            // so no literal segment is ever captured as a scan id.
+            GoRoute(
+              path: '/ocr/scan',
+              builder: (context, state) => const ScanCapturePage(),
+            ),
+            GoRoute(
+              path: '/ocr/scan/prepare',
+              // The capture step hands the picked image's path along as
+              // `extra` rather than in the URL: it is a private sandbox
+              // path, which has no business being in a shareable location.
+              builder: (context, state) =>
+                  ImagePrepPage(imagePath: state.extra! as String),
+            ),
+            GoRoute(
+              path: '/ocr/scan/review',
+              builder: (context, state) =>
+                  ScanReviewPage(scanId: state.uri.queryParameters['scanId']!),
+            ),
+            GoRoute(
+              path: '/ocr/history',
+              builder: (context, state) => const ScanHistoryPage(),
+            ),
+            GoRoute(
+              path: '/ocr/history/:scanId',
+              builder: (context, state) =>
+                  ScanDetailPage(scanId: state.pathParameters['scanId']!),
+            ),
+          ],
+        ),
+        StatefulShellBranch(
+          navigatorKey: _overviewBranchNavigatorKey,
+          routes: [
+            GoRoute(
+              path: '/overview',
+              builder: (context, state) => const HomePage(),
+            ),
+          ],
+        ),
+        // The Money tab (024): everything about the user's own money, so the
+        // highlighted tab always matches the screen being shown.
+        StatefulShellBranch(
+          navigatorKey: _moneyBranchNavigatorKey,
+          routes: [
+            GoRoute(
+              path: MoneyPage.location,
+              builder: (context, state) => const MoneyPage(),
+            ),
             GoRoute(
               path: '/finance',
               builder: (context, state) => const FinanceHistoryPage(),
@@ -212,53 +303,9 @@ final GoRouter appRouter = GoRouter(
                 editingCategoryId: state.pathParameters['id']!,
               ),
             ),
-            // Occasions share the People branch for the same reason
-            // finance does (research.md Decision 9): the section is reached
-            // from People and the Overview rather than from a fourth
-            // bottom-nav tab. The static `/occasions/...` paths are
-            // declared before `/occasions/:id` so `new` and `archived` are
-            // never captured as an occasion id.
-            GoRoute(
-              path: '/occasions',
-              builder: (context, state) => const OccasionsListPage(),
-            ),
-            GoRoute(
-              path: '/occasions/new',
-              builder: (context, state) => const OccasionFormPage(),
-            ),
-            GoRoute(
-              path: '/occasions/archived',
-              builder: (context, state) => const ArchivedOccasionsPage(),
-            ),
-            GoRoute(
-              path: '/occasions/:id/edit',
-              builder: (context, state) => OccasionFormPage(
-                editingOccasionId: state.pathParameters['id']!,
-              ),
-            ),
-            GoRoute(
-              path: '/occasions/:id/participants/new',
-              builder: (context, state) =>
-                  ParticipantFormPage(occasionId: state.pathParameters['id']!),
-            ),
-            GoRoute(
-              path: '/occasions/:id/participants/:transactionId/edit',
-              builder: (context, state) => ParticipantFormPage(
-                occasionId: state.pathParameters['id']!,
-                editingTransactionId: state.pathParameters['transactionId']!,
-              ),
-            ),
-            GoRoute(
-              path: '/occasions/:id',
-              builder: (context, state) =>
-                  OccasionDetailPage(occasionId: state.pathParameters['id']!),
-            ),
-            // Budgets live in the People branch for the same reason finance
-            // does (research.md Decision 9): reached from the Overview, not
-            // from a bottom-nav tab of their own. Static `/budgets/...`
-            // paths (e.g. US5's `/budgets/trend`) MUST be declared above
-            // `/budgets/:month` so a literal segment is never captured as a
-            // month.
+            // Static `/budgets/...` paths (e.g. US5's `/budgets/trend`)
+            // MUST be declared above `/budgets/:month` so a literal segment is
+            // never captured as a month.
             GoRoute(
               path: '/budgets',
               redirect: (context, state) => '/budgets/${BudgetMonth.current()}',
@@ -297,12 +344,9 @@ final GoRouter appRouter = GoRouter(
                 month: _budgetMonthFrom(state.pathParameters['month']),
               ),
             ),
-            // Savings goals (011) live in the People branch for the same
-            // reason occasions and budgets do (research.md Decision 12):
-            // reached from Home, not from a bottom-nav tab of their own.
-            // Static `/savings/...` paths (`new`, `archived`) MUST be
-            // declared above `/savings/:goalId` so a literal segment is
-            // never captured as a goal id. `/savings/:goalId` is also 017's
+            // Savings goals (011). Static `/savings/...` paths (`new`,
+            // `archived`) MUST be declared above `/savings/:goalId` so a
+            // literal segment is never captured as a goal id. `/savings/:goalId` is also 017's
             // notification deep-link target (`savingsGoalPath`).
             GoRoute(
               path: SavingsRoutes.overview,
@@ -347,40 +391,7 @@ final GoRouter appRouter = GoRouter(
               builder: (context, state) =>
                   GoalDetailPage(goalId: state.pathParameters['goalId']!),
             ),
-            // The scan flow lives in the People branch for the same reason
-            // finance and occasions do (research.md Decision 9): it is
-            // reached from the quick actions and from People, not from a
-            // bottom-nav tab of its own. As with occasions, the static
-            // `/ocr/...` paths are declared before `/ocr/history/:scanId`
-            // so no literal segment is ever captured as a scan id.
-            GoRoute(
-              path: '/ocr/scan',
-              builder: (context, state) => const ScanCapturePage(),
-            ),
-            GoRoute(
-              path: '/ocr/scan/prepare',
-              // The capture step hands the picked image's path along as
-              // `extra` rather than in the URL: it is a private sandbox
-              // path, which has no business being in a shareable location.
-              builder: (context, state) =>
-                  ImagePrepPage(imagePath: state.extra! as String),
-            ),
-            GoRoute(
-              path: '/ocr/scan/review',
-              builder: (context, state) =>
-                  ScanReviewPage(scanId: state.uri.queryParameters['scanId']!),
-            ),
-            GoRoute(
-              path: '/ocr/history',
-              builder: (context, state) => const ScanHistoryPage(),
-            ),
-            GoRoute(
-              path: '/ocr/history/:scanId',
-              builder: (context, state) =>
-                  ScanDetailPage(scanId: state.pathParameters['scanId']!),
-            ),
-            // 023 bank-message import, in the People branch like `/ocr/...`
-            // (ui-contract §1). Static paths precede the parameterized
+            // 023 bank-message import (ui-contract §1). Static paths precede the parameterized
             // review route, which is declared last so no literal is ever
             // captured as an id. Paths carry ids only, never content.
             GoRoute(
@@ -426,11 +437,8 @@ final GoRouter appRouter = GoRouter(
                     state.pathParameters[BankMessagesRoutes.importIdParam]!,
               ),
             ),
-            // The AI assistant (014) lives in the People branch for the same
-            // reason finance, occasions and budgets do (research.md
-            // Decision 9): it is reached from Home's section entry points,
-            // not from a bottom-nav tab of its own. Home opens the chat,
-            // which shows its disabled state (linking to settings) until
+            // The AI assistant (014). The Money tab opens the chat, which
+            // shows its disabled state (linking to settings) until
             // the assistant is set up (FR-001).
             GoRoute(
               path: ChatPage.location,
@@ -439,15 +447,6 @@ final GoRouter appRouter = GoRouter(
             GoRoute(
               path: AISettingsPage.location,
               builder: (context, state) => const AISettingsPage(),
-            ),
-          ],
-        ),
-        StatefulShellBranch(
-          navigatorKey: _overviewBranchNavigatorKey,
-          routes: [
-            GoRoute(
-              path: '/overview',
-              builder: (context, state) => const HomePage(),
             ),
           ],
         ),
@@ -533,7 +532,7 @@ final GoRouter appRouter = GoRouter(
             ),
             // The AI assistant's setup, also reachable from Settings so it
             // is found where people look for it; the same page as the
-            // People-branch route the chat links to (014).
+            // Money-branch route the chat links to (014).
             GoRoute(
               path: '/settings/ai-assistant',
               builder: (context, state) => const AISettingsPage(),

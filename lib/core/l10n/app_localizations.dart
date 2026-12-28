@@ -4703,6 +4703,24 @@ abstract class AppLocalizations {
   /// **'Sections'**
   String get homeSectionsTitle;
 
+  /// No description provided for @moneyTabTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Money'**
+  String get moneyTabTitle;
+
+  /// No description provided for @moneyFinanceSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'What you earned and what you spent'**
+  String get moneyFinanceSubtitle;
+
+  /// No description provided for @moneyReportsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Where your money goes each month'**
+  String get moneyReportsSubtitle;
+
   /// No description provided for @homeUpcomingTitle.
   ///
   /// In en, this message translates to:

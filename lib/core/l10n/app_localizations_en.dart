@@ -2641,6 +2641,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get homeSectionsTitle => 'Sections';
 
   @override
+  String get moneyTabTitle => 'Money';
+
+  @override
+  String get moneyFinanceSubtitle => 'What you earned and what you spent';
+
+  @override
+  String get moneyReportsSubtitle => 'Where your money goes each month';
+
+  @override
   String get homeUpcomingTitle => 'Upcoming';
 
   @override

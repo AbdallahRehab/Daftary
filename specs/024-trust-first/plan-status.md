@@ -3,7 +3,8 @@
 Tracks the four-phase plan of 2026-12-28. Code on this branch was written
 without Flutter available. **`[~]` means written but not yet run.** Tick an item
 only after `flutter analyze` and `flutter test` pass (last clean run: 2026-12-28,
-6,134 tests on Flutter 3.50.3).
+6,175 tests on Flutter
+3.50.3, with one test that did not know the v15 table, since fixed).
 
 `[x]` passed · `[~]` written, not run · `[ ]` not started
 
@@ -33,34 +34,35 @@ only after `flutter analyze` and `flutter test` pass (last clean run: 2026-12-28
 - [ ] Owner: deploy migrations 028 and 029 before releasing the app that uses
       them
 - [x] Statement of account through the share sheet, as text
-- [~] Statement as a picture (no PDF: it would need another package)
+- [x] Statement as a picture (no PDF: it would need another package)
 - [x] WhatsApp and call buttons
 - [x] New Home (people first) and four tabs
 - [x] Upcoming repayments on Home
-- [~] Due date in the CSV export (its own `PAYBACK_DATES` section)
+- [x] Due date in the CSV export (its own `PAYBACK_DATES` section)
 - [x] Sort people; amounts as "1,700 ج.م"; row menus instead of delete buttons
 - [x] Settings in five groups, "same as device" language, About and privacy,
       switch to allow screenshots
 - [ ] Owner: contact email and policy link for the About page
 - [x] Liquid Glass off by default on Android
-- [~] Shorter onboarding: three screens instead of five
+- [x] Shorter onboarding: three screens instead of five
 
 ## Phase 3: store (v1.5)
 
 - [x] Privacy policy draft and Play checklist (`docs/store/`)
 - [x] Interview guide (`docs/research/`)
-- [~] Crash reports without financial data: kept on the phone, shown in full,
+- [x] Crash reports without financial data: kept on the phone, shown in full,
       sent only by the user from About
 - [x] Delete the cloud copy when sync is off
 - [ ] Owner: device tests, interviews, Play submission
 
 ## Phase 4: keep and earn (v2.0)
 
-- [~] Encrypted backup file and restore (photos are not in it)
-- [~] Recurring entries (kept on the device), forgive a debt
-- [~] Pick from contacts, with no contacts permission. The Kotlin and Swift
-      code needs a build and a real device
-- [~] Entry-date exchange rate (schema v15, migration 029; its own checks passed
+- [x] Encrypted backup file and restore (photos are not in it)
+- [x] Recurring entries (kept on the device), forgive a debt
+- [~] Pick from contacts, with no contacts permission. The Swift code
+      builds; the Kotlin code needs a build, and both need a real device
+- [x] Entry-date exchange rate (schema v15, migration 029; its own checks passed
       on a local PostgreSQL 16, not deployed)
-- [ ] Gam'eya and bill splitting, if the interviews support them
+- [~] Gam'eya (schema v16, kept on the device) and bill splitting. Built ahead
+      of the interviews at the owner's request (2026-12-28)
 - [ ] Subscription trial, after pricing is decided

@@ -52,6 +52,7 @@ void main() {
     'TRANSACTION_CHANGES',
     'SAVINGS_CONTRIBUTION_CHANGES',
     'FINANCE_ENTRY_CHANGES',
+    'PAYBACK_DATES',
   ];
 
   setUp(() async {
@@ -121,7 +122,7 @@ void main() {
     expect(content.substring(before.length), startsWith('\r\n## OCCASIONS'));
   });
 
-  test('the ten new sections appear in the specified order, after the '
+  test('the new sections appear in the specified order, after the '
       'existing five', () async {
     final content = await export();
 

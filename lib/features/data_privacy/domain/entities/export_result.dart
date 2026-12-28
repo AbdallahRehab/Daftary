@@ -27,7 +27,11 @@ enum ExportSection {
     'SavingsContributionChanges',
     'SAVINGS_CONTRIBUTION_CHANGES',
   ),
-  financeEntryChanges('FinanceEntryChanges', 'FINANCE_ENTRY_CHANGES');
+  financeEntryChanges('FinanceEntryChanges', 'FINANCE_ENTRY_CHANGES'),
+
+  /// By reference: the transaction id and the day it is to be paid back
+  /// (024). Its own section, so TRANSACTIONS keeps its columns.
+  paybackDates('PaybackDates', 'PAYBACK_DATES');
 
   const ExportSection(this.key, this.marker);
 

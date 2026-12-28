@@ -574,6 +574,13 @@ class ExportUserData {
             ],
         ],
       ),
+      ExportSection.paybackDates: (
+        const ['transaction_id', 'payback_date'],
+        [
+          for (final tx in data.transactions)
+            if (tx.dueDate case final due?) [tx.id, due],
+        ],
+      ),
       ExportSection.financeEntryChanges: (
         _changeHeader('finance_entry_id'),
         [

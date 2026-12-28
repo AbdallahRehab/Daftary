@@ -2009,24 +2009,6 @@ abstract class AppLocalizations {
   /// **'Daftary needs your permission to show these reminders. They\'re only about your own loans, budgets and savings goals, and nothing leaves your device.'**
   String get notificationPermissionRationaleMessage;
 
-  /// No description provided for @notificationRepaymentTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'{name}: payback day'**
-  String notificationRepaymentTitle(String name);
-
-  /// No description provided for @notificationRepaymentTheyPayBody.
-  ///
-  /// In en, this message translates to:
-  /// **'They\'re due to pay you back today.'**
-  String get notificationRepaymentTheyPayBody;
-
-  /// No description provided for @notificationRepaymentYouPayBody.
-  ///
-  /// In en, this message translates to:
-  /// **'You\'re due to pay them back today.'**
-  String get notificationRepaymentYouPayBody;
-
   /// No description provided for @notificationPermissionRationaleConfirm.
   ///
   /// In en, this message translates to:
@@ -2068,6 +2050,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'That budget no longer exists.'**
   String get notificationBudgetNoLongerExists;
+
+  /// No description provided for @notificationRepaymentTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}: payback day'**
+  String notificationRepaymentTitle(String name);
+
+  /// No description provided for @notificationRepaymentTheyPayBody.
+  ///
+  /// In en, this message translates to:
+  /// **'They\'re due to pay you back today.'**
+  String get notificationRepaymentTheyPayBody;
+
+  /// No description provided for @notificationRepaymentYouPayBody.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'re due to pay them back today.'**
+  String get notificationRepaymentYouPayBody;
 
   /// Shown when the user taps a savings-goal notification whose goal has since been deleted.
   ///

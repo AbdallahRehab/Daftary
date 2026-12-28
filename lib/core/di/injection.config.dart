@@ -125,7 +125,7 @@ import '../../features/app_lock/domain/usecases/wipe_all_local_data.dart'
 import '../../features/app_lock/presentation/cubit/app_lock_settings_cubit.dart'
     as _i942;
 import '../../features/app_lock/presentation/cubit/forgot_pin_cubit.dart'
-    as _i944;
+    as _i945;
 import '../../features/app_lock/presentation/cubit/lock_screen_cubit.dart'
     as _i853;
 import '../../features/app_lock/presentation/cubit/pin_setup_cubit.dart'
@@ -186,7 +186,7 @@ import '../../features/cloud_sync/domain/usecases/set_sync_enabled.dart'
     as _i676;
 import '../../features/cloud_sync/domain/usecases/sync_now.dart' as _i399;
 import '../../features/cloud_sync/domain/usecases/watch_failed_sync_items.dart'
-    as _i389;
+    as _i390;
 import '../../features/cloud_sync/domain/usecases/watch_sync_conflicts.dart'
     as _i1039;
 import '../../features/cloud_sync/domain/usecases/watch_sync_status.dart'
@@ -242,12 +242,16 @@ import '../../features/currency/presentation/cubit/primary_currency_cubit.dart'
     as _i1061;
 import '../../features/dashboard/presentation/cubit/dashboard_cubit.dart'
     as _i25;
+import '../../features/data_privacy/data/repositories/backup_repository_impl.dart'
+    as _i523;
 import '../../features/data_privacy/data/repositories/data_wipe_repository_impl.dart'
     as _i913;
 import '../../features/data_privacy/data/services/share_plus_service.dart'
     as _i664;
 import '../../features/data_privacy/data/services/temporary_export_directory_provider.dart'
     as _i612;
+import '../../features/data_privacy/domain/repositories/backup_repository.dart'
+    as _i7;
 import '../../features/data_privacy/domain/repositories/data_wipe_repository.dart'
     as _i1005;
 import '../../features/data_privacy/domain/services/cloud_copy_eraser.dart'
@@ -262,6 +266,8 @@ import '../../features/data_privacy/domain/usecases/delete_all_user_data.dart'
     as _i432;
 import '../../features/data_privacy/domain/usecases/export_user_data.dart'
     as _i496;
+import '../../features/data_privacy/presentation/cubit/backup_cubit.dart'
+    as _i275;
 import '../../features/data_privacy/presentation/cubit/delete_account_cubit.dart'
     as _i756;
 import '../../features/data_privacy/presentation/cubit/export_cubit.dart'
@@ -271,6 +277,8 @@ import '../../features/finance/data/repositories/category_repository_impl.dart'
     as _i816;
 import '../../features/finance/data/repositories/finance_repository_impl.dart'
     as _i250;
+import '../../features/finance/data/repositories/recurring_entries_repository_impl.dart'
+    as _i651;
 import '../../features/finance/data/sync/finance_category_sync_mapper.dart'
     as _i539;
 import '../../features/finance/data/sync/finance_entry_audit_sync_mapper.dart'
@@ -281,6 +289,8 @@ import '../../features/finance/domain/repositories/category_repository.dart'
     as _i228;
 import '../../features/finance/domain/repositories/finance_repository.dart'
     as _i137;
+import '../../features/finance/domain/repositories/recurring_entries_repository.dart'
+    as _i890;
 import '../../features/finance/domain/usecases/add_finance_entry.dart' as _i159;
 import '../../features/finance/domain/usecases/create_category.dart' as _i24;
 import '../../features/finance/domain/usecases/delete_finance_entry.dart'
@@ -297,6 +307,8 @@ import '../../features/finance/domain/usecases/get_finance_summary.dart'
     as _i844;
 import '../../features/finance/domain/usecases/get_spending_trend.dart'
     as _i323;
+import '../../features/finance/domain/usecases/record_recurring_entry.dart'
+    as _i389;
 import '../../features/finance/domain/usecases/remove_category.dart' as _i490;
 import '../../features/finance/domain/usecases/restore_finance_entry.dart'
     as _i1008;
@@ -321,6 +333,8 @@ import '../../features/finance/presentation/cubit/finance_entry_form_cubit.dart'
     as _i505;
 import '../../features/finance/presentation/cubit/finance_history_cubit.dart'
     as _i987;
+import '../../features/finance/presentation/cubit/recurring_entries_cubit.dart'
+    as _i944;
 import '../../features/finance/presentation/cubit/reports_cubit.dart' as _i329;
 import '../../features/financial_education/data/datasources/bundled_education_content_data_source.dart'
     as _i445;
@@ -821,7 +835,9 @@ import '../../features/transactions/presentation/cubit/transaction_form_cubit.da
     as _i593;
 import '../database/app_database.dart' as _i982;
 import '../date/app_clock.dart' as _i956;
+import '../device/contact_picker.dart' as _i635;
 import '../device/device_locale_provider.dart' as _i933;
+import '../diagnostics/crash_log.dart' as _i133;
 import '../media/attachment_picker_service.dart' as _i780;
 import '../media/attachment_picker_service_impl.dart' as _i157;
 import '../money/egp_formatter.dart' as _i999;
@@ -875,6 +891,7 @@ extension GetItInjectableX on _i174.GetIt {
       () => registerModule.secureStorage,
     );
     gh.lazySingleton<_i183.ImagePicker>(() => registerModule.imagePicker);
+    gh.lazySingleton<_i133.CrashLog>(() => _i133.CrashLog());
     gh.lazySingleton<_i780.DocumentsDirectory>(
       () => const _i780.DocumentsDirectory(),
     );
@@ -1181,6 +1198,9 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i900.PrimaryCurrencySyncMapper>(),
       ),
     );
+    gh.lazySingleton<_i890.RecurringEntriesRepository>(
+      () => _i651.RecurringEntriesRepositoryImpl(gh<_i982.AppDatabase>()),
+    );
     gh.lazySingleton<_i623.SyncApplier>(
       () => registerModule.syncApplier(
         gh<_i982.AppDatabase>(),
@@ -1430,6 +1450,12 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i500.AppLifecycleObserver>(),
       ),
     );
+    gh.factory<_i389.RecordRecurringEntry>(
+      () => _i389.RecordRecurringEntry(
+        gh<_i137.FinanceRepository>(),
+        gh<_i890.RecurringEntriesRepository>(),
+      ),
+    );
     gh.lazySingleton<_i674.SettingsRepository>(
       () => _i955.SettingsRepositoryImpl(gh<_i586.SettingsDao>()),
     );
@@ -1617,6 +1643,9 @@ extension GetItInjectableX on _i174.GetIt {
       () => _i701.NotificationPreferenceRepositoryImpl(
         gh<_i338.NotificationsDao>(),
       ),
+    );
+    gh.lazySingleton<_i635.ContactPicker>(
+      () => _i635.ContactPicker(gh<_i500.AppLifecycleObserver>()),
     );
     gh.factory<_i572.RequestSmsPermission>(
       () => _i572.RequestSmsPermission(
@@ -1913,6 +1942,12 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i933.DeviceLocaleProvider>(),
       ),
     );
+    gh.factory<_i944.RecurringEntriesCubit>(
+      () => _i944.RecurringEntriesCubit(
+        gh<_i890.RecurringEntriesRepository>(),
+        gh<_i389.RecordRecurringEntry>(),
+      ),
+    );
     gh.factory<_i1034.ReparsePending>(
       () => _i1034.ReparsePending(
         gh<_i204.SmsImportRepository>(),
@@ -2188,8 +2223,8 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i399.SyncNow>(
       () => _i399.SyncNow(gh<_i948.CloudSyncRepository>()),
     );
-    gh.factory<_i389.WatchFailedSyncItems>(
-      () => _i389.WatchFailedSyncItems(gh<_i948.CloudSyncRepository>()),
+    gh.factory<_i390.WatchFailedSyncItems>(
+      () => _i390.WatchFailedSyncItems(gh<_i948.CloudSyncRepository>()),
     );
     gh.factory<_i1039.WatchSyncConflicts>(
       () => _i1039.WatchSyncConflicts(gh<_i948.CloudSyncRepository>()),
@@ -2244,6 +2279,14 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.factory<_i621.WatchBudgetTrend>(
       () => _i621.WatchBudgetTrend(gh<_i855.BudgetsRepository>()),
+    );
+    gh.lazySingleton<_i7.BackupRepository>(
+      () => _i523.BackupRepositoryImpl(
+        gh<_i982.AppDatabase>(),
+        gh<_i52.ExportDirectoryProvider>(),
+        gh<_i500.AppLifecycleObserver>(),
+        gh<_i676.SetSyncEnabled>(),
+      ),
     );
     gh.factory<_i14.GetOwedOverviewTool>(
       () => _i14.GetOwedOverviewTool(gh<_i943.GetOverview>()),
@@ -2429,6 +2472,12 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i132.WatchConversionContext>(),
         gh<_i462.WatchPerson>(),
         personId,
+      ),
+    );
+    gh.factory<_i275.BackupCubit>(
+      () => _i275.BackupCubit(
+        gh<_i7.BackupRepository>(),
+        gh<_i939.ShareService>(),
       ),
     );
     gh.factory<_i567.GetSavingsProjectionTool>(
@@ -2659,8 +2708,8 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i640.RequestNotificationPermission>(),
       ),
     );
-    gh.factory<_i944.ForgotPinCubit>(
-      () => _i944.ForgotPinCubit(
+    gh.factory<_i945.ForgotPinCubit>(
+      () => _i945.ForgotPinCubit(
         gh<_i244.RecoverViaBiometric>(),
         gh<_i613.WipeAllLocalData>(),
         gh<_i807.OnboardingCubit>(),
@@ -2682,7 +2731,7 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i324.SyncSettingsCubit>(
       () => _i324.SyncSettingsCubit(
         gh<_i179.WatchSyncStatus>(),
-        gh<_i389.WatchFailedSyncItems>(),
+        gh<_i390.WatchFailedSyncItems>(),
         gh<_i399.SyncNow>(),
         gh<_i676.SetSyncEnabled>(),
         gh<_i259.RetryFailedSync>(),

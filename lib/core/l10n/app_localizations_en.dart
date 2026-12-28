@@ -1125,19 +1125,6 @@ class AppLocalizationsEn extends AppLocalizations {
       'Daftary needs your permission to show these reminders. They\'re only about your own loans, budgets and savings goals, and nothing leaves your device.';
 
   @override
-  String notificationRepaymentTitle(String name) {
-    return '$name: payback day';
-  }
-
-  @override
-  String get notificationRepaymentTheyPayBody =>
-      'They\'re due to pay you back today.';
-
-  @override
-  String get notificationRepaymentYouPayBody =>
-      'You\'re due to pay them back today.';
-
-  @override
   String get notificationPermissionRationaleConfirm => 'Continue';
 
   @override
@@ -1161,6 +1148,19 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get notificationBudgetNoLongerExists =>
       'That budget no longer exists.';
+
+  @override
+  String notificationRepaymentTitle(String name) {
+    return '$name: payback day';
+  }
+
+  @override
+  String get notificationRepaymentTheyPayBody =>
+      'They\'re due to pay you back today.';
+
+  @override
+  String get notificationRepaymentYouPayBody =>
+      'You\'re due to pay them back today.';
 
   @override
   String get notificationSavingsGoalNoLongerExists =>

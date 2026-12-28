@@ -1121,19 +1121,6 @@ class AppLocalizationsAr extends AppLocalizations {
       'دفتري محتاج إذنك عشان يعرض التذكيرات دي. هي عن سلفك وميزانياتك وأهداف توفيرك بس، ومفيش حاجة بتخرج من موبايلك.';
 
   @override
-  String notificationRepaymentTitle(String name) {
-    return 'النهارده ميعاد السداد مع $name';
-  }
-
-  @override
-  String get notificationRepaymentTheyPayBody =>
-      'المفروض ترجعلك فلوسك النهارده.';
-
-  @override
-  String get notificationRepaymentYouPayBody =>
-      'المفروض ترجّع الفلوس النهارده.';
-
-  @override
   String get notificationPermissionRationaleConfirm => 'متابعة';
 
   @override
@@ -1155,6 +1142,19 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get notificationBudgetNoLongerExists => 'هذه الميزانية لم تعد موجودة.';
+
+  @override
+  String notificationRepaymentTitle(String name) {
+    return 'النهارده ميعاد السداد مع $name';
+  }
+
+  @override
+  String get notificationRepaymentTheyPayBody =>
+      'المفروض ترجعلك فلوسك النهارده.';
+
+  @override
+  String get notificationRepaymentYouPayBody =>
+      'المفروض ترجّع الفلوس النهارده.';
 
   @override
   String get notificationSavingsGoalNoLongerExists =>

@@ -2758,6 +2758,68 @@ class AppLocalizationsEn extends AppLocalizations {
   String get moneyReportsSubtitle => 'Where your money goes each month';
 
   @override
+  String get recurringTitle => 'Repeats';
+
+  @override
+  String get recurringSubtitle => 'Rent, salary, subscriptions';
+
+  @override
+  String get recurringEmptyTitle => 'Nothing repeats yet';
+
+  @override
+  String get recurringEmptyMessage =>
+      'When you add income or an expense, choose how often it repeats. It will wait here until you record it.';
+
+  @override
+  String recurringDue(String date) {
+    return 'Due $date';
+  }
+
+  @override
+  String recurringNext(String repeats, String date) {
+    return '$repeats, next on $date';
+  }
+
+  @override
+  String get recurringRecordAction => 'Record';
+
+  @override
+  String get recurringSkipAction => 'Skip this time';
+
+  @override
+  String get recurringStopAction => 'Stop repeating';
+
+  @override
+  String get recurringCategoryDeleted => 'Deleted category';
+
+  @override
+  String get recurringSaveFailed =>
+      'Saved, but the repeat was not. Add it again from a new entry.';
+
+  @override
+  String recurringDueCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count repeating entries are due',
+      one: '1 repeating entry is due',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get repeatLabel => 'Repeats';
+
+  @override
+  String get repeatNever => 'Does not repeat';
+
+  @override
+  String get repeatWeekly => 'Every week';
+
+  @override
+  String get repeatMonthly => 'Every month';
+
+  @override
   String get homeUpcomingTitle => 'Upcoming';
 
   @override

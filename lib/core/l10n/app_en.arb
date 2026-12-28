@@ -1793,6 +1793,46 @@
   "moneyTabTitle": "Money",
   "moneyFinanceSubtitle": "What you earned and what you spent",
   "moneyReportsSubtitle": "Where your money goes each month",
+  "recurringTitle": "Repeats",
+  "recurringSubtitle": "Rent, salary, subscriptions",
+  "recurringEmptyTitle": "Nothing repeats yet",
+  "recurringEmptyMessage": "When you add income or an expense, choose how often it repeats. It will wait here until you record it.",
+  "recurringDue": "Due {date}",
+  "@recurringDue": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "recurringNext": "{repeats}, next on {date}",
+  "@recurringNext": {
+    "placeholders": {
+      "repeats": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "recurringRecordAction": "Record",
+  "recurringSkipAction": "Skip this time",
+  "recurringStopAction": "Stop repeating",
+  "recurringCategoryDeleted": "Deleted category",
+  "recurringSaveFailed": "Saved, but the repeat was not. Add it again from a new entry.",
+  "recurringDueCount": "{count, plural, =1{1 repeating entry is due} other{{count} repeating entries are due}}",
+  "@recurringDueCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "repeatLabel": "Repeats",
+  "repeatNever": "Does not repeat",
+  "repeatWeekly": "Every week",
+  "repeatMonthly": "Every month",
   "homeUpcomingTitle": "Upcoming",
   "homeUpcomingPlaceholder": "Loans with a payback date and savings goals with a target date will appear here.",
   "homeRepaymentsTitle": "Due to be paid back",

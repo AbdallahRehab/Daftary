@@ -2745,6 +2745,70 @@ class AppLocalizationsAr extends AppLocalizations {
   String get moneyReportsSubtitle => 'فلوسك بتروح فين كل شهر';
 
   @override
+  String get recurringTitle => 'المتكرر';
+
+  @override
+  String get recurringSubtitle => 'إيجار ومرتب واشتراكات';
+
+  @override
+  String get recurringEmptyTitle => 'مفيش حاجة متكررة لسه';
+
+  @override
+  String get recurringEmptyMessage =>
+      'وإنت بتضيف دخل أو مصروف، اختار بيتكرر كل قد إيه. هيستناك هنا لحد ما تسجّله.';
+
+  @override
+  String recurringDue(String date) {
+    return 'ميعاده $date';
+  }
+
+  @override
+  String recurringNext(String repeats, String date) {
+    return '$repeats، الجاي $date';
+  }
+
+  @override
+  String get recurringRecordAction => 'سجّله';
+
+  @override
+  String get recurringSkipAction => 'عدّي المرة دي';
+
+  @override
+  String get recurringStopAction => 'وقّف التكرار';
+
+  @override
+  String get recurringCategoryDeleted => 'فئة اتمسحت';
+
+  @override
+  String get recurringSaveFailed =>
+      'اتسجّل، بس التكرار ماتحفظش. جرّب تاني من حركة جديدة.';
+
+  @override
+  String recurringDueCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count حركة متكررة ميعادها جه',
+      few: '$count حركات متكررة ميعادها جه',
+      two: 'حركتين متكررتين ميعادهم جه',
+      one: 'حركة متكررة ميعادها جه',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get repeatLabel => 'بيتكرر';
+
+  @override
+  String get repeatNever => 'مرة واحدة';
+
+  @override
+  String get repeatWeekly => 'كل أسبوع';
+
+  @override
+  String get repeatMonthly => 'كل شهر';
+
+  @override
   String get homeUpcomingTitle => 'القادم';
 
   @override

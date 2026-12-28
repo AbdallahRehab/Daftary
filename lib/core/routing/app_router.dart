@@ -31,6 +31,7 @@ import '../../features/financial_education/presentation/pages/compound_growth_ca
 import '../../features/financial_education/presentation/pages/content_library_home_page.dart';
 import '../../features/financial_education/presentation/pages/doubling_time_calculator_page.dart';
 import '../../features/financial_education/presentation/pages/savings_rate_calculator_page.dart';
+import '../../features/finance/presentation/pages/recurring_entries_page.dart';
 import '../../features/finance/presentation/pages/reports_page.dart';
 import '../../features/occasions/presentation/pages/archived_occasions_page.dart';
 import '../../features/occasions/presentation/pages/occasion_detail_page.dart';
@@ -269,6 +270,10 @@ final GoRouter appRouter = GoRouter(
             GoRoute(
               path: '/finance/reports',
               builder: (context, state) => const ReportsPage(),
+            ),
+            GoRoute(
+              path: RecurringEntriesPage.location,
+              builder: (context, state) => const RecurringEntriesPage(),
             ),
             GoRoute(
               path: '/finance/entries/new',

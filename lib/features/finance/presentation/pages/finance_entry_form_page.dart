@@ -17,8 +17,10 @@ import '../../../../core/di/injection.dart';
 import '../../../../core/l10n/app_localizations.dart';
 import '../../../../core/l10n/failure_message.dart';
 import '../../domain/entities/finance_entry_type.dart';
+import '../../domain/entities/recurring_entry.dart';
 import '../../domain/repositories/category_repository.dart';
 import '../../domain/repositories/finance_repository.dart';
+import '../../domain/repositories/recurring_entries_repository.dart';
 import '../cubit/finance_entry_form_cubit.dart';
 import '../cubit/finance_entry_form_state.dart';
 import '../widgets/category_picker_field.dart';
@@ -88,6 +90,30 @@ class _FinanceEntryFormView extends StatefulWidget {
 class _FinanceEntryFormViewState extends State<_FinanceEntryFormView> {
   final TextEditingController _amountController = TextEditingController();
   final TextEditingController _noteController = TextEditingController();
+
+  /// 024: set when a new entry should come round again. Null = once.
+  EntryRepeat? _repeats;
+
+  Future<void> _finish(FinanceEntryFormState state) async {
+    final l10n = AppLocalizations.of(context)!;
+    final messenger = ScaffoldMessenger.of(context);
+    final navigator = Navigator.of(context);
+    final saved = state.savedEntry;
+    final repeats = _repeats;
+    var message = l10n.savedConfirmation;
+    if (saved != null && repeats != null) {
+      final result = await getIt<RecurringEntriesRepository>().repeat(
+        saved,
+        repeats,
+      );
+      // The entry itself is recorded either way; say which part is missing.
+      if (result.isLeft()) message = l10n.recurringSaveFailed;
+    }
+    messenger
+      ..hideCurrentSnackBar()
+      ..showSnackBar(SnackBar(content: Text(message)));
+    if (navigator.mounted) navigator.pop(saved);
+  }
 
   @override
   void dispose() {
@@ -196,10 +222,7 @@ class _FinanceEntryFormViewState extends State<_FinanceEntryFormView> {
       listener: (context, state) {
         _syncControllers(state);
         if (state.status == FinanceEntryFormStatus.success) {
-          ScaffoldMessenger.of(context)
-            ..hideCurrentSnackBar()
-            ..showSnackBar(SnackBar(content: Text(l10n.savedConfirmation)));
-          Navigator.of(context).pop(state.savedEntry);
+          unawaited(_finish(state));
         } else if (state.status == FinanceEntryFormStatus.failure) {
           ScaffoldMessenger.of(context)
             ..hideCurrentSnackBar()
@@ -281,6 +304,28 @@ class _FinanceEntryFormViewState extends State<_FinanceEntryFormView> {
                 onManageCategories: () => context.push('/finance/categories'),
               ),
               const SizedBox(height: AppSpacing.md),
+              if (!state.isEditMode) ...[
+                DropdownButtonFormField<EntryRepeat?>(
+                  initialValue: _repeats,
+                  isExpanded: true,
+                  decoration: InputDecoration(labelText: l10n.repeatLabel),
+                  items: [
+                    DropdownMenuItem<EntryRepeat?>(
+                      child: Text(l10n.repeatNever),
+                    ),
+                    DropdownMenuItem<EntryRepeat?>(
+                      value: EntryRepeat.weekly,
+                      child: Text(l10n.repeatWeekly),
+                    ),
+                    DropdownMenuItem<EntryRepeat?>(
+                      value: EntryRepeat.monthly,
+                      child: Text(l10n.repeatMonthly),
+                    ),
+                  ],
+                  onChanged: (repeats) => setState(() => _repeats = repeats),
+                ),
+                const SizedBox(height: AppSpacing.md),
+              ],
               AppTextField(
                 label: l10n.noteLabel,
                 maxLength: 500,

@@ -4889,6 +4889,102 @@ abstract class AppLocalizations {
   /// **'Where your money goes each month'**
   String get moneyReportsSubtitle;
 
+  /// No description provided for @recurringTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Repeats'**
+  String get recurringTitle;
+
+  /// No description provided for @recurringSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Rent, salary, subscriptions'**
+  String get recurringSubtitle;
+
+  /// No description provided for @recurringEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing repeats yet'**
+  String get recurringEmptyTitle;
+
+  /// No description provided for @recurringEmptyMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'When you add income or an expense, choose how often it repeats. It will wait here until you record it.'**
+  String get recurringEmptyMessage;
+
+  /// No description provided for @recurringDue.
+  ///
+  /// In en, this message translates to:
+  /// **'Due {date}'**
+  String recurringDue(String date);
+
+  /// No description provided for @recurringNext.
+  ///
+  /// In en, this message translates to:
+  /// **'{repeats}, next on {date}'**
+  String recurringNext(String repeats, String date);
+
+  /// No description provided for @recurringRecordAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Record'**
+  String get recurringRecordAction;
+
+  /// No description provided for @recurringSkipAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip this time'**
+  String get recurringSkipAction;
+
+  /// No description provided for @recurringStopAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop repeating'**
+  String get recurringStopAction;
+
+  /// No description provided for @recurringCategoryDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Deleted category'**
+  String get recurringCategoryDeleted;
+
+  /// No description provided for @recurringSaveFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved, but the repeat was not. Add it again from a new entry.'**
+  String get recurringSaveFailed;
+
+  /// No description provided for @recurringDueCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 repeating entry is due} other{{count} repeating entries are due}}'**
+  String recurringDueCount(int count);
+
+  /// No description provided for @repeatLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Repeats'**
+  String get repeatLabel;
+
+  /// No description provided for @repeatNever.
+  ///
+  /// In en, this message translates to:
+  /// **'Does not repeat'**
+  String get repeatNever;
+
+  /// No description provided for @repeatWeekly.
+  ///
+  /// In en, this message translates to:
+  /// **'Every week'**
+  String get repeatWeekly;
+
+  /// No description provided for @repeatMonthly.
+  ///
+  /// In en, this message translates to:
+  /// **'Every month'**
+  String get repeatMonthly;
+
   /// No description provided for @homeUpcomingTitle.
   ///
   /// In en, this message translates to:

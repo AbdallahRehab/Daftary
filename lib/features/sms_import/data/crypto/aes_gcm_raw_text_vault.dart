@@ -24,7 +24,8 @@ import 'sms_crypto_exception.dart';
 /// never says which; the repository then purges the blob (FR-074a). Nothing
 /// is logged, and no exception text from the cipher is ever kept.
 ///
-/// The only importer of `pointycastle` (research Decision 15).
+/// With `PassphraseBox`, the only importer of `pointycastle` (research
+/// Decision 15).
 @LazySingleton(as: RawTextVault)
 class AesGcmRawTextVault implements RawTextVault {
   /// [nonceForTesting] replaces the random nonce with a fixed one, for

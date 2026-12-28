@@ -3040,6 +3040,73 @@ class AppLocalizationsAr extends AppLocalizations {
   String get settingsExportTile => 'تصدير بياناتي';
 
   @override
+  String get backupTitle => 'نسخة احتياطية في ملف';
+
+  @override
+  String get backupSubtitle => 'مقفولة بباسورد ومن غير حساب';
+
+  @override
+  String get backupCreateTitle => 'اعمل نسخة';
+
+  @override
+  String get backupDescription =>
+      'ملف واحد فيه كل الناس والفلوس وأسعار العملات. احفظه برّه الموبايل، على الإيميل أو درايف. الصور والأوراق المتصورة مش فيه.';
+
+  @override
+  String get backupPasswordLabel => 'باسورد النسخة';
+
+  @override
+  String get backupPasswordRepeatLabel => 'اكتب الباسورد تاني';
+
+  @override
+  String get backupPasswordWarning =>
+      'لو نسيته محدش هيقدر يفتح الملف، ولا حتى إحنا.';
+
+  @override
+  String get backupPasswordTooShort => 'اكتب 8 حروف أو أرقام على الأقل.';
+
+  @override
+  String get backupPasswordMismatch => 'الباسوردين مش زي بعض.';
+
+  @override
+  String get backupCreateAction => 'اعمل الملف';
+
+  @override
+  String get backupRestoreTitle => 'رجّع نسخة';
+
+  @override
+  String get backupRestoreDescription => 'على موبايل جديد، أو لو حصلت مشكلة.';
+
+  @override
+  String get backupRestoreAction => 'اختار ملف النسخة';
+
+  @override
+  String get backupRestoring => 'بيرجّع النسخة';
+
+  @override
+  String get backupRestoreConfirmTitle => 'نبدّل اللي على الموبايل ده؟';
+
+  @override
+  String get backupRestoreConfirmMessage =>
+      'كل اللي متسجل على الموبايل دلوقتي هيتبدّل باللي في النسخة. أي حاجة اتضافت بعدها هتروح. والنسخ على السحابة هيقف لحد ما تشغّله تاني.';
+
+  @override
+  String get backupRestoreConfirmAction => 'بدّل';
+
+  @override
+  String backupRestored(String count) {
+    return 'تمام. السجلات اللي رجعت: $count';
+  }
+
+  @override
+  String get backupErrorUnreadable =>
+      'ده مش ملف نسخة من دفتري، أو معمول بإصدار أحدث من التطبيق.';
+
+  @override
+  String get backupErrorPassword =>
+      'الباسورد غلط، أو الملف تالف. مفيش حاجة اتغيرت.';
+
+  @override
   String get settingsDangerZoneTitle => 'منطقة الخطر';
 
   @override

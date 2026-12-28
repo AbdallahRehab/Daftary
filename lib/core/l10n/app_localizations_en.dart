@@ -3055,6 +3055,74 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingsExportTile => 'Export my data';
 
   @override
+  String get backupTitle => 'Backup file';
+
+  @override
+  String get backupSubtitle => 'Protected by a password, no account needed';
+
+  @override
+  String get backupCreateTitle => 'Make a backup';
+
+  @override
+  String get backupDescription =>
+      'One file with all your people, money and exchange rates. Keep it off this phone, in your email or Drive. Photos and scanned pages are not in it.';
+
+  @override
+  String get backupPasswordLabel => 'Backup password';
+
+  @override
+  String get backupPasswordRepeatLabel => 'Repeat the password';
+
+  @override
+  String get backupPasswordWarning =>
+      'If you forget it, no one can open the file, not even us.';
+
+  @override
+  String get backupPasswordTooShort => 'Use at least 8 characters.';
+
+  @override
+  String get backupPasswordMismatch => 'The two passwords are different.';
+
+  @override
+  String get backupCreateAction => 'Make the file';
+
+  @override
+  String get backupRestoreTitle => 'Bring a backup back';
+
+  @override
+  String get backupRestoreDescription =>
+      'On a new phone, or if something went wrong.';
+
+  @override
+  String get backupRestoreAction => 'Choose a backup file';
+
+  @override
+  String get backupRestoring => 'Restoring';
+
+  @override
+  String get backupRestoreConfirmTitle => 'Replace what is on this phone?';
+
+  @override
+  String get backupRestoreConfirmMessage =>
+      'Everything recorded on this phone now is replaced by the backup. Anything added after the backup is lost. Cloud backup is switched off until you turn it on again.';
+
+  @override
+  String get backupRestoreConfirmAction => 'Replace';
+
+  @override
+  String backupRestored(String count) {
+    return 'Done. Records restored: $count';
+  }
+
+  @override
+  String get backupErrorUnreadable =>
+      'This is not a Daftary backup, or it was made by a newer version of the app.';
+
+  @override
+  String get backupErrorPassword =>
+      'The password is wrong, or the file is damaged. Nothing was changed.';
+
+  @override
   String get settingsDangerZoneTitle => 'Danger zone';
 
   @override

@@ -5387,6 +5387,126 @@ abstract class AppLocalizations {
   /// **'Export my data'**
   String get settingsExportTile;
 
+  /// No description provided for @backupTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Backup file'**
+  String get backupTitle;
+
+  /// No description provided for @backupSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Protected by a password, no account needed'**
+  String get backupSubtitle;
+
+  /// No description provided for @backupCreateTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Make a backup'**
+  String get backupCreateTitle;
+
+  /// No description provided for @backupDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'One file with all your people, money and exchange rates. Keep it off this phone, in your email or Drive. Photos and scanned pages are not in it.'**
+  String get backupDescription;
+
+  /// No description provided for @backupPasswordLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Backup password'**
+  String get backupPasswordLabel;
+
+  /// No description provided for @backupPasswordRepeatLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Repeat the password'**
+  String get backupPasswordRepeatLabel;
+
+  /// No description provided for @backupPasswordWarning.
+  ///
+  /// In en, this message translates to:
+  /// **'If you forget it, no one can open the file, not even us.'**
+  String get backupPasswordWarning;
+
+  /// No description provided for @backupPasswordTooShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Use at least 8 characters.'**
+  String get backupPasswordTooShort;
+
+  /// No description provided for @backupPasswordMismatch.
+  ///
+  /// In en, this message translates to:
+  /// **'The two passwords are different.'**
+  String get backupPasswordMismatch;
+
+  /// No description provided for @backupCreateAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Make the file'**
+  String get backupCreateAction;
+
+  /// No description provided for @backupRestoreTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Bring a backup back'**
+  String get backupRestoreTitle;
+
+  /// No description provided for @backupRestoreDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'On a new phone, or if something went wrong.'**
+  String get backupRestoreDescription;
+
+  /// No description provided for @backupRestoreAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a backup file'**
+  String get backupRestoreAction;
+
+  /// No description provided for @backupRestoring.
+  ///
+  /// In en, this message translates to:
+  /// **'Restoring'**
+  String get backupRestoring;
+
+  /// No description provided for @backupRestoreConfirmTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Replace what is on this phone?'**
+  String get backupRestoreConfirmTitle;
+
+  /// No description provided for @backupRestoreConfirmMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Everything recorded on this phone now is replaced by the backup. Anything added after the backup is lost. Cloud backup is switched off until you turn it on again.'**
+  String get backupRestoreConfirmMessage;
+
+  /// No description provided for @backupRestoreConfirmAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Replace'**
+  String get backupRestoreConfirmAction;
+
+  /// No description provided for @backupRestored.
+  ///
+  /// In en, this message translates to:
+  /// **'Done. Records restored: {count}'**
+  String backupRestored(String count);
+
+  /// No description provided for @backupErrorUnreadable.
+  ///
+  /// In en, this message translates to:
+  /// **'This is not a Daftary backup, or it was made by a newer version of the app.'**
+  String get backupErrorUnreadable;
+
+  /// No description provided for @backupErrorPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'The password is wrong, or the file is damaged. Nothing was changed.'**
+  String get backupErrorPassword;
+
   /// No description provided for @settingsDangerZoneTitle.
   ///
   /// In en, this message translates to:

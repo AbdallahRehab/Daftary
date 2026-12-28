@@ -10,6 +10,7 @@ import '../../../../core/l10n/app_localizations.dart';
 import '../../../cloud_sync/presentation/pages/sync_settings_page.dart';
 import '../../../cloud_sync/presentation/widgets/sync_status_subtitle.dart';
 import '../../../currency/presentation/pages/currency_settings_page.dart';
+import '../../../data_privacy/presentation/pages/backup_page.dart';
 import '../../../insights_notifications/presentation/pages/notification_settings_page.dart';
 import '../../../sms_import/presentation/routes.dart';
 import '../debug/debug_seed_tile.dart';
@@ -45,6 +46,15 @@ class SettingsPage extends StatelessWidget {
                   subtitle: const SyncStatusSubtitle(),
                   trailing: const Icon(Icons.chevron_right),
                   onTap: () => context.push(SyncSettingsRoutes.settings),
+                ),
+                const Divider(height: 1, indent: AppSpacing.md),
+                ListTile(
+                  key: const Key('settings_backup_entry'),
+                  leading: const Icon(Icons.enhanced_encryption_outlined),
+                  title: Text(l10n.backupTitle),
+                  subtitle: Text(l10n.backupSubtitle),
+                  trailing: const Icon(Icons.chevron_right),
+                  onTap: () => context.push(BackupPage.location),
                 ),
                 const Divider(height: 1, indent: AppSpacing.md),
                 ListTile(

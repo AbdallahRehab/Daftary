@@ -18,6 +18,7 @@ import '../../features/budgets/presentation/pages/budget_month_page.dart';
 import '../../features/budgets/presentation/pages/budget_trend_page.dart';
 import '../../features/dashboard/presentation/pages/home_page.dart';
 import '../../features/dashboard/presentation/pages/money_page.dart';
+import '../../features/data_privacy/presentation/pages/backup_page.dart';
 import '../../features/data_privacy/presentation/pages/data_export_page.dart';
 import '../../features/data_privacy/presentation/pages/delete_data_confirmation_page.dart';
 import '../../features/finance/domain/entities/finance_entry_type.dart';
@@ -542,6 +543,10 @@ final GoRouter appRouter = GoRouter(
                 categoryId: state.pathParameters['categoryId']!,
                 articleId: state.pathParameters['articleId']!,
               ),
+            ),
+            GoRoute(
+              path: BackupPage.location,
+              builder: (context, state) => const BackupPage(),
             ),
             GoRoute(
               path: '/settings/export',

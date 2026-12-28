@@ -115,8 +115,12 @@ dependencies:
   # 023 Bank SMS import: AES-GCM for raw message text at rest (research.md
   # Decision 6; dependency summary in Decision 15). Already resolved
   # transitively; named directly because the vault imports it. Wrapped
-  # behind `sms_import/RawTextVault`; only AesGcmRawTextVault imports it.
+  # behind `sms_import/RawTextVault` and, for the 024 backup file, behind
+  # `core/security/PassphraseBox`; only those two import it.
   pointycastle: ^4.0.0
+  # 024: lets the user pick the backup file to restore. Only
+  # BackupRepositoryImpl imports it.
+  file_selector: ^1.0.3
 
 dev_dependencies:
   flutter_test:

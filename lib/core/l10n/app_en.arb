@@ -1961,6 +1961,33 @@
   "aboutLicensesTitle": "Open source",
   "aboutLicensesTile": "Licenses",
   "settingsExportTile": "Export my data",
+  "backupTitle": "Backup file",
+  "backupSubtitle": "Protected by a password, no account needed",
+  "backupCreateTitle": "Make a backup",
+  "backupDescription": "One file with all your people, money and exchange rates. Keep it off this phone, in your email or Drive. Photos and scanned pages are not in it.",
+  "backupPasswordLabel": "Backup password",
+  "backupPasswordRepeatLabel": "Repeat the password",
+  "backupPasswordWarning": "If you forget it, no one can open the file, not even us.",
+  "backupPasswordTooShort": "Use at least 8 characters.",
+  "backupPasswordMismatch": "The two passwords are different.",
+  "backupCreateAction": "Make the file",
+  "backupRestoreTitle": "Bring a backup back",
+  "backupRestoreDescription": "On a new phone, or if something went wrong.",
+  "backupRestoreAction": "Choose a backup file",
+  "backupRestoring": "Restoring",
+  "backupRestoreConfirmTitle": "Replace what is on this phone?",
+  "backupRestoreConfirmMessage": "Everything recorded on this phone now is replaced by the backup. Anything added after the backup is lost. Cloud backup is switched off until you turn it on again.",
+  "backupRestoreConfirmAction": "Replace",
+  "backupRestored": "Done. Records restored: {count}",
+  "@backupRestored": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "backupErrorUnreadable": "This is not a Daftary backup, or it was made by a newer version of the app.",
+  "backupErrorPassword": "The password is wrong, or the file is damaged. Nothing was changed.",
   "settingsDangerZoneTitle": "Danger zone",
   "settingsDeleteDataTile": "Delete my data",
   "settingsDeleteDataSubtitle": "Permanently erase everything stored in Daftary",

@@ -1020,6 +1020,12 @@ class AppDatabase extends _$AppDatabase {
 
   final SyncBootstrap? _syncBootstrap;
 
+  /// 024: queues every record for upload if that is still to be done, as
+  /// `beforeOpen` does. For a restore, which replaces the records of an open
+  /// database.
+  Future<void> requeueForSync() async =>
+      _syncBootstrap?.enqueueExistingDataIfNeeded(this);
+
   @override
   int get schemaVersion => 15;
 

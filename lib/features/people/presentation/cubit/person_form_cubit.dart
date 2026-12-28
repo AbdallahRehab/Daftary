@@ -49,9 +49,8 @@ class PersonFormCubit extends Cubit<PersonFormState> {
   void nameChanged(String name) =>
       emit(state.copyWith(name: name, clearNameError: true));
 
-  void phoneNumberChanged(String value) => emit(
-    state.copyWith(phoneNumber: value, clearPhoneNumber: value.isEmpty),
-  );
+  void phoneNumberChanged(String value) =>
+      emit(state.copyWith(phoneNumber: value, clearPhoneNumber: value.isEmpty));
 
   void relationshipTagChanged(String? tag) => emit(
     state.copyWith(relationshipTag: tag, clearRelationshipTag: tag == null),

@@ -38,10 +38,9 @@ extension DataBackup on AppDatabase {
       'tables': {
         for (final table in backupTables)
           table.actualTableName: [
-            for (final row
-                in await customSelect(
-                  'SELECT * FROM "${table.actualTableName}"',
-                ).get())
+            for (final row in await customSelect(
+              'SELECT * FROM "${table.actualTableName}"',
+            ).get())
               row.data,
           ],
       },

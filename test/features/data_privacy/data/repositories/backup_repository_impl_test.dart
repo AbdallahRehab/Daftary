@@ -62,10 +62,9 @@ void main() {
     await directory.delete(recursive: true);
   });
 
-  Future<String> create() async =>
-      (await repository.create('password1')).getOrElse(
-        (f) => throw StateError(f.message),
-      );
+  Future<String> create() async => (await repository.create(
+    'password1',
+  )).getOrElse((f) => throw StateError(f.message));
 
   Future<int> people() async => (await db.select(db.people).get()).length;
 
@@ -92,9 +91,10 @@ void main() {
       isA<BackupPasswordFailure>(),
     );
     expect(
-      (await repository.restore(other.path, 'password1'))
-          .getLeft()
-          .toNullable(),
+      (await repository.restore(
+        other.path,
+        'password1',
+      )).getLeft().toNullable(),
       isA<BackupUnreadableFailure>(),
     );
     expect(await people(), 0);

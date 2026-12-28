@@ -54,10 +54,10 @@ void main() {
     final db = open();
     final backedUp = {for (final t in db.backupTables) t.actualTableName};
     expect(backedUp.intersection(localOnlyBackupExclusions), isEmpty);
-    expect({
-      ...backedUp,
-      ...localOnlyBackupExclusions,
-    }, {for (final t in db.allTables) t.actualTableName});
+    expect(
+      {...backedUp, ...localOnlyBackupExclusions},
+      {for (final t in db.allTables) t.actualTableName},
+    );
   });
 
   test('every backed-up table comes back exactly', () async {
@@ -65,8 +65,9 @@ void main() {
     final source = AppDatabase.forTesting(
       NativeDatabase.memory(
         setup: (raw) => raw.execute(
-          File('test/core/database/fixtures/financial_world_v11.sql')
-              .readAsStringSync(),
+          File(
+            'test/core/database/fixtures/financial_world_v11.sql',
+          ).readAsStringSync(),
         ),
       ),
     );
@@ -125,23 +126,28 @@ void main() {
     expect(sync.deviceId, 'd');
   });
 
-  test('a backup from an older app reads its missing columns as empty', () async {
-    final source = open();
-    await addPerson(source, 'p1', 'Mona');
-    await addLoan(source, 't1', 'p1');
-    final backup = await backupOf(source);
-    final tables = backup['tables']! as Map<String, Object?>;
-    tables.remove('recurring_entries');
-    ((tables['money_transactions']! as List).single as Map).remove('due_date');
-    backup['schema'] = 13;
+  test(
+    'a backup from an older app reads its missing columns as empty',
+    () async {
+      final source = open();
+      await addPerson(source, 'p1', 'Mona');
+      await addLoan(source, 't1', 'p1');
+      final backup = await backupOf(source);
+      final tables = backup['tables']! as Map<String, Object?>;
+      tables.remove('recurring_entries');
+      ((tables['money_transactions']! as List).single as Map).remove(
+        'due_date',
+      );
+      backup['schema'] = 13;
 
-    final target = open();
-    await target.restoreBackup(backup);
-    expect(
-      (await target.select(target.moneyTransactions).getSingle()).dueDate,
-      isNull,
-    );
-  });
+      final target = open();
+      await target.restoreBackup(backup);
+      expect(
+        (await target.select(target.moneyTransactions).getSingle()).dueDate,
+        isNull,
+      );
+    },
+  );
 
   test('a newer or malformed backup changes nothing', () async {
     final target = open();

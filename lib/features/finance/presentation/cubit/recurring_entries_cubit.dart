@@ -11,11 +11,7 @@ import '../../domain/repositories/recurring_entries_repository.dart';
 import '../../domain/usecases/record_recurring_entry.dart';
 
 class RecurringEntriesState extends Equatable {
-  const RecurringEntriesState({
-    this.entries,
-    this.busy = false,
-    this.failure,
-  });
+  const RecurringEntriesState({this.entries, this.busy = false, this.failure});
 
   /// Soonest first; `null` until loaded.
   final List<RecurringEntry>? entries;

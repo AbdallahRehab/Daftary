@@ -107,9 +107,7 @@ abstract final class PassphraseBox {
           32,
         ),
       );
-    final key = derivator.process(
-      Uint8List.fromList(utf8.encode(passphrase)),
-    );
+    final key = derivator.process(Uint8List.fromList(utf8.encode(passphrase)));
     return GCMBlockCipher(AESEngine())..init(
       encrypt,
       AEADParameters(

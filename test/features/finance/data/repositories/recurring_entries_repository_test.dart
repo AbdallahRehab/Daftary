@@ -97,17 +97,20 @@ void main() {
       );
     });
 
-    test('skipping records nothing; stopping keeps what was recorded', () async {
-      rightOf(await recurring.repeat(await rent(), EntryRepeat.weekly));
-      final entry = (await recurring.watchAll().first).single;
-      rightOf(await recurring.advance(entry));
-      expect(
-        (await recurring.watchAll().first).single.nextDate,
-        DateTime(2026, 2, 14),
-      );
-      rightOf(await recurring.stop(entry.id));
-      expect(await recurring.watchAll().first, isEmpty);
-      expect(rightOf(await finance.getHistory()), hasLength(1));
-    });
+    test(
+      'skipping records nothing; stopping keeps what was recorded',
+      () async {
+        rightOf(await recurring.repeat(await rent(), EntryRepeat.weekly));
+        final entry = (await recurring.watchAll().first).single;
+        rightOf(await recurring.advance(entry));
+        expect(
+          (await recurring.watchAll().first).single.nextDate,
+          DateTime(2026, 2, 14),
+        );
+        rightOf(await recurring.stop(entry.id));
+        expect(await recurring.watchAll().first, isEmpty);
+        expect(rightOf(await finance.getHistory()), hasLength(1));
+      },
+    );
   });
 }

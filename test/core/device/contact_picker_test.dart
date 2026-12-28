@@ -2,7 +2,6 @@ import 'package:daftary/core/device/contact_picker.dart';
 import 'package:daftary/core/security/app_lifecycle_observer.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mocktail/mocktail.dart';
 
 class _Lifecycle extends Fake implements AppLifecycleObserver {
   int runs = 0;
@@ -46,9 +45,6 @@ void main() {
   });
 
   test('a platform without the list is a PlatformException', () {
-    expect(
-      ContactPicker(lifecycle).pick(),
-      throwsA(isA<PlatformException>()),
-    );
+    expect(ContactPicker(lifecycle).pick(), throwsA(isA<PlatformException>()));
   });
 }

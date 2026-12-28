@@ -99,9 +99,8 @@ class RecurringEntriesRepositoryImpl implements RecurringEntriesRepository {
 
   @override
   Future<Either<Failure, Unit>> stop(String id) => _write(
-    () => (_db.delete(
-      _db.recurringEntries,
-    )..where((t) => t.id.equals(id))).go(),
+    () =>
+        (_db.delete(_db.recurringEntries)..where((t) => t.id.equals(id))).go(),
   );
 
   Future<Either<Failure, Unit>> _write(Future<Object?> Function() body) async {

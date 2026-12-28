@@ -276,9 +276,10 @@ void main() {
     expect(wire['is_forgiven'], isTrue);
     expect(mapper.fromWire(wire).isForgiven, const Value(true));
     expect(
-      mapper
-          .fromWire({...wire, 'is_forgiven': null}, existingLocal: forgiven)
-          .isForgiven,
+      mapper.fromWire({
+        ...wire,
+        'is_forgiven': null,
+      }, existingLocal: forgiven).isForgiven,
       const Value(true),
     );
   });

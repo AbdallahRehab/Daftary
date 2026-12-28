@@ -65,10 +65,9 @@ void main() {
 
     // 500.00 + 600.00 + 7.00, as one total.
     expect(await expense(), [const Money.egp(110700)]);
-    expect(
-      rightOf(await finance.getCategoryTotals(january)).single.totals,
-      [const Money.egp(110700)],
-    );
+    expect(rightOf(await finance.getCategoryTotals(january)).single.totals, [
+      const Money.egp(110700),
+    ]);
   });
 
   test('an entry recorded with no rate keeps its own currency, to be '

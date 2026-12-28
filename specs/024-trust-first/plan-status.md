@@ -3,7 +3,7 @@
 Tracks the four-phase plan of 2026-12-28. Code on this branch was written
 without Flutter available. **`[~]` means written but not yet run.** Tick an item
 only after `flutter analyze` and `flutter test` pass (last clean run: 2026-12-28,
-6,136 tests on Flutter 3.50.3).
+6,110 tests on Flutter 3.50.3).
 
 `[x]` passed · `[~]` written, not run · `[ ]` not started
 
@@ -19,26 +19,29 @@ only after `flutter analyze` and `flutter test` pass (last clean run: 2026-12-28
 
 - [x] Honest privacy wording in the app, README and PRODUCT.md
 - [x] Backup question at first launch, then email linking
-- [~] Occasion money apart from loans
+- [x] Occasion money apart from loans
 - [x] Remove the static Insights card
 - [x] Amount colors, newest first, balance after each entry
-- [~] Arabic wording pass (022 T023, T078)
-- [~] Type change confirmation (Q4)
-- [~] Budgets and Savings no longer light the People tab
+- [x] Arabic wording pass (022 T023, T078)
+- [x] Type change confirmation (Q4)
+- [x] Budgets and Savings no longer light the People tab
 
 ## Phase 2: people first (v1.4)
 
-- [ ] Due date and reminder (schema v14, sync field, migration 028)
+- [~] Due date and reminder (schema v14, sync field). Migration 028 passed its
+      own checks on a local PostgreSQL 16; not deployed
+- [ ] Owner: deploy migration 028 before releasing the app that uses it
 - [x] Statement of account through the share sheet, as text
 - [ ] Statement as an image or PDF
-- [~] WhatsApp and call buttons
-- [~] New Home (people first) and four tabs
-- [ ] Upcoming repayments on Home (needs due dates)
-- [~] Sort people; amounts as "1,700 ج.م"; row menus instead of delete buttons
-- [~] Settings in five groups, "same as device" language, About and privacy,
+- [x] WhatsApp and call buttons
+- [x] New Home (people first) and four tabs
+- [~] Upcoming repayments on Home
+- [ ] Due date in the CSV export
+- [x] Sort people; amounts as "1,700 ج.م"; row menus instead of delete buttons
+- [x] Settings in five groups, "same as device" language, About and privacy,
       switch to allow screenshots
 - [ ] Owner: contact email and policy link for the About page
-- [~] Liquid Glass off by default on Android
+- [x] Liquid Glass off by default on Android
 - [ ] Shorter onboarding
 
 ## Phase 3: store (v1.5)
@@ -46,7 +49,7 @@ only after `flutter analyze` and `flutter test` pass (last clean run: 2026-12-28
 - [x] Privacy policy draft and Play checklist (`docs/store/`)
 - [x] Interview guide (`docs/research/`)
 - [ ] Crash reports without financial data
-- [~] Delete the cloud copy when sync is off
+- [x] Delete the cloud copy when sync is off
 - [ ] Owner: device tests, interviews, Play submission
 
 ## Phase 4: keep and earn (v2.0)

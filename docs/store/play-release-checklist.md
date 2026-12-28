@@ -28,11 +28,6 @@ Nothing here has been submitted. The owner does every step in Play Console.
 | Device and performance diagnostics | By ML Kit when scanning ([disclosure](https://developers.google.com/ml-kit/android-data-disclosure)) | Library diagnostics |
 | Questions and figures sent to an AI provider | Only with the assistant on | Answering |
 
-## Known gap to fix first
-
-- [ ] "Delete my data" keeps the cloud copy when sync is switched off
-      (`SupabaseCloudCopyEraser`). Tell the user, or offer to delete it
-
 ## Later: SMS access
 
 - [ ] Clear gates OQ5 and OQ6 (spec 023, T160) on real phones

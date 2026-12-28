@@ -46,12 +46,15 @@ class SupabaseCloudCopyEraser implements CloudCopyEraser {
     );
     if (!_supabase.isConfigured || !hasSession) return const Right(unit);
 
-    // Sync switched off (FR-041): no request leaves the device, so the
-    // cloud copy is left alone and only the session is forgotten.
-    final reachable =
-        (await _store.readState()).enabled &&
-        await _supabase.ensureInitialized();
+    // "Delete my data" promises the cloud copy goes too, so it reaches the
+    // cloud even while sync is switched off (FR-041 exception): forgetting
+    // the session instead would strand a copy nobody could delete.
+    final mayConnect = eraseCloudCopy || (await _store.readState()).enabled;
+    final reachable = mayConnect && await _supabase.ensureInitialized();
     if (!reachable) {
+      if (eraseCloudCopy) {
+        return const Left(NetworkFailure('Cloud copy could not be reached'));
+      }
       await _forgetSession();
       return const Right(unit);
     }

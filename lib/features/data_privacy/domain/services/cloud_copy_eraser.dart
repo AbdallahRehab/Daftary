@@ -19,9 +19,9 @@ abstract class CloudCopyEraser {
   ///   session, so the data can come back solely through an email sign-in —
   ///   never just by holding the phone.
   ///
-  /// With no cloud copy to reach (cloud sync not configured, switched off,
-  /// or never signed in), it only drops any stored session and runs
-  /// [wipeLocalData].
+  /// With no cloud copy to reach (cloud sync not configured or never signed
+  /// in), it only runs [wipeLocalData]. Sync being switched off does not
+  /// spare the copy: erasing is what the user asked for.
   Future<Either<Failure, Unit>> wipe({
     required bool eraseCloudCopy,
     required Future<Either<Failure, Unit>> Function() wipeLocalData,

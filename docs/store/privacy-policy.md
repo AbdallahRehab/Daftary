@@ -28,7 +28,7 @@
 
 **المشاركة والبيع.** مبنبيعش بياناتك، ومفيش إعلانات.
 
-**المسح.** الإعدادات ثم «حذف بياناتي». لو النسخ الاحتياطي شغّال بيمسح نسخة السحابة كمان. لو قفلته قبل المسح، نسخة السحابة بتفضل: شغّله الأول، أو اطلب المسح من `[TODO: لينك طلب المسح]`.
+**المسح.** الإعدادات ثم «حذف بياناتي». بيمسح نسخة السحابة كمان، ومحتاج إنترنت لو ليك نسخة. وتقدر تطلب المسح من `[TODO: لينك طلب المسح]`.
 
 ## English
 
@@ -55,4 +55,4 @@ We do not upload occasion photos, scanned pages, bank message text, assistant co
 
 **Sharing and selling.** We do not sell your data and show no ads.
 
-**Deletion.** Settings, then "Delete my data". While backup is on, this also deletes the cloud copy. If you turned backup off first, the cloud copy stays: turn it back on before deleting, or ask at `[TODO: deletion request link]`.
+**Deletion.** Settings, then "Delete my data". This also deletes the cloud copy, and needs internet if you have one. You can also ask at `[TODO: deletion request link]`.

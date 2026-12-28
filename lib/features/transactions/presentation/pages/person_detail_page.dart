@@ -22,7 +22,6 @@ import '../../../cloud_sync/presentation/cubit/sync_conflicts_state.dart';
 import '../../../cloud_sync/presentation/widgets/conflict_badge.dart';
 import '../../../cloud_sync/presentation/widgets/conflict_resolution_sheet.dart';
 import '../../../currency/presentation/widgets/rate_needed_banner.dart';
-import '../../../data_privacy/domain/services/share_service.dart';
 import '../../../people/domain/entities/person.dart';
 import '../../../people/presentation/contact_links.dart';
 import '../../domain/entities/money_transaction.dart';
@@ -36,6 +35,7 @@ import '../widgets/balance_status_badge.dart';
 import '../widgets/delete_transaction_confirm_dialog.dart';
 import '../widgets/transaction_change_history.dart';
 import '../widgets/transaction_list_tile.dart';
+import 'statement_page.dart';
 import 'transaction_edit_page.dart';
 
 /// Opening a person shows their current balance/status and full
@@ -167,7 +167,7 @@ class _PersonDetailView extends StatelessWidget {
           final whatsApp = whatsAppUri(
             person.phoneNumber,
             message: state.history.any(countsInBalance)
-                ? _statement(context, state)
+                ? _statement(context, state).toText()
                 : '',
           );
           final headlineColor = switch (status) {
@@ -336,26 +336,17 @@ class _PersonDetailView extends StatelessWidget {
   Future<void> _recordRepayment(BuildContext context) =>
       context.push('/people/$personId/repayment');
 
-  /// Screenshots are blocked app-wide, so this is how a balance is sent to
-  /// the person it is with.
-  Future<void> _shareStatement(
-    BuildContext context,
-    PersonDetailState state,
-  ) async {
-    final l10n = AppLocalizations.of(context)!;
-    final messenger = ScaffoldMessenger.of(context);
-    final result = await getIt<ShareService>().shareText(
-      text: _statement(context, state),
-    );
-    if (result.isLeft()) {
-      messenger
-        ..hideCurrentSnackBar()
-        ..showSnackBar(SnackBar(content: Text(l10n.statementShareFailed)));
-    }
-  }
+  /// Screenshots are blocked by default, so this is how a balance is sent
+  /// to the person it is with.
+  Future<void> _shareStatement(BuildContext context, PersonDetailState state) =>
+      Navigator.of(context).push(
+        MaterialPageRoute<void>(
+          builder: (_) => StatementPage(statement: _statement(context, state)),
+        ),
+      );
 
-  String _statement(BuildContext context, PersonDetailState state) =>
-      personStatementText(
+  PersonStatement _statement(BuildContext context, PersonDetailState state) =>
+      PersonStatement.of(
         l10n: AppLocalizations.of(context)!,
         locale: Localizations.localeOf(context).languageCode,
         personName: state.person?.name ?? '',

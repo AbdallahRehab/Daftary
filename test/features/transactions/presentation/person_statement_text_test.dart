@@ -31,13 +31,13 @@ void main() {
   const received = TransactionDirection.received;
 
   String statement(List<MoneyTransaction> history, {String locale = 'en'}) =>
-      personStatementText(
+      PersonStatement.of(
         l10n: lookupAppLocalizations(Locale(locale)),
         locale: locale,
         personName: 'Ahmed',
         history: history,
         asOf: DateTime(2026, 9, 30),
-      ).replaceAll(RegExp('[\\u2068\\u2069]'), '');
+      ).toText().replaceAll(RegExp('[\\u2068\\u2069]'), '');
 
   test('lists the rows and what is left, without the private notes', () {
     final text = statement([

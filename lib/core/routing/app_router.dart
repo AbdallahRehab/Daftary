@@ -394,7 +394,8 @@ final GoRouter appRouter = GoRouter(
               builder: (context, state) =>
                   GoalDetailPage(goalId: state.pathParameters['goalId']!),
             ),
-            // 023 bank-message import (ui-contract §1). Static paths precede the parameterized
+            // 023 bank-message import (ui-contract §1). Static paths precede
+            // the parameterized
             // review route, which is declared last so no literal is ever
             // captured as an id. Paths carry ids only, never content.
             GoRoute(

@@ -30,7 +30,8 @@ import '../widgets/upcoming_savings_goals_card.dart';
 
 /// Home (012, reordered by 024): people first — what others owe the user and
 /// what they owe, quick actions, the per-person balance lists and what is
-/// coming up — then this month's own finance and the section entry points. Relocated from the retired `OverviewPage`; still served at
+/// coming up — then this month's own finance and the section entry points.
+/// Relocated from the retired `OverviewPage`; still served at
 /// `/overview` (research.md Decision 5).
 class HomePage extends StatelessWidget {
   const HomePage({super.key});

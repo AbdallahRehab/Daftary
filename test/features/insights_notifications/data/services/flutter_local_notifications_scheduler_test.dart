@@ -435,9 +435,7 @@ void main() {
         PendingNotificationRequest(2, 't', 'b', budgetPayload),
       ],
     );
-    when(
-      () => plugin.cancel(id: any(named: 'id')),
-    ).thenAnswer((_) async {});
+    when(() => plugin.cancel(id: any(named: 'id'))).thenAnswer((_) async {});
     when(
       () => plugin.zonedSchedule(
         id: any(named: 'id'),

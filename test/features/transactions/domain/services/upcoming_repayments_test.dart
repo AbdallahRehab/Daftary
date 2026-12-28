@@ -70,22 +70,16 @@ void main() {
   });
 
   test('money borrowed back counts against the loan', () {
-    expect(
-      due([row('a', 1000, given, dueDay: 5), row('b', 300, received)]),
-      {'a': 700},
-    );
+    expect(due([row('a', 1000, given, dueDay: 5), row('b', 300, received)]), {
+      'a': 700,
+    });
   });
 
   test('currencies are kept apart and occasion money is ignored', () {
     final history = [
       row('egp', 1000, given, dueDay: 9),
       row('usd', 500, received, dueDay: 2, currency: Currency.usd),
-      row(
-        'gift',
-        1000,
-        received,
-        kind: TransactionKind.occasionContribution,
-      ),
+      row('gift', 1000, received, kind: TransactionKind.occasionContribution),
     ];
     final result = upcomingRepaymentsOf(
       personId: 'p1',

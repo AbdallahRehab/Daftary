@@ -1442,6 +1442,17 @@ class $MoneyTransactionsTable extends MoneyTransactions
     type: DriftSqlType.string,
     requiredDuringInsert: false,
   );
+  static const VerificationMeta _dueDateMeta = const VerificationMeta(
+    'dueDate',
+  );
+  @override
+  late final GeneratedColumn<int> dueDate = GeneratedColumn<int>(
+    'due_date',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
   @override
   List<GeneratedColumn> get $columns => [
     id,
@@ -1461,6 +1472,7 @@ class $MoneyTransactionsTable extends MoneyTransactions
     editedAt,
     deletedAt,
     importSource,
+    dueDate,
   ];
   @override
   String get aliasedName => _alias ?? actualTableName;
@@ -1604,6 +1616,12 @@ class $MoneyTransactionsTable extends MoneyTransactions
         ),
       );
     }
+    if (data.containsKey('due_date')) {
+      context.handle(
+        _dueDateMeta,
+        dueDate.isAcceptableOrUnknown(data['due_date']!, _dueDateMeta),
+      );
+    }
     return context;
   }
 
@@ -1681,6 +1699,10 @@ class $MoneyTransactionsTable extends MoneyTransactions
         DriftSqlType.string,
         data['${effectivePrefix}import_source'],
       ),
+      dueDate: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}due_date'],
+      ),
     );
   }
 
@@ -1738,6 +1760,12 @@ class MoneyTransaction extends DataClass
   /// backfill and no index; declared last so a fresh install and an
   /// upgraded file have the same column order.
   final String? importSource;
+
+  /// 024: the day a loan is meant to be paid back, epoch millis at local
+  /// midnight like [date]. `NULL` when none was agreed. Added by v14 with no
+  /// default and no backfill; declared last for the same reason as
+  /// [importSource].
+  final int? dueDate;
   const MoneyTransaction({
     required this.id,
     required this.idempotencyKey,
@@ -1756,6 +1784,7 @@ class MoneyTransaction extends DataClass
     this.editedAt,
     this.deletedAt,
     this.importSource,
+    this.dueDate,
   });
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
@@ -1789,6 +1818,9 @@ class MoneyTransaction extends DataClass
     if (!nullToAbsent || importSource != null) {
       map['import_source'] = Variable<String>(importSource);
     }
+    if (!nullToAbsent || dueDate != null) {
+      map['due_date'] = Variable<int>(dueDate);
+    }
     return map;
   }
 
@@ -1821,6 +1853,9 @@ class MoneyTransaction extends DataClass
       importSource: importSource == null && nullToAbsent
           ? const Value.absent()
           : Value(importSource),
+      dueDate: dueDate == null && nullToAbsent
+          ? const Value.absent()
+          : Value(dueDate),
     );
   }
 
@@ -1849,6 +1884,7 @@ class MoneyTransaction extends DataClass
       editedAt: serializer.fromJson<int?>(json['editedAt']),
       deletedAt: serializer.fromJson<int?>(json['deletedAt']),
       importSource: serializer.fromJson<String?>(json['importSource']),
+      dueDate: serializer.fromJson<int?>(json['dueDate']),
     );
   }
   @override
@@ -1872,6 +1908,7 @@ class MoneyTransaction extends DataClass
       'editedAt': serializer.toJson<int?>(editedAt),
       'deletedAt': serializer.toJson<int?>(deletedAt),
       'importSource': serializer.toJson<String?>(importSource),
+      'dueDate': serializer.toJson<int?>(dueDate),
     };
   }
 
@@ -1893,6 +1930,7 @@ class MoneyTransaction extends DataClass
     Value<int?> editedAt = const Value.absent(),
     Value<int?> deletedAt = const Value.absent(),
     Value<String?> importSource = const Value.absent(),
+    Value<int?> dueDate = const Value.absent(),
   }) => MoneyTransaction(
     id: id ?? this.id,
     idempotencyKey: idempotencyKey ?? this.idempotencyKey,
@@ -1911,6 +1949,7 @@ class MoneyTransaction extends DataClass
     editedAt: editedAt.present ? editedAt.value : this.editedAt,
     deletedAt: deletedAt.present ? deletedAt.value : this.deletedAt,
     importSource: importSource.present ? importSource.value : this.importSource,
+    dueDate: dueDate.present ? dueDate.value : this.dueDate,
   );
   MoneyTransaction copyWithCompanion(MoneyTransactionsCompanion data) {
     return MoneyTransaction(
@@ -1943,6 +1982,7 @@ class MoneyTransaction extends DataClass
       importSource: data.importSource.present
           ? data.importSource.value
           : this.importSource,
+      dueDate: data.dueDate.present ? data.dueDate.value : this.dueDate,
     );
   }
 
@@ -1965,7 +2005,8 @@ class MoneyTransaction extends DataClass
           ..write('createdAt: $createdAt, ')
           ..write('editedAt: $editedAt, ')
           ..write('deletedAt: $deletedAt, ')
-          ..write('importSource: $importSource')
+          ..write('importSource: $importSource, ')
+          ..write('dueDate: $dueDate')
           ..write(')'))
         .toString();
   }
@@ -1989,6 +2030,7 @@ class MoneyTransaction extends DataClass
     editedAt,
     deletedAt,
     importSource,
+    dueDate,
   );
   @override
   bool operator ==(Object other) =>
@@ -2010,7 +2052,8 @@ class MoneyTransaction extends DataClass
           other.createdAt == this.createdAt &&
           other.editedAt == this.editedAt &&
           other.deletedAt == this.deletedAt &&
-          other.importSource == this.importSource);
+          other.importSource == this.importSource &&
+          other.dueDate == this.dueDate);
 }
 
 class MoneyTransactionsCompanion extends UpdateCompanion<MoneyTransaction> {
@@ -2031,6 +2074,7 @@ class MoneyTransactionsCompanion extends UpdateCompanion<MoneyTransaction> {
   final Value<int?> editedAt;
   final Value<int?> deletedAt;
   final Value<String?> importSource;
+  final Value<int?> dueDate;
   final Value<int> rowid;
   const MoneyTransactionsCompanion({
     this.id = const Value.absent(),
@@ -2050,6 +2094,7 @@ class MoneyTransactionsCompanion extends UpdateCompanion<MoneyTransaction> {
     this.editedAt = const Value.absent(),
     this.deletedAt = const Value.absent(),
     this.importSource = const Value.absent(),
+    this.dueDate = const Value.absent(),
     this.rowid = const Value.absent(),
   });
   MoneyTransactionsCompanion.insert({
@@ -2070,6 +2115,7 @@ class MoneyTransactionsCompanion extends UpdateCompanion<MoneyTransaction> {
     this.editedAt = const Value.absent(),
     this.deletedAt = const Value.absent(),
     this.importSource = const Value.absent(),
+    this.dueDate = const Value.absent(),
     this.rowid = const Value.absent(),
   }) : id = Value(id),
        idempotencyKey = Value(idempotencyKey),
@@ -2097,6 +2143,7 @@ class MoneyTransactionsCompanion extends UpdateCompanion<MoneyTransaction> {
     Expression<int>? editedAt,
     Expression<int>? deletedAt,
     Expression<String>? importSource,
+    Expression<int>? dueDate,
     Expression<int>? rowid,
   }) {
     return RawValuesInsertable({
@@ -2118,6 +2165,7 @@ class MoneyTransactionsCompanion extends UpdateCompanion<MoneyTransaction> {
       if (editedAt != null) 'edited_at': editedAt,
       if (deletedAt != null) 'deleted_at': deletedAt,
       if (importSource != null) 'import_source': importSource,
+      if (dueDate != null) 'due_date': dueDate,
       if (rowid != null) 'rowid': rowid,
     });
   }
@@ -2140,6 +2188,7 @@ class MoneyTransactionsCompanion extends UpdateCompanion<MoneyTransaction> {
     Value<int?>? editedAt,
     Value<int?>? deletedAt,
     Value<String?>? importSource,
+    Value<int?>? dueDate,
     Value<int>? rowid,
   }) {
     return MoneyTransactionsCompanion(
@@ -2160,6 +2209,7 @@ class MoneyTransactionsCompanion extends UpdateCompanion<MoneyTransaction> {
       editedAt: editedAt ?? this.editedAt,
       deletedAt: deletedAt ?? this.deletedAt,
       importSource: importSource ?? this.importSource,
+      dueDate: dueDate ?? this.dueDate,
       rowid: rowid ?? this.rowid,
     );
   }
@@ -2218,6 +2268,9 @@ class MoneyTransactionsCompanion extends UpdateCompanion<MoneyTransaction> {
     if (importSource.present) {
       map['import_source'] = Variable<String>(importSource.value);
     }
+    if (dueDate.present) {
+      map['due_date'] = Variable<int>(dueDate.value);
+    }
     if (rowid.present) {
       map['rowid'] = Variable<int>(rowid.value);
     }
@@ -2244,6 +2297,7 @@ class MoneyTransactionsCompanion extends UpdateCompanion<MoneyTransaction> {
           ..write('editedAt: $editedAt, ')
           ..write('deletedAt: $deletedAt, ')
           ..write('importSource: $importSource, ')
+          ..write('dueDate: $dueDate, ')
           ..write('rowid: $rowid')
           ..write(')'))
         .toString();
@@ -21808,6 +21862,7 @@ typedef $$MoneyTransactionsTableCreateCompanionBuilder =
       Value<int?> editedAt,
       Value<int?> deletedAt,
       Value<String?> importSource,
+      Value<int?> dueDate,
       Value<int> rowid,
     });
 typedef $$MoneyTransactionsTableUpdateCompanionBuilder =
@@ -21829,6 +21884,7 @@ typedef $$MoneyTransactionsTableUpdateCompanionBuilder =
       Value<int?> editedAt,
       Value<int?> deletedAt,
       Value<String?> importSource,
+      Value<int?> dueDate,
       Value<int> rowid,
     });
 
@@ -21990,6 +22046,11 @@ class $$MoneyTransactionsTableFilterComposer
     builder: (column) => ColumnFilters(column),
   );
 
+  ColumnFilters<int> get dueDate => $composableBuilder(
+    column: $table.dueDate,
+    builder: (column) => ColumnFilters(column),
+  );
+
   $$PeopleTableFilterComposer get personId {
     final $$PeopleTableFilterComposer composer = $composerBuilder(
       composer: this,
@@ -22147,6 +22208,11 @@ class $$MoneyTransactionsTableOrderingComposer
     builder: (column) => ColumnOrderings(column),
   );
 
+  ColumnOrderings<int> get dueDate => $composableBuilder(
+    column: $table.dueDate,
+    builder: (column) => ColumnOrderings(column),
+  );
+
   $$PeopleTableOrderingComposer get personId {
     final $$PeopleTableOrderingComposer composer = $composerBuilder(
       composer: this,
@@ -22257,6 +22323,9 @@ class $$MoneyTransactionsTableAnnotationComposer
     column: $table.importSource,
     builder: (column) => column,
   );
+
+  GeneratedColumn<int> get dueDate =>
+      $composableBuilder(column: $table.dueDate, builder: (column) => column);
 
   $$PeopleTableAnnotationComposer get personId {
     final $$PeopleTableAnnotationComposer composer = $composerBuilder(
@@ -22386,6 +22455,7 @@ class $$MoneyTransactionsTableTableManager
                 Value<int?> editedAt = const Value.absent(),
                 Value<int?> deletedAt = const Value.absent(),
                 Value<String?> importSource = const Value.absent(),
+                Value<int?> dueDate = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => MoneyTransactionsCompanion(
                 id: id,
@@ -22405,6 +22475,7 @@ class $$MoneyTransactionsTableTableManager
                 editedAt: editedAt,
                 deletedAt: deletedAt,
                 importSource: importSource,
+                dueDate: dueDate,
                 rowid: rowid,
               ),
           createCompanionCallback:
@@ -22426,6 +22497,7 @@ class $$MoneyTransactionsTableTableManager
                 Value<int?> editedAt = const Value.absent(),
                 Value<int?> deletedAt = const Value.absent(),
                 Value<String?> importSource = const Value.absent(),
+                Value<int?> dueDate = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => MoneyTransactionsCompanion.insert(
                 id: id,
@@ -22445,6 +22517,7 @@ class $$MoneyTransactionsTableTableManager
                 editedAt: editedAt,
                 deletedAt: deletedAt,
                 importSource: importSource,
+                dueDate: dueDate,
                 rowid: rowid,
               ),
           withReferenceMapper: (p0) => p0

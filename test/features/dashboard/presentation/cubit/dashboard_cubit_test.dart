@@ -114,9 +114,7 @@ void main() {
     savings = StreamController.broadcast();
     watchUpcomingRepayments = MockWatchUpcomingRepayments();
     repayments = StreamController.broadcast();
-    when(
-      () => watchUpcomingRepayments(),
-    ).thenAnswer((_) => repayments.stream);
+    when(() => watchUpcomingRepayments()).thenAnswer((_) => repayments.stream);
     when(
       () => watchUpcomingSavings(limit: any(named: 'limit')),
     ).thenAnswer((_) => savings.stream);

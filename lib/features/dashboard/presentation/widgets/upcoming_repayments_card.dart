@@ -39,10 +39,7 @@ class UpcomingRepaymentsCard extends StatelessWidget {
               horizontal: AppSpacing.md,
               vertical: AppSpacing.sm,
             ),
-            child: Text(
-              l10n.homeRepaymentsTitle,
-              style: AppTypography.title,
-            ),
+            child: Text(l10n.homeRepaymentsTitle, style: AppTypography.title),
           ),
           for (final repayment in repayments.take(maxRows))
             _RepaymentRow(

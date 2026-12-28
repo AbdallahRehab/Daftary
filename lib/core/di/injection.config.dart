@@ -374,6 +374,8 @@ import '../../features/insights_notifications/data/services/flutter_local_notifi
     as _i0;
 import '../../features/insights_notifications/data/services/localized_notification_composer.dart'
     as _i901;
+import '../../features/insights_notifications/data/services/repayment_reminders.dart'
+    as _i211;
 import '../../features/insights_notifications/data/services/settings_notification_language_provider.dart'
     as _i831;
 import '../../features/insights_notifications/data/services/template_notification_phrasing_service.dart'
@@ -695,7 +697,7 @@ import '../../features/sms_import/domain/usecases/get_expired_notice.dart'
 import '../../features/sms_import/domain/usecases/get_pending_import.dart'
     as _i181;
 import '../../features/sms_import/domain/usecases/get_pending_imports.dart'
-    as _i502;
+    as _i503;
 import '../../features/sms_import/domain/usecases/get_scan_counts.dart'
     as _i1002;
 import '../../features/sms_import/domain/usecases/get_sms_capability.dart'
@@ -809,6 +811,8 @@ import '../../features/transactions/domain/usecases/watch_person_history.dart'
     as _i210;
 import '../../features/transactions/domain/usecases/watch_transaction_audit_history.dart'
     as _i718;
+import '../../features/transactions/domain/usecases/watch_upcoming_repayments.dart'
+    as _i91;
 import '../../features/transactions/presentation/cubit/person_detail_cubit.dart'
     as _i992;
 import '../../features/transactions/presentation/cubit/repayment_form_cubit.dart'
@@ -825,7 +829,7 @@ import '../routing/notification_tap_router.dart' as _i172;
 import '../security/app_lifecycle_observer.dart' as _i500;
 import '../security/app_lock_status_provider.dart' as _i439;
 import '../security/screenshot_protection_service.dart' as _i1042;
-import '../security/screenshot_setting.dart' as _i9024;
+import '../security/screenshot_setting.dart' as _i502;
 import '../sync/backoff_policy.dart' as _i902;
 import '../sync/connectivity_monitor.dart' as _i972;
 import '../sync/local/conflict_resolver.dart' as _i219;
@@ -973,12 +977,6 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i1042.ScreenshotProtectionService>(
       () => _i1042.PlatformScreenshotProtectionService(),
     );
-    gh.lazySingleton<_i9024.ScreenshotSetting>(
-      () => _i9024.ScreenshotSetting(
-        gh<_i558.FlutterSecureStorage>(),
-        gh<_i1042.ScreenshotProtectionService>(),
-      ),
-    );
     gh.lazySingleton<_i876.ScanCoordinator>(
       () => _i499.InMemoryScanCoordinator(),
     );
@@ -1106,6 +1104,12 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i834.SyncMapperRegistry>(),
         gh<_i414.SyncLogger>(),
         gh<_i956.AppClock>(),
+      ),
+    );
+    gh.lazySingleton<_i502.ScreenshotSetting>(
+      () => _i502.ScreenshotSetting(
+        gh<_i558.FlutterSecureStorage>(),
+        gh<_i1042.ScreenshotProtectionService>(),
       ),
     );
     gh.lazySingleton<_i753.SyncRemoteDataSource>(
@@ -1669,6 +1673,9 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i957.TransactionsRepository>(),
       ),
     );
+    gh.factory<_i91.WatchUpcomingRepayments>(
+      () => _i91.WatchUpcomingRepayments(gh<_i957.TransactionsRepository>()),
+    );
     gh.factory<_i65.GetProactiveObservationTool>(
       () => _i65.GetProactiveObservationTool(
         gh<_i925.CompareSpendingAcrossPeriodsTool>(),
@@ -1888,14 +1895,6 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i622.LogWithdrawal>(),
         gh<_i776.EditContribution>(),
         gh<_i956.AppClock>(),
-      ),
-    );
-    gh.factory<_i25.DashboardCubit>(
-      () => _i25.DashboardCubit(
-        gh<_i615.WatchOverview>(),
-        gh<_i240.WatchFinanceSummary>(),
-        gh<_i542.WatchFinanceHistory>(),
-        gh<_i254.WatchUpcomingSavingsGoals>(),
       ),
     );
     gh.lazySingleton<_i948.CloudSyncRepository>(
@@ -2141,6 +2140,15 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i613.WipeAllLocalData>(
       () => _i613.WipeAllLocalData(gh<_i432.DeleteAllUserData>()),
     );
+    gh.factory<_i25.DashboardCubit>(
+      () => _i25.DashboardCubit(
+        gh<_i615.WatchOverview>(),
+        gh<_i240.WatchFinanceSummary>(),
+        gh<_i542.WatchFinanceHistory>(),
+        gh<_i254.WatchUpcomingSavingsGoals>(),
+        gh<_i91.WatchUpcomingRepayments>(),
+      ),
+    );
     gh.lazySingleton<_i794.SettingsCubit>(
       () => _i794.SettingsCubit(
         gh<_i1032.GetLanguagePreference>(),
@@ -2193,6 +2201,12 @@ extension GetItInjectableX on _i174.GetIt {
       () => _i451.GoalDetailCubit(
         gh<_i995.WatchGoalDetail>(),
         gh<_i772.DeleteContribution>(),
+      ),
+    );
+    gh.factory<_i738.SyncNoticeCubit>(
+      () => _i738.SyncNoticeCubit(
+        gh<_i179.WatchSyncStatus>(),
+        gh<_i676.SetSyncEnabled>(),
       ),
     );
     gh.factory<_i552.AddBudgetCategoryAllocation>(
@@ -2346,8 +2360,8 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i181.GetPendingImport>(
       () => _i181.GetPendingImport(gh<_i204.SmsImportRepository>()),
     );
-    gh.factory<_i502.GetPendingImports>(
-      () => _i502.GetPendingImports(gh<_i204.SmsImportRepository>()),
+    gh.factory<_i503.GetPendingImports>(
+      () => _i503.GetPendingImports(gh<_i204.SmsImportRepository>()),
     );
     gh.factory<_i44.IgnoreImport>(
       () => _i44.IgnoreImport(gh<_i204.SmsImportRepository>()),
@@ -2366,6 +2380,17 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.factory<_i869.WatchUndoList>(
       () => _i869.WatchUndoList(gh<_i204.SmsImportRepository>()),
+    );
+    gh.lazySingleton<_i211.RepaymentReminders>(
+      () => _i211.RepaymentReminders(
+        gh<_i982.AppDatabase>(),
+        gh<_i957.TransactionsRepository>(),
+        gh<_i162.NotificationPreferenceRepository>(),
+        gh<_i1003.NotificationLanguageProvider>(),
+        gh<_i104.NotificationComposer>(),
+        gh<_i209.NotificationScheduler>(),
+        gh<_i956.AppClock>(),
+      ),
     );
     gh.factory<_i60.GetPrefillableSavingsGoalAmount>(
       () =>
@@ -2417,12 +2442,6 @@ extension GetItInjectableX on _i174.GetIt {
       () => _i981.ImportPastedText(
         gh<_i379.SmsMessageSplitter>(),
         gh<_i178.SmsIngestionService>(),
-      ),
-    );
-    gh.factory<_i738.SyncNoticeCubit>(
-      () => _i738.SyncNoticeCubit(
-        gh<_i179.WatchSyncStatus>(),
-        gh<_i676.SetSyncEnabled>(),
       ),
     );
     gh.factory<_i1059.SavingsGoalActionsCubit>(
@@ -2620,7 +2639,7 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i160.OpenSmsAppInfo>(),
         gh<_i654.UpdateSmsImportPreferences>(),
         gh<_i637.RunInboxScan>(),
-        gh<_i502.GetPendingImports>(),
+        gh<_i503.GetPendingImports>(),
       ),
     );
     gh.factory<_i992.PersonDetailCubit>(
@@ -2689,7 +2708,7 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i979.ImportReviewCubit>(
       () => _i979.ImportReviewCubit(
         gh<_i181.GetPendingImport>(),
-        gh<_i502.GetPendingImports>(),
+        gh<_i503.GetPendingImports>(),
         gh<_i509.AddImportedTransaction>(),
         gh<_i368.CheckDuplicates>(),
         gh<_i1057.ShowOriginalMessage>(),

@@ -7,9 +7,5 @@ import 'migration_guards.dart';
 ///
 /// Guarded, so a file that got past this step without advancing its version
 /// also re-opens. After release this file is frozen: fix forward in v15.
-Future<void> migrateToDueDate(AppDatabase db, Migrator m) => ensureColumn(
-  db,
-  m,
-  db.moneyTransactions,
-  db.moneyTransactions.dueDate,
-);
+Future<void> migrateToDueDate(AppDatabase db, Migrator m) =>
+    ensureColumn(db, m, db.moneyTransactions, db.moneyTransactions.dueDate);

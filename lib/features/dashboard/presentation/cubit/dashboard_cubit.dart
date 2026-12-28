@@ -155,9 +155,7 @@ class DashboardCubit extends Cubit<DashboardState> {
       (result) {
         if (isClosed) return;
         emit(
-          state.copyWith(
-            upcomingRepayments: result.getOrElse((_) => const []),
-          ),
+          state.copyWith(upcomingRepayments: result.getOrElse((_) => const [])),
         );
       },
       onError: (Object _) {

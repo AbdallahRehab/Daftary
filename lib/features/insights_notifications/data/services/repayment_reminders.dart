@@ -2,7 +2,8 @@ import 'dart:async';
 
 import 'package:injectable/injectable.dart';
 
-import '../../../../core/database/app_database.dart' hide NotificationPreference;
+import '../../../../core/database/app_database.dart'
+    hide NotificationPreference;
 import '../../../../core/database/watch_tables.dart';
 import '../../../../core/date/app_clock.dart';
 import '../../../transactions/domain/repositories/transactions_repository.dart';

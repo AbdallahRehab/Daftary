@@ -53,31 +53,34 @@ void main() {
     expect(await upcoming(), isEmpty);
   });
 
-  test('editing sets or clears it, and the history keeps the old one', () async {
-    final loan = await lend(dueDate: due);
-    Future<MoneyTransaction> edit(DateTime? dueDate) async =>
-        (await repository.editTransaction(
-          transactionId: loan.id,
-          amount: loan.amount,
-          direction: loan.direction,
-          date: loan.date,
-          dueDate: dueDate,
-        )).getOrElse((f) => throw StateError(f.message));
+  test(
+    'editing sets or clears it, and the history keeps the old one',
+    () async {
+      final loan = await lend(dueDate: due);
+      Future<MoneyTransaction> edit(DateTime? dueDate) async =>
+          (await repository.editTransaction(
+            transactionId: loan.id,
+            amount: loan.amount,
+            direction: loan.direction,
+            date: loan.date,
+            dueDate: dueDate,
+          )).getOrElse((f) => throw StateError(f.message));
 
-    final later = DateTime(2026, 12, 1);
-    expect((await edit(later)).dueDate, later);
-    expect((await edit(null)).dueDate, isNull);
-    expect(await upcoming(), isEmpty);
+      final later = DateTime(2026, 12, 1);
+      expect((await edit(later)).dueDate, later);
+      expect((await edit(null)).dueDate, isNull);
+      expect(await upcoming(), isEmpty);
 
-    final audits = await db.select(db.transactionAuditEntries).get();
-    expect(
-      audits.map((a) => a.previousValuesJson).nonNulls,
-      containsAll([
-        contains('"dueDate":${due.millisecondsSinceEpoch}'),
-        contains('"dueDate":${later.millisecondsSinceEpoch}'),
-      ]),
-    );
-  });
+      final audits = await db.select(db.transactionAuditEntries).get();
+      expect(
+        audits.map((a) => a.previousValuesJson).nonNulls,
+        containsAll([
+          contains('"dueDate":${due.millisecondsSinceEpoch}'),
+          contains('"dueDate":${later.millisecondsSinceEpoch}'),
+        ]),
+      );
+    },
+  );
 
   test('an archived person or a deleted loan is not listed', () async {
     final loan = await lend(dueDate: due);

@@ -40,9 +40,7 @@ void main() {
         '(step already ran: $rerun)', () async {
       final raw = await createV13();
       addTearDown(raw.close);
-      final before = {
-        ...raw.select('SELECT * FROM money_transactions').single,
-      };
+      final before = {...raw.select('SELECT * FROM money_transactions').single};
       expect(before.containsKey('due_date'), isFalse);
       if (rerun) {
         final first = over(raw);

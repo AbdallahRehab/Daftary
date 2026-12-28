@@ -233,6 +233,57 @@
     }
   },
   "balanceAfterSettled": "After this, you're settled",
+  "statementShareAction": "Send statement",
+  "statementShareFailed": "Couldn't open sharing. Try again.",
+  "statementTitle": "Our account: {name}",
+  "@statementTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "statementAsOf": "Up to {date}",
+  "@statementAsOf": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "statementIGave": "I gave you {amount}",
+  "@statementIGave": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "statementYouGave": "You gave me {amount}",
+  "@statementYouGave": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "statementYouOweMe": "Left for you to pay: {amount}",
+  "@statementYouOweMe": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "statementIOweYou": "Left for me to pay: {amount}",
+  "@statementIOweYou": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "statementSettled": "We're all settled.",
   "historyEmptyTitle": "No transactions yet",
   "historyEmptyMessage": "Record a transaction with {name} to start tracking your balance.",
   "@historyEmptyMessage": {

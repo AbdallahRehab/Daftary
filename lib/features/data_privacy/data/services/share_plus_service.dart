@@ -29,16 +29,20 @@ class SharePlusService implements ShareService {
   Future<Either<Failure, Unit>> shareFile({
     required String filePath,
     String? subject,
-  }) async {
+  }) => _share(ShareParams(files: [XFile(filePath)], subject: subject));
+
+  @override
+  Future<Either<Failure, Unit>> shareText({
+    required String text,
+    String? subject,
+  }) => _share(ShareParams(text: text, subject: subject));
+
+  Future<Either<Failure, Unit>> _share(ShareParams params) async {
     try {
       // Every [ShareResultStatus] means the sheet was presented: `dismissed`
       // is the user backing out, which is not an error (spec Edge Cases), and
       // `unavailable` is a platform that cannot report what was chosen.
-      await _lifecycle.runExternalActivity(
-        () => _sharePlus.share(
-          ShareParams(files: [XFile(filePath)], subject: subject),
-        ),
-      );
+      await _lifecycle.runExternalActivity(() => _sharePlus.share(params));
       return const Right(unit);
     } on PlatformException catch (e) {
       return Left(ShareFailure('Could not open the share sheet: ${e.message}'));

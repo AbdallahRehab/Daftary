@@ -471,6 +471,45 @@ class AppLocalizationsEn extends AppLocalizations {
   String get balanceAfterSettled => 'After this, you\'re settled';
 
   @override
+  String get statementShareAction => 'Send statement';
+
+  @override
+  String get statementShareFailed => 'Couldn\'t open sharing. Try again.';
+
+  @override
+  String statementTitle(String name) {
+    return 'Our account: $name';
+  }
+
+  @override
+  String statementAsOf(String date) {
+    return 'Up to $date';
+  }
+
+  @override
+  String statementIGave(String amount) {
+    return 'I gave you $amount';
+  }
+
+  @override
+  String statementYouGave(String amount) {
+    return 'You gave me $amount';
+  }
+
+  @override
+  String statementYouOweMe(String amount) {
+    return 'Left for you to pay: $amount';
+  }
+
+  @override
+  String statementIOweYou(String amount) {
+    return 'Left for me to pay: $amount';
+  }
+
+  @override
+  String get statementSettled => 'We\'re all settled.';
+
+  @override
   String get historyEmptyTitle => 'No transactions yet';
 
   @override

@@ -462,6 +462,45 @@ class AppLocalizationsAr extends AppLocalizations {
   String get balanceAfterSettled => 'بعدها مفيش فلوس بينكم';
 
   @override
+  String get statementShareAction => 'ابعت كشف حساب';
+
+  @override
+  String get statementShareFailed => 'المشاركة مفتحتش. جرّب تاني.';
+
+  @override
+  String statementTitle(String name) {
+    return 'كشف حساب: $name';
+  }
+
+  @override
+  String statementAsOf(String date) {
+    return 'لحد $date';
+  }
+
+  @override
+  String statementIGave(String amount) {
+    return 'أنا اديتك $amount';
+  }
+
+  @override
+  String statementYouGave(String amount) {
+    return 'إنت اديتني $amount';
+  }
+
+  @override
+  String statementYouOweMe(String amount) {
+    return 'الباقي عليك: $amount';
+  }
+
+  @override
+  String statementIOweYou(String amount) {
+    return 'الباقي عليّا: $amount';
+  }
+
+  @override
+  String get statementSettled => 'كده إحنا خالصين.';
+
+  @override
   String get historyEmptyTitle => 'لا توجد معاملات بعد';
 
   @override

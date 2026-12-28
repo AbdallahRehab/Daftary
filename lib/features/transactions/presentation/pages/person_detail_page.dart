@@ -20,12 +20,14 @@ import '../../../cloud_sync/presentation/cubit/sync_conflicts_state.dart';
 import '../../../cloud_sync/presentation/widgets/conflict_badge.dart';
 import '../../../cloud_sync/presentation/widgets/conflict_resolution_sheet.dart';
 import '../../../currency/presentation/widgets/rate_needed_banner.dart';
+import '../../../data_privacy/domain/services/share_service.dart';
 import '../../../people/domain/entities/person.dart';
 import '../../domain/entities/money_transaction.dart';
 import '../../domain/entities/person_balance.dart';
 import '../../domain/services/running_balance.dart';
 import '../cubit/person_detail_cubit.dart';
 import '../cubit/person_detail_state.dart';
+import '../person_statement_text.dart';
 import '../widgets/balance_amount_text.dart';
 import '../widgets/balance_status_badge.dart';
 import '../widgets/delete_transaction_confirm_dialog.dart';
@@ -195,10 +197,16 @@ class _PersonDetailView extends StatelessWidget {
                           if (status != null)
                             BalanceStatusBadge(status: status),
                           if (status != RelationshipStatus.settled)
-                            TextButton.icon(
+                            FilledButton.tonalIcon(
                               onPressed: () => _recordRepayment(context),
                               icon: const Icon(Icons.undo),
                               label: Text(l10n.recordRepaymentAction),
+                            ),
+                          if (state.history.any(countsInBalance))
+                            OutlinedButton.icon(
+                              onPressed: () => _shareStatement(context, state),
+                              icon: const Icon(Icons.ios_share_outlined),
+                              label: Text(l10n.statementShareAction),
                             ),
                         ],
                       ),
@@ -299,6 +307,30 @@ class _PersonDetailView extends StatelessWidget {
 
   Future<void> _recordRepayment(BuildContext context) =>
       context.push('/people/$personId/repayment');
+
+  /// Screenshots are blocked app-wide, so this is how a balance is sent to
+  /// the person it is with.
+  Future<void> _shareStatement(
+    BuildContext context,
+    PersonDetailState state,
+  ) async {
+    final l10n = AppLocalizations.of(context)!;
+    final messenger = ScaffoldMessenger.of(context);
+    final result = await getIt<ShareService>().shareText(
+      text: personStatementText(
+        l10n: l10n,
+        locale: Localizations.localeOf(context).languageCode,
+        personName: state.person?.name ?? '',
+        history: state.history,
+        asOf: DateTime.now(),
+      ),
+    );
+    if (result.isLeft()) {
+      messenger
+        ..hideCurrentSnackBar()
+        ..showSnackBar(SnackBar(content: Text(l10n.statementShareFailed)));
+    }
+  }
 
   Future<void> _editPerson(BuildContext context) =>
       context.push('/people/$personId/edit');

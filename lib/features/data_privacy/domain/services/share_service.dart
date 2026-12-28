@@ -2,7 +2,7 @@ import 'package:fpdart/fpdart.dart';
 
 import '../../../../core/error/failure.dart';
 
-/// Hands a local file to the OS's own share/save sheet (FR-010), isolating
+/// Hands a local file or text to the OS's own share/save sheet (FR-010), isolating
 /// the platform plugin behind a swappable interface (constitution
 /// Principle VI, contracts/export_user_data.md "Contract: ShareService").
 abstract class ShareService {
@@ -13,6 +13,13 @@ abstract class ShareService {
   /// shown at all.
   Future<Either<Failure, Unit>> shareFile({
     required String filePath,
+    String? subject,
+  });
+
+  /// Presents the OS share sheet for plain [text], with the same outcomes as
+  /// [shareFile].
+  Future<Either<Failure, Unit>> shareText({
+    required String text,
     String? subject,
   });
 }

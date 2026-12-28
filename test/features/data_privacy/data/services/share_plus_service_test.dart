@@ -73,6 +73,21 @@ void main() {
     expect(result.getLeft().toNullable(), isA<ShareFailure>());
   });
 
+  test('shareText hands the text to the share sheet', () async {
+    when(
+      () => sharePlus.share(any()),
+    ).thenAnswer((_) async => const ShareResult('', ShareResultStatus.success));
+
+    final result = await service.shareText(text: 'statement');
+
+    expect(result, const Right<Failure, Unit>(unit));
+    final params =
+        verify(() => sharePlus.share(captureAny())).captured.single
+            as ShareParams;
+    expect(params.text, 'statement');
+    expect(params.files, isNull);
+  });
+
   test('any other error becomes a ShareFailure too', () async {
     when(() => sharePlus.share(any())).thenThrow(StateError('unexpected'));
 

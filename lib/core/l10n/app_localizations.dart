@@ -908,6 +908,60 @@ abstract class AppLocalizations {
   /// **'After this, you\'re settled'**
   String get balanceAfterSettled;
 
+  /// No description provided for @statementShareAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Send statement'**
+  String get statementShareAction;
+
+  /// No description provided for @statementShareFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t open sharing. Try again.'**
+  String get statementShareFailed;
+
+  /// No description provided for @statementTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Our account: {name}'**
+  String statementTitle(String name);
+
+  /// No description provided for @statementAsOf.
+  ///
+  /// In en, this message translates to:
+  /// **'Up to {date}'**
+  String statementAsOf(String date);
+
+  /// No description provided for @statementIGave.
+  ///
+  /// In en, this message translates to:
+  /// **'I gave you {amount}'**
+  String statementIGave(String amount);
+
+  /// No description provided for @statementYouGave.
+  ///
+  /// In en, this message translates to:
+  /// **'You gave me {amount}'**
+  String statementYouGave(String amount);
+
+  /// No description provided for @statementYouOweMe.
+  ///
+  /// In en, this message translates to:
+  /// **'Left for you to pay: {amount}'**
+  String statementYouOweMe(String amount);
+
+  /// No description provided for @statementIOweYou.
+  ///
+  /// In en, this message translates to:
+  /// **'Left for me to pay: {amount}'**
+  String statementIOweYou(String amount);
+
+  /// No description provided for @statementSettled.
+  ///
+  /// In en, this message translates to:
+  /// **'We\'re all settled.'**
+  String get statementSettled;
+
   /// No description provided for @historyEmptyTitle.
   ///
   /// In en, this message translates to:

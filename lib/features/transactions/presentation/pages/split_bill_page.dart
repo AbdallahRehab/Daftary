@@ -40,6 +40,7 @@ class _SplitBillPageState extends State<SplitBillPage> {
   /// One id for the life of the form, so a retry never records a share
   /// twice.
   final String _billId = const Uuid().v4();
+
   /// The people to choose from; `null` until loaded. Listened to here and not
   /// in the list, which drops and rebuilds its rows as it scrolls.
   Either<Failure, List<Person>>? _people;

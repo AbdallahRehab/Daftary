@@ -10,6 +10,7 @@ import 'package:daftary/features/dashboard/presentation/pages/home_page.dart';
 import 'package:daftary/features/dashboard/presentation/widgets/bank_messages_home_card.dart';
 import 'package:daftary/features/dashboard/presentation/widgets/upcoming_placeholder_card.dart';
 import 'package:daftary/features/dashboard/presentation/widgets/overview_summary_card.dart';
+import 'package:daftary/features/dashboard/presentation/widgets/quick_action_row.dart';
 import 'package:daftary/features/finance/domain/entities/finance_history_filter.dart';
 import 'package:daftary/features/finance/domain/entities/finance_summary.dart';
 import 'package:daftary/features/sms_import/domain/entities/sms_import_settings.dart';
@@ -276,7 +277,7 @@ void main() {
 
       double top(Finder f) => tester.getTopLeft(f).dy;
       final summary = top(find.byType(OverviewSummaryCard));
-      final quickAction = top(find.text(en.smsImportHomeQuickAction));
+      final quickAction = top(find.byType(QuickActionRow));
       final person = top(find.text('Person A'));
       final count = top(countCard());
       final onboarding = top(

@@ -2625,6 +2625,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get homeQuickScanPaper => 'مسح ورقة';
 
   @override
+  String get homeQuickMore => 'المزيد';
+
+  @override
   String get homeSectionsTitle => 'الأقسام';
 
   @override

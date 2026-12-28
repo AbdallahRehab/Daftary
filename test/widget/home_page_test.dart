@@ -17,7 +17,6 @@ import 'package:daftary/features/finance/domain/entities/finance_summary.dart';
 import 'package:daftary/features/savings/domain/entities/goal_progress.dart';
 import 'package:daftary/features/savings/domain/entities/savings_goal.dart';
 import 'package:daftary/features/savings/domain/entities/savings_overview.dart';
-import 'package:daftary/features/savings/presentation/savings_routes.dart';
 import 'package:daftary/features/transactions/domain/entities/overview_summary.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -117,8 +116,8 @@ void main() {
       tester.getTopLeft(finder).dy;
 
   group('success (T012)', () {
-    testWidgets('renders balances and this-month finance together inside '
-        'one Financial snapshot section, above the rest of Home', (
+    testWidgets('people come first: balances, quick actions, the per-person '
+        'lists, then the user\'s own finance', (
       tester,
     ) async {
       await pump(tester, success);
@@ -129,24 +128,20 @@ void main() {
       expect(find.byType(FinanceSnapshotCard), findsOneWidget);
       expect(find.byType(SnapshotErrorCard), findsNothing);
 
-      // Progressive-disclosure order: snapshot → quick actions → sections →
-      // per-person lists → Insights → Upcoming.
       final order = [
         find.text(en.homeFinancialSnapshotTitle),
         find.byType(OverviewSummaryCard),
-        find.byType(FinanceSnapshotCard),
         find.text(en.homeQuickActionsTitle),
         find.byType(QuickActionRow),
-        find.text(en.homeSectionsTitle),
-        find.widgetWithText(ListTile, en.budgetsTitle),
-        find.widgetWithText(ListTile, en.homeSavingsTitle),
-        find.widgetWithText(ListTile, en.occasionsTitle),
-        find.widgetWithText(ListTile, en.ocrCaptureTitle),
         find.text(en.overviewSectionTheyOweYou),
         find.text('Mona'),
         find.text(en.overviewSectionYouOweThem),
         find.text('Karim'),
         find.byType(UpcomingPlaceholderCard),
+        find.byType(FinanceSnapshotCard),
+        find.text(en.homeSectionsTitle),
+        find.widgetWithText(ListTile, en.occasionsTitle),
+        find.widgetWithText(ListTile, en.ocrCaptureTitle),
       ];
       for (var i = 1; i < order.length; i++) {
         expect(
@@ -155,12 +150,9 @@ void main() {
           reason: 'item $i is out of order',
         );
       }
-      // The two snapshot cards sit directly together (US1 AC2).
-      expect(
-        topOf(tester, find.byType(FinanceSnapshotCard)) -
-            tester.getBottomLeft(find.byType(OverviewSummaryCard)).dy,
-        lessThanOrEqualTo(AppSpacing.md),
-      );
+      // The user's own money has its own tab.
+      expect(find.text(en.budgetsTitle), findsNothing);
+      expect(find.text(en.homeSavingsTitle), findsNothing);
 
       expect(find.text(en.homeEmptyTitle), findsNothing);
       expect(find.text(en.overviewAllSettledTitle), findsNothing);
@@ -261,10 +253,6 @@ void main() {
             ),
           ),
           GoRoute(
-            path: SavingsRoutes.overview,
-            builder: (_, _) => const Scaffold(body: Text('savings overview')),
-          ),
-          GoRoute(
             path: '/savings/:goalId',
             builder: (_, s) =>
                 Scaffold(body: Text('goal ${s.pathParameters['goalId']}')),
@@ -283,22 +271,6 @@ void main() {
       );
       await tester.pumpAndSettle();
     }
-
-    testWidgets('the Savings card opens /savings and refreshes Home on '
-        'return', (tester) async {
-      await pumpRouted(tester, success);
-
-      final card = find.widgetWithText(ListTile, en.homeSavingsTitle);
-      expect(card, findsOneWidget);
-      expect(find.text(en.homeSavingsEntrySubtitle), findsOneWidget);
-      await tester.tap(card);
-      await tester.pumpAndSettle();
-      expect(find.text('savings overview'), findsOneWidget);
-
-      tester.state<NavigatorState>(find.byType(Navigator).last).pop();
-      await tester.pumpAndSettle();
-      verify(() => cubit.refresh()).called(1);
-    });
 
     testWidgets('no upcoming goals keeps the honest empty state', (
       tester,
@@ -324,7 +296,7 @@ void main() {
         topOf(tester, find.text('New car')),
         lessThan(topOf(tester, find.text('Trip'))),
       );
-      // Still the last section on Home.
+      // Below the quick actions and the people.
       expect(
         topOf(tester, find.byType(UpcomingSavingsGoalsCard)),
         greaterThan(topOf(tester, find.byType(QuickActionRow))),
@@ -355,7 +327,6 @@ void main() {
 
       expect(tester.takeException(), isNull);
       expect(find.text(ar.homeUpcomingTitle), findsOneWidget);
-      expect(find.text(ar.homeSavingsTitle), findsOneWidget);
     });
   });
 

@@ -4697,6 +4697,12 @@ abstract class AppLocalizations {
   /// **'Scan paper'**
   String get homeQuickScanPaper;
 
+  /// No description provided for @homeQuickMore.
+  ///
+  /// In en, this message translates to:
+  /// **'More'**
+  String get homeQuickMore;
+
   /// No description provided for @homeSectionsTitle.
   ///
   /// In en, this message translates to:

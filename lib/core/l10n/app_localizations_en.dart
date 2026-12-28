@@ -2638,6 +2638,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get homeQuickScanPaper => 'Scan paper';
 
   @override
+  String get homeQuickMore => 'More';
+
+  @override
   String get homeSectionsTitle => 'Sections';
 
   @override

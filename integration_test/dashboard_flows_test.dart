@@ -62,6 +62,14 @@ void main() {
 
   Future<void> tapQuickAction(WidgetTester tester, String location) async {
     final action = find.byKey(ValueKey(location));
+    if (action.evaluate().isEmpty) {
+      final more = find.byKey(QuickActionRow.moreKey);
+      await scrollTo(tester, find.byType(QuickActionRow));
+      if (more.evaluate().isNotEmpty) {
+        await tester.tap(more);
+        await tester.pumpAndSettle();
+      }
+    }
     await scrollTo(tester, action);
     await tester.tap(action);
     await tester.pumpAndSettle();
@@ -91,12 +99,12 @@ void main() {
 
     expect(find.text(l10n.homeFinancialSnapshotTitle), findsOneWidget);
     expect(find.byType(OverviewSummaryCard), findsOneWidget);
-    expect(find.byType(FinanceSnapshotCard), findsOneWidget);
 
     await scrollTo(tester, find.byType(QuickActionRow));
-    await scrollTo(tester, find.text(l10n.homeSectionsTitle));
     await scrollTo(tester, find.byType(UpcomingPlaceholderCard));
     expect(find.text(l10n.homeUpcomingPlaceholder), findsOneWidget);
+    await scrollTo(tester, find.byType(FinanceSnapshotCard));
+    await scrollTo(tester, find.text(l10n.homeSectionsTitle));
   });
 
   testWidgets('each quick action opens its existing form, preset where the '
@@ -176,7 +184,7 @@ void main() {
     final summary = (await getIt<GetFinanceSummary>()(
       DateRange.thisMonth(),
     )).getOrElse((f) => throw StateError(f.message));
-    expect(find.byType(FinanceSnapshotCard), findsOneWidget);
+    await scrollTo(tester, find.byType(FinanceSnapshotCard));
     expect(
       find.descendant(
         of: find.byType(FinanceSnapshotCard),
@@ -216,6 +224,7 @@ void main() {
       ),
       findsWidgets,
     );
+    await scrollTo(tester, find.byType(FinanceSnapshotCard));
     expect(
       inCard(
         FinanceSnapshotCard,

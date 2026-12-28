@@ -35,6 +35,7 @@ void main() {
     bool showBankMessage = false,
     Future<bool> Function()? smsCapabilityAvailable,
     Locale locale = const Locale('en'),
+    bool expand = true,
   }) async {
     returns = 0;
     lastStubLocation = null;
@@ -80,6 +81,10 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
+    if (expand) {
+      await tester.tap(find.byKey(QuickActionRow.moreKey));
+      await tester.pumpAndSettle();
+    }
   }
 
   /// The full location (path + query) of the stub page on top, or `null`
@@ -100,6 +105,29 @@ void main() {
     'Money I got': '/transactions/new?direction=received',
     'Money I gave': '/transactions/new?direction=given',
   };
+
+  testWidgets('shows the four everyday actions first; More reveals the '
+      'rest in place', (tester) async {
+    await pumpRow(tester, showOccasion: true, expand: false);
+
+    expect(find.byType(QuickActionButton), findsNWidgets(5));
+    for (final label in [
+      'Money I gave',
+      'Money I got',
+      'Add expense',
+      'Add income',
+      'More',
+    ]) {
+      expect(find.text(label), findsOneWidget);
+    }
+    expect(find.text('Add person'), findsNothing);
+
+    await tester.tap(find.text('More'));
+    await tester.pumpAndSettle();
+    expect(find.text('More'), findsNothing);
+    expect(find.text('Add person'), findsOneWidget);
+    expect(find.text('Add occasion'), findsOneWidget);
+  });
 
   group('with both feature flags off', () {
     testWidgets('renders exactly the five active quick actions', (
@@ -344,8 +372,8 @@ void main() {
       expect(find.text('إضافة مصروف'), findsOneWidget);
       expect(find.text('مسح ورقة'), findsOneWidget);
       // RTL: the first action sits at the trailing (right) edge.
-      final first = tester.getRect(find.text('إضافة مصروف'));
-      final second = tester.getRect(find.text('إضافة دخل'));
+      final first = tester.getRect(find.text('فلوس اديتها'));
+      final second = tester.getRect(find.text('فلوس خدتها'));
       expect(first.left, greaterThan(second.left));
     });
   });

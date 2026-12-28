@@ -11,7 +11,6 @@ import '../../../../core/design_system/tokens.dart';
 import '../../../../core/di/injection.dart';
 import '../../../../core/l10n/app_localizations.dart';
 import '../../../../core/money/egp_formatter.dart';
-import '../../../budgets/domain/entities/budget_month.dart';
 import '../../../currency/presentation/widgets/rate_needed_banner.dart';
 import '../../../savings/presentation/savings_routes.dart';
 import '../../../sms_import/domain/usecases/get_sms_capability.dart';
@@ -29,11 +28,9 @@ import '../widgets/snapshot_error_card.dart';
 import '../widgets/upcoming_placeholder_card.dart';
 import '../widgets/upcoming_savings_goals_card.dart';
 
-/// Home (012): the financial snapshot (balances + this month's finance),
-/// quick actions, the section entry points, the per-person balance lists
-/// and the Upcoming section (011's savings goals
-/// with a target date, or its honest empty state) — in
-/// progressive-disclosure order. Relocated from the retired `OverviewPage`; still served at
+/// Home (012, reordered by 024): people first — what others owe the user and
+/// what they owe, quick actions, the per-person balance lists and what is
+/// coming up — then this month's own finance and the section entry points. Relocated from the retired `OverviewPage`; still served at
 /// `/overview` (research.md Decision 5).
 class HomePage extends StatelessWidget {
   const HomePage({super.key});
@@ -121,10 +118,7 @@ class HomeView extends StatelessWidget {
                     message: l10n.overviewAllSettledMessage,
                   ),
                 ],
-                const SizedBox(height: AppSpacing.sm),
-                _financeCard(context, l10n, state, cubit),
                 ..._quickActions(context, l10n, cubit),
-                ..._sections(context, l10n),
                 if (overview != null &&
                     overview.peopleTheyOweYou.isNotEmpty) ...[
                   const SizedBox(height: AppSpacing.lg),
@@ -174,6 +168,9 @@ class HomeView extends StatelessWidget {
                   )
                 else
                   const UpcomingPlaceholderCard(),
+                const SizedBox(height: AppSpacing.lg),
+                _financeCard(context, l10n, state, cubit),
+                ..._sections(context, l10n),
               ],
             ),
           );
@@ -243,24 +240,12 @@ class HomeView extends StatelessWidget {
     ];
   }
 
-  /// The section entry points carried over from the retired Overview page:
-  /// budgets, occasions, and paper scanning are reached from here rather
-  /// than from extra bottom-nav tabs (008/010 research.md Decision 9).
+  /// Entry points of the people-related sections without a tab of their own:
+  /// occasions and paper scanning. The user's own money is on the Money tab.
   List<Widget> _sections(BuildContext context, AppLocalizations l10n) {
     return [
       const SizedBox(height: AppSpacing.lg),
       _SectionHeader(title: l10n.homeSectionsTitle),
-      const _BudgetsEntryCard(),
-      // The savings section's entry point (011 research.md Decision 12).
-      Card(
-        child: ListTile(
-          leading: const Icon(Icons.savings_outlined),
-          title: Text(l10n.homeSavingsTitle),
-          subtitle: Text(l10n.homeSavingsEntrySubtitle),
-          trailing: const Icon(Icons.chevron_right),
-          onTap: () => _openThenRefresh(context, SavingsRoutes.overview),
-        ),
-      ),
       Card(
         child: ListTile(
           leading: const Icon(Icons.celebration_outlined),
@@ -292,18 +277,6 @@ class HomeView extends StatelessWidget {
           onTap: () => _openThenRefresh(context, '/ocr/scan'),
         ),
       ),
-      // The AI assistant's persistent entry point (014 T028/T044). Opens
-      // the chat, which shows a disabled state linking to settings until
-      // the user has entered a key and accepted the disclosure (FR-001).
-      Card(
-        child: ListTile(
-          leading: const Icon(Icons.auto_awesome_outlined),
-          title: Text(l10n.aiAssistantTitle),
-          subtitle: Text(l10n.aiAssistantHomeEntrySubtitle),
-          trailing: const Icon(Icons.chevron_right),
-          onTap: () => _openThenRefresh(context, '/ai-assistant/chat'),
-        ),
-      ),
     ];
   }
 }
@@ -328,27 +301,6 @@ class _SnapshotLoadingCard extends StatelessWidget {
       child: SizedBox(
         height: AppSpacing.xl * 2,
         child: Center(child: CircularProgressIndicator()),
-      ),
-    );
-  }
-}
-
-/// The budgets section's entry point (010 T026). Always opens the current
-/// month, which offers to create a budget when there is none (FR-018).
-class _BudgetsEntryCard extends StatelessWidget {
-  const _BudgetsEntryCard();
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context)!;
-    return Card(
-      child: ListTile(
-        leading: const Icon(Icons.account_balance_wallet_outlined),
-        title: Text(l10n.budgetsTitle),
-        subtitle: Text(l10n.budgetsOverviewEntrySubtitle),
-        trailing: const Icon(Icons.chevron_right),
-        onTap: () =>
-            _openThenRefresh(context, '/budgets/${BudgetMonth.current()}'),
       ),
     );
   }

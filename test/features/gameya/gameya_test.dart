@@ -35,13 +35,16 @@ void main() {
 
     test('monthly dates clamp to short months without drifting', () {
       final g = gameya();
-      expect([for (var t = 1; t <= 5; t++) g.dateOf(t)], [
-        DateTime(2026, 1, 31),
-        DateTime(2026, 2, 28),
-        DateTime(2026, 3, 31),
-        DateTime(2026, 4, 30),
-        DateTime(2026, 5, 31),
-      ]);
+      expect(
+        [for (var t = 1; t <= 5; t++) g.dateOf(t)],
+        [
+          DateTime(2026, 1, 31),
+          DateTime(2026, 2, 28),
+          DateTime(2026, 3, 31),
+          DateTime(2026, 4, 30),
+          DateTime(2026, 5, 31),
+        ],
+      );
       expect(
         gameya(start: DateTime(2026, 11, 5)).dateOf(3),
         DateTime(2027, 1, 5),

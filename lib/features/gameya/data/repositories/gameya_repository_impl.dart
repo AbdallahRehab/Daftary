@@ -18,9 +18,8 @@ class GameyaRepositoryImpl implements GameyaRepository {
   final db.AppDatabase _db;
 
   @override
-  Stream<List<Gameya>> watchAll() => _db
-      .changesOf({_db.gameyas, _db.gameyaPayments})
-      .asyncMap((_) => _all());
+  Stream<List<Gameya>> watchAll() =>
+      _db.changesOf({_db.gameyas, _db.gameyaPayments}).asyncMap((_) => _all());
 
   Future<List<Gameya>> _all() async {
     final rows =
@@ -110,10 +109,9 @@ class GameyaRepositoryImpl implements GameyaRepository {
                 ),
                 mode: db.InsertMode.insertOrIgnore,
               )
-        : (_db.delete(_db.gameyaPayments)..where(
-                (t) => t.gameyaId.equals(id) & t.turn.equals(turn),
-              ))
-              .go(),
+        : (_db.delete(
+            _db.gameyaPayments,
+          )..where((t) => t.gameyaId.equals(id) & t.turn.equals(turn))).go(),
   );
 
   @override
@@ -126,7 +124,7 @@ class GameyaRepositoryImpl implements GameyaRepository {
     }),
   );
 
-  Future<Either<Failure, Unit>> _write(Future<Object?> Function() body) async {
+  Future<Either<Failure, Unit>> _write(Future<void> Function() body) async {
     try {
       await body();
       return const Right(unit);

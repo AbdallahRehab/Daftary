@@ -140,7 +140,9 @@ class _Schedule extends StatelessWidget {
                 if (turn == gameya.myTurn) l10n.gameyaMyTurn,
                 if (late.contains(turn)) l10n.gameyaNotPaidYet,
               ].join(' · '),
-              style: late.contains(turn) ? TextStyle(color: colors.error) : null,
+              style: late.contains(turn)
+                  ? TextStyle(color: colors.error)
+                  : null,
             ),
             secondary: Text(money.formatWithSymbol(gameya.installment)),
           ),

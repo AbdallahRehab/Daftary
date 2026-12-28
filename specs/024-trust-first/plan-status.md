@@ -1,10 +1,11 @@
 # Plan status: trust first
 
 Tracks the four-phase plan of 2026-12-28. Code on this branch was written
-without Flutter available, so **no item marked [~] has been analyzed or
-tested**. Tick it only after `flutter analyze` and `flutter test` pass.
+without Flutter available. **`[~]` means written but not yet run.** Tick an item
+only after `flutter analyze` and `flutter test` pass (last clean run: 2026-12-28,
+6,136 tests on Flutter 3.50.3).
 
-`[~]` written, not run · `[ ]` not started
+`[x]` passed · `[~]` written, not run · `[ ]` not started
 
 ## Owner decisions (2026-12-28, recommendations accepted)
 
@@ -16,11 +17,11 @@ tested**. Tick it only after `flutter analyze` and `flutter test` pass.
 
 ## Phase 1: trust (v1.3)
 
-- [~] Honest privacy wording in the app, README and PRODUCT.md
-- [~] Backup question at first launch, then email linking
+- [x] Honest privacy wording in the app, README and PRODUCT.md
+- [x] Backup question at first launch, then email linking
 - [ ] Occasion money apart from loans
-- [~] Remove the static Insights card
-- [~] Amount colors, newest first, balance after each entry
+- [x] Remove the static Insights card
+- [x] Amount colors, newest first, balance after each entry
 - [ ] Arabic wording pass (022 T023, T078)
 - [ ] Type change confirmation (Q4)
 - [ ] Opening Budgets or Savings lights the People tab
@@ -28,7 +29,7 @@ tested**. Tick it only after `flutter analyze` and `flutter test` pass.
 ## Phase 2: people first (v1.4)
 
 - [ ] Due date and reminder (schema v14, sync field, migration 028)
-- [~] Statement of account through the share sheet, as text
+- [x] Statement of account through the share sheet, as text
 - [ ] Statement as an image or PDF
 - [ ] WhatsApp and call buttons (needs `url_launcher`)
 - [ ] New Home, four tabs, upcoming repayments
@@ -38,8 +39,8 @@ tested**. Tick it only after `flutter analyze` and `flutter test` pass.
 
 ## Phase 3: store (v1.5)
 
-- [~] Privacy policy draft and Play checklist (`docs/store/`)
-- [~] Interview guide (`docs/research/`)
+- [x] Privacy policy draft and Play checklist (`docs/store/`)
+- [x] Interview guide (`docs/research/`)
 - [ ] Crash reports without financial data
 - [ ] Delete the cloud copy when sync is off
 - [ ] Owner: device tests, interviews, Play submission

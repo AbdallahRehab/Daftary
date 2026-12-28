@@ -3,8 +3,8 @@
 Tracks the four-phase plan of 2026-12-28. Code on this branch was written
 without Flutter available. **`[~]` means written but not yet run.** Tick an item
 only after `flutter analyze` and `flutter test` pass (last clean run: 2026-12-28,
-6,175 tests on Flutter
-3.50.3, with one test that did not know the v15 table, since fixed).
+6,186 tests on Flutter
+3.50.3; the debug builds for Android and iOS also pass).
 
 `[x]` passed · `[~]` written, not run · `[ ]` not started
 
@@ -59,10 +59,10 @@ only after `flutter analyze` and `flutter test` pass (last clean run: 2026-12-28
 
 - [x] Encrypted backup file and restore (photos are not in it)
 - [x] Recurring entries (kept on the device), forgive a debt
-- [~] Pick from contacts, with no contacts permission. The Swift code
-      builds; the Kotlin code needs a build, and both need a real device
+- [x] Pick from contacts, with no contacts permission. Builds on
+      Android and iOS; still to be tried on a real device
 - [x] Entry-date exchange rate (schema v15, migration 029; its own checks passed
       on a local PostgreSQL 16, not deployed)
-- [~] Gam'eya (schema v16, kept on the device) and bill splitting. Built ahead
+- [x] Gam'eya (schema v16, kept on the device) and bill splitting. Built ahead
       of the interviews at the owner's request (2026-12-28)
 - [ ] Subscription trial, after pricing is decided

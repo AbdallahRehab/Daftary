@@ -95,14 +95,17 @@ void dropSmsImportAdditions(Database raw) {
 Map<String, Object?> withoutImportSource(Map<String, Object?> row) {
   expect(row['import_source'], isNull, reason: 'v13 must not backfill');
   expect(row['due_date'], isNull, reason: 'v14 must not backfill');
-  final added = {
-    'import_source',
-    'due_date',
-    for (final (_, column) in v15Columns) column,
+  // `exchange_rates` has had a `rate_micros` of its own since v7; only a row
+  // that also names the rate's currency has the v15 one.
+  final v15 = {
+    for (final (_, column) in v15Columns)
+      if (column != 'rate_micros' || row.containsKey('rate_currency_code'))
+        column,
   };
-  for (final (_, column) in v15Columns) {
+  for (final column in v15) {
     expect(row[column], isNull, reason: 'v15 must not backfill');
   }
+  final added = {'import_source', 'due_date', ...v15};
   return {
     for (final entry in row.entries)
       if (!added.contains(entry.key)) entry.key: entry.value,

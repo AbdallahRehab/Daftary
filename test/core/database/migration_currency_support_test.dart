@@ -306,7 +306,7 @@ void main() {
       expect(tx.amountMinorUnits, 25000);
       expect(columnsOf(raw, 'finance_entries'), contains('currency_code'));
       expect(await db.select(db.exchangeRates).get(), isEmpty);
-      expect(raw.select('PRAGMA user_version').single.values.single, 15);
+      expect(raw.select('PRAGMA user_version').single.values.single, 16);
     },
   );
 
@@ -348,15 +348,15 @@ void main() {
         "AND name = 'idx_exchange_rates_pair'",
       );
       expect(index.single['sql'] as String, contains('UNIQUE'));
-      expect(raw.select('PRAGMA user_version').single.values.single, 15);
+      expect(raw.select('PRAGMA user_version').single.values.single, 16);
     });
 
     test(
-      'schemaVersion is 15 (018 bumped it to 7; 020 to 8; 021 to 9; the 008-014 merge to 10; 011 to 11; 022 to 12; 023 to 13)',
+      'schemaVersion is 16 (018 bumped it to 7; 020 to 8; 021 to 9; the 008-014 merge to 10; 011 to 11; 022 to 12; 023 to 13)',
       () {
         final db = AppDatabase.forTesting(NativeDatabase.memory());
         addTearDown(db.close);
-        expect(db.schemaVersion, 15);
+        expect(db.schemaVersion, 16);
       },
     );
   });

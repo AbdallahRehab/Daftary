@@ -12,6 +12,7 @@ import '../../../budgets/domain/entities/budget_month.dart';
 import '../../../finance/domain/entities/recurring_entry.dart';
 import '../../../finance/domain/repositories/recurring_entries_repository.dart';
 import '../../../finance/presentation/pages/recurring_entries_page.dart';
+import '../../../gameya/presentation/pages/gameya_list_page.dart';
 import '../../../savings/presentation/savings_routes.dart';
 import '../../../sms_import/presentation/routes.dart';
 
@@ -44,6 +45,12 @@ class MoneyPage extends StatelessWidget {
         l10n.recurringTitle,
         l10n.recurringSubtitle,
         RecurringEntriesPage.location,
+      ),
+      (
+        Icons.groups_outlined,
+        l10n.gameyaTitle,
+        l10n.gameyaSubtitle,
+        GameyaListPage.location,
       ),
       (
         Icons.account_balance_wallet_outlined,

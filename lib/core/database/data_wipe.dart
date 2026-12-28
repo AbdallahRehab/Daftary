@@ -77,6 +77,9 @@ extension DataWipe on AppDatabase {
       await delete(smsImportSettings).go();
       // recurring entries (024)
       await delete(recurringEntries).go();
+      // gam'eyas (024): payments before their gam'eya.
+      await delete(gameyaPayments).go();
+      await delete(gameyas).go();
       // single-row preference tables
       await delete(appSettings).go();
       await delete(onboardingStatus).go();

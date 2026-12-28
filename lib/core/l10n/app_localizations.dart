@@ -4997,6 +4997,180 @@ abstract class AppLocalizations {
   /// **'Every month'**
   String get repeatMonthly;
 
+  /// No description provided for @gameyaTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Gam\'eya'**
+  String get gameyaTitle;
+
+  /// No description provided for @gameyaSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Installments and when your turn comes'**
+  String get gameyaSubtitle;
+
+  /// No description provided for @gameyaDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Track what you pay and when you take the pot. It is not counted in your balances or your spending.'**
+  String get gameyaDescription;
+
+  /// No description provided for @gameyaAddAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a gam\'eya'**
+  String get gameyaAddAction;
+
+  /// No description provided for @gameyaNameLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get gameyaNameLabel;
+
+  /// No description provided for @gameyaInstallmentLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Installment'**
+  String get gameyaInstallmentLabel;
+
+  /// No description provided for @gameyaMembersLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'How many people'**
+  String get gameyaMembersLabel;
+
+  /// No description provided for @gameyaMembersError.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a number from 2 to {max}.'**
+  String gameyaMembersError(String max);
+
+  /// No description provided for @gameyaTurnLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Your turn in the order'**
+  String get gameyaTurnLabel;
+
+  /// No description provided for @gameyaTurnError.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a number from 1 to {max}.'**
+  String gameyaTurnError(String max);
+
+  /// No description provided for @gameyaStartLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'First payment'**
+  String get gameyaStartLabel;
+
+  /// No description provided for @gameyaPotOn.
+  ///
+  /// In en, this message translates to:
+  /// **'You take {amount} on {date}'**
+  String gameyaPotOn(String amount, String date);
+
+  /// No description provided for @gameyaProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid {paid}, left {left}'**
+  String gameyaProgress(String paid, String left);
+
+  /// No description provided for @gameyaDueNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Due now: {amount}'**
+  String gameyaDueNow(String amount);
+
+  /// No description provided for @gameyaNextPayment.
+  ///
+  /// In en, this message translates to:
+  /// **'Next payment on {date}'**
+  String gameyaNextPayment(String date);
+
+  /// No description provided for @gameyaFullyPaid.
+  ///
+  /// In en, this message translates to:
+  /// **'All installments paid'**
+  String get gameyaFullyPaid;
+
+  /// No description provided for @gameyaInstallment.
+  ///
+  /// In en, this message translates to:
+  /// **'Installment {number}'**
+  String gameyaInstallment(String number);
+
+  /// No description provided for @gameyaMyTurn.
+  ///
+  /// In en, this message translates to:
+  /// **'Your turn to take the pot'**
+  String get gameyaMyTurn;
+
+  /// No description provided for @gameyaNotPaidYet.
+  ///
+  /// In en, this message translates to:
+  /// **'Not paid yet'**
+  String get gameyaNotPaidYet;
+
+  /// No description provided for @gameyaDeleteAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete gam\'eya'**
+  String get gameyaDeleteAction;
+
+  /// No description provided for @gameyaDeleteMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete {name} and its payments? This can\'t be undone.'**
+  String gameyaDeleteMessage(String name);
+
+  /// No description provided for @gameyaNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'This gam\'eya was deleted.'**
+  String get gameyaNotFound;
+
+  /// No description provided for @splitTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Split a bill'**
+  String get splitTitle;
+
+  /// No description provided for @splitDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'For a bill you paid. Everyone\'s share is added to what they owe you.'**
+  String get splitDescription;
+
+  /// No description provided for @splitTotalLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Bill total'**
+  String get splitTotalLabel;
+
+  /// No description provided for @splitIncludeMe.
+  ///
+  /// In en, this message translates to:
+  /// **'I\'m one of them'**
+  String get splitIncludeMe;
+
+  /// No description provided for @splitPeopleTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Split with'**
+  String get splitPeopleTitle;
+
+  /// No description provided for @splitPeopleRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose at least one person.'**
+  String get splitPeopleRequired;
+
+  /// No description provided for @splitNoPeople.
+  ///
+  /// In en, this message translates to:
+  /// **'Add people first from the People tab.'**
+  String get splitNoPeople;
+
   /// No description provided for @homeUpcomingTitle.
   ///
   /// In en, this message translates to:

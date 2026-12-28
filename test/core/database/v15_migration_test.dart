@@ -45,7 +45,10 @@ void main() {
       final db = over(raw);
       addTearDown(db.close);
       expect(await db.select(db.recurringEntries).get(), isEmpty);
-      expect(raw.select('PRAGMA user_version').single.values.single, 15);
+      // v16, in the same open.
+      expect(await db.select(db.gameyas).get(), isEmpty);
+      expect(await db.select(db.gameyaPayments).get(), isEmpty);
+      expect(raw.select('PRAGMA user_version').single.values.single, 16);
       expect(
         {...raw.select('SELECT * FROM money_transactions').single},
         {...before, 'is_forgiven': null},

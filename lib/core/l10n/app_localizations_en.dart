@@ -2827,6 +2827,111 @@ class AppLocalizationsEn extends AppLocalizations {
   String get repeatMonthly => 'Every month';
 
   @override
+  String get gameyaTitle => 'Gam\'eya';
+
+  @override
+  String get gameyaSubtitle => 'Installments and when your turn comes';
+
+  @override
+  String get gameyaDescription =>
+      'Track what you pay and when you take the pot. It is not counted in your balances or your spending.';
+
+  @override
+  String get gameyaAddAction => 'Add a gam\'eya';
+
+  @override
+  String get gameyaNameLabel => 'Name';
+
+  @override
+  String get gameyaInstallmentLabel => 'Installment';
+
+  @override
+  String get gameyaMembersLabel => 'How many people';
+
+  @override
+  String gameyaMembersError(String max) {
+    return 'Enter a number from 2 to $max.';
+  }
+
+  @override
+  String get gameyaTurnLabel => 'Your turn in the order';
+
+  @override
+  String gameyaTurnError(String max) {
+    return 'Enter a number from 1 to $max.';
+  }
+
+  @override
+  String get gameyaStartLabel => 'First payment';
+
+  @override
+  String gameyaPotOn(String amount, String date) {
+    return 'You take $amount on $date';
+  }
+
+  @override
+  String gameyaProgress(String paid, String left) {
+    return 'Paid $paid, left $left';
+  }
+
+  @override
+  String gameyaDueNow(String amount) {
+    return 'Due now: $amount';
+  }
+
+  @override
+  String gameyaNextPayment(String date) {
+    return 'Next payment on $date';
+  }
+
+  @override
+  String get gameyaFullyPaid => 'All installments paid';
+
+  @override
+  String gameyaInstallment(String number) {
+    return 'Installment $number';
+  }
+
+  @override
+  String get gameyaMyTurn => 'Your turn to take the pot';
+
+  @override
+  String get gameyaNotPaidYet => 'Not paid yet';
+
+  @override
+  String get gameyaDeleteAction => 'Delete gam\'eya';
+
+  @override
+  String gameyaDeleteMessage(String name) {
+    return 'Delete $name and its payments? This can\'t be undone.';
+  }
+
+  @override
+  String get gameyaNotFound => 'This gam\'eya was deleted.';
+
+  @override
+  String get splitTitle => 'Split a bill';
+
+  @override
+  String get splitDescription =>
+      'For a bill you paid. Everyone\'s share is added to what they owe you.';
+
+  @override
+  String get splitTotalLabel => 'Bill total';
+
+  @override
+  String get splitIncludeMe => 'I\'m one of them';
+
+  @override
+  String get splitPeopleTitle => 'Split with';
+
+  @override
+  String get splitPeopleRequired => 'Choose at least one person.';
+
+  @override
+  String get splitNoPeople => 'Add people first from the People tab.';
+
+  @override
   String get homeUpcomingTitle => 'Upcoming';
 
   @override

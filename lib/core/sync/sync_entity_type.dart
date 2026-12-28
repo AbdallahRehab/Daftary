@@ -85,4 +85,7 @@ const Set<String> localOnlyTables = {
   // Recurring entries (024): a reminder on this device of what to record.
   // The entries recorded from it sync like any other.
   'recurring_entries',
+  // Gam'eyas (024): a schedule kept on this device.
+  'gameyas',
+  'gameya_payments',
 };

@@ -157,7 +157,7 @@ void main() {
     final bad = <Map<String, Object?>>[
       {...good, 'schema': target.schemaVersion + 1},
       {...good, 'format': 2},
-      {'format': 1, 'schema': 15},
+      {'format': 1, 'schema': 16},
       {
         ...good,
         'tables': {

@@ -2816,6 +2816,111 @@ class AppLocalizationsAr extends AppLocalizations {
   String get repeatMonthly => 'كل شهر';
 
   @override
+  String get gameyaTitle => 'الجمعية';
+
+  @override
+  String get gameyaSubtitle => 'الأقساط ودورك إمتى';
+
+  @override
+  String get gameyaDescription =>
+      'تابع بتدفع إيه وهتقبض إمتى. مش بتتحسب في أرصدتك ولا مصروفاتك.';
+
+  @override
+  String get gameyaAddAction => 'ضيف جمعية';
+
+  @override
+  String get gameyaNameLabel => 'اسم الجمعية';
+
+  @override
+  String get gameyaInstallmentLabel => 'القسط';
+
+  @override
+  String get gameyaMembersLabel => 'عدد الناس';
+
+  @override
+  String gameyaMembersError(String max) {
+    return 'اكتب رقم من 2 لـ$max.';
+  }
+
+  @override
+  String get gameyaTurnLabel => 'دورك الكام';
+
+  @override
+  String gameyaTurnError(String max) {
+    return 'اكتب رقم من 1 لـ$max.';
+  }
+
+  @override
+  String get gameyaStartLabel => 'أول قسط';
+
+  @override
+  String gameyaPotOn(String amount, String date) {
+    return 'هتقبض $amount يوم $date';
+  }
+
+  @override
+  String gameyaProgress(String paid, String left) {
+    return 'دفعت $paid، فاضل $left';
+  }
+
+  @override
+  String gameyaDueNow(String amount) {
+    return 'عليك دلوقتي: $amount';
+  }
+
+  @override
+  String gameyaNextPayment(String date) {
+    return 'القسط الجاي يوم $date';
+  }
+
+  @override
+  String get gameyaFullyPaid => 'كل الأقساط اتدفعت';
+
+  @override
+  String gameyaInstallment(String number) {
+    return 'القسط $number';
+  }
+
+  @override
+  String get gameyaMyTurn => 'دورك تقبض';
+
+  @override
+  String get gameyaNotPaidYet => 'لسه ماتدفعش';
+
+  @override
+  String get gameyaDeleteAction => 'امسح الجمعية';
+
+  @override
+  String gameyaDeleteMessage(String name) {
+    return 'تمسح $name وكل أقساطها؟ مش هتقدر ترجّعها.';
+  }
+
+  @override
+  String get gameyaNotFound => 'الجمعية دي اتمسحت.';
+
+  @override
+  String get splitTitle => 'قسّم حساب';
+
+  @override
+  String get splitDescription =>
+      'لحساب إنت دفعته. نصيب كل واحد هيتضاف على اللي عليه ليك.';
+
+  @override
+  String get splitTotalLabel => 'إجمالي الحساب';
+
+  @override
+  String get splitIncludeMe => 'أنا منهم';
+
+  @override
+  String get splitPeopleTitle => 'على مين';
+
+  @override
+  String get splitPeopleRequired => 'اختار واحد على الأقل.';
+
+  @override
+  String get splitNoPeople => 'ضيف ناس الأول من صفحة الناس.';
+
+  @override
   String get homeUpcomingTitle => 'القادم';
 
   @override

@@ -37,6 +37,9 @@ void dropFinanceEntryAuditAdditions(Database raw) {
 /// columns and `recurring_entries`), turning today's schema back into its
 /// v14 shape. Tolerates any of them already being gone.
 void dropForgivenRateRecurringAdditions(Database raw) {
+  // The v16 tables too, so every caller gets a truthful older shape.
+  raw.execute('DROP TABLE IF EXISTS gameya_payments;');
+  raw.execute('DROP TABLE IF EXISTS gameyas;');
   raw.execute('DROP TABLE IF EXISTS recurring_entries;');
   for (final (table, column) in v15Columns) {
     final hasColumn = raw

@@ -21,6 +21,8 @@ extension DataBackup on AppDatabase {
     financeEntries,
     financeEntryAudits,
     recurringEntries,
+    gameyas,
+    gameyaPayments,
     budgets,
     budgetCategoryAllocations,
     savingsGoals,

@@ -17,6 +17,7 @@ import 'migrations/v12_finance_entry_audits.dart';
 import 'migrations/v13_sms_import.dart';
 import 'migrations/v14_due_date.dart';
 import 'migrations/v15_forgiven_rate_recurring.dart';
+import 'migrations/v16_gameya.dart';
 import 'sync_tables.dart';
 
 export 'sync_tables.dart';
@@ -700,6 +701,44 @@ class RecurringEntries extends Table {
   Set<Column> get primaryKey => {id};
 }
 
+/// 024: a gam'eya (rotating savings circle) the user is in. Local to the
+/// device, and never part of a balance or of income and expenses: the money
+/// comes back in full on the user's turn.
+@DataClassName('GameyaRow')
+class Gameyas extends Table {
+  TextColumn get id => text()();
+  TextColumn get name => text()();
+
+  /// What each member pays every time.
+  IntColumn get amountMinorUnits => integer()();
+  TextColumn get currencyCode => text()();
+  IntColumn get members => integer()();
+
+  /// The user's place in the order, from 1.
+  IntColumn get myTurn => integer()();
+
+  /// `'weekly'` | `'monthly'`.
+  TextColumn get repeats => text()();
+
+  /// The first payment, local midnight.
+  IntColumn get startDate => integer()();
+  IntColumn get createdAt => integer()();
+
+  @override
+  Set<Column> get primaryKey => {id};
+}
+
+/// 024: one row per installment of a [Gameyas] row the user has paid.
+@DataClassName('GameyaPaymentRow')
+class GameyaPayments extends Table {
+  TextColumn get gameyaId => text().references(Gameyas, #id)();
+  IntColumn get turn => integer()();
+  IntColumn get paidAt => integer()();
+
+  @override
+  Set<Column> get primaryKey => {gameyaId, turn};
+}
+
 /// The single, continuous assistant conversation (014). At most one row per
 /// installation, created lazily on first use.
 ///
@@ -1005,6 +1044,8 @@ class SmsImportSettings extends Table {
     SmsImportSettings,
     // 024 (local-only).
     RecurringEntries,
+    Gameyas,
+    GameyaPayments,
   ],
 )
 class AppDatabase extends _$AppDatabase {
@@ -1027,7 +1068,7 @@ class AppDatabase extends _$AppDatabase {
       _syncBootstrap?.enqueueExistingDataIfNeeded(this);
 
   @override
-  int get schemaVersion => 15;
+  int get schemaVersion => 16;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -1122,6 +1163,11 @@ class AppDatabase extends _$AppDatabase {
         // 024: three nullable columns and one table, no existing row read or
         // written (v15_forgiven_rate_recurring.dart).
         await migrateToForgivenRateRecurring(this, m);
+      }
+      if (from < 16) {
+        // 024: the two gam'eya tables, no existing table touched
+        // (v16_gameya.dart).
+        await migrateToGameya(this, m);
       }
     },
     beforeOpen: (details) async {

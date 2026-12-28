@@ -99,8 +99,8 @@ void main() {
       db.appSettings,
     )..where((t) => t.id.equals('singleton'))).getSingle();
 
-    expect(db.schemaVersion, 15);
-    expect(raw.select('PRAGMA user_version').single.values.single, 15);
+    expect(db.schemaVersion, 16);
+    expect(raw.select('PRAGMA user_version').single.values.single, 16);
     final columns = [
       for (final c in raw.select('PRAGMA table_info("app_settings")'))
         c['name'] as String,

@@ -154,7 +154,7 @@ void main() {
 
   test('the local-only list is the device settings, the device-file and AI '
       'tables, the sync tables, the bank SMS import tables and the '
-      'recurring entries', () {
+      'recurring entries and gameyas', () {
     expect(localOnlyTables, {
       'app_settings',
       'onboarding_status',
@@ -176,6 +176,8 @@ void main() {
       'sms_merchant_category_mappings',
       'sms_import_settings',
       'recurring_entries',
+      'gameyas',
+      'gameya_payments',
     });
     expect(syncedTables(), contains('conflict_resolutions'));
   });

@@ -145,10 +145,10 @@ void main() {
     expect(columnsOf(raw, 'finance_entries'), contains('import_source'));
   }
 
-  test('schemaVersion is 15', () async {
+  test('schemaVersion is 16', () async {
     final db = AppDatabase.forTesting(NativeDatabase.memory());
     addTearDown(db.close);
-    expect(db.schemaVersion, 15);
+    expect(db.schemaVersion, 16);
   });
 
   test(
@@ -164,12 +164,14 @@ void main() {
       final db = await open(raw);
       addTearDown(db.close);
 
-      expect(userVersion(raw), 15);
+      expect(userVersion(raw), 16);
       expectV13Objects(raw);
       final after = snapshot(raw)
         ..remove('finance_entry_audits')
-        // Added by v15 (024), and empty.
-        ..remove('recurring_entries');
+        // Added by v15 and v16 (024), and empty.
+        ..remove('recurring_entries')
+        ..remove('gameyas')
+        ..remove('gameya_payments');
       expect(after.keys.toSet(), before.keys.toSet());
       for (final table in before.keys) {
         expect(after[table], before[table], reason: table);
@@ -221,7 +223,7 @@ void main() {
     final db = await open(raw);
     addTearDown(db.close);
 
-    expect(userVersion(raw), 15);
+    expect(userVersion(raw), 16);
     expectV13Objects(raw);
     final after = snapshot(raw);
     for (final table in before.keys) {
@@ -294,7 +296,7 @@ void main() {
     final second = await open(raw);
     addTearDown(second.close);
 
-    expect(userVersion(raw), 15);
+    expect(userVersion(raw), 16);
     expect(snapshot(raw), afterFirst);
     expect(
       raw.select(
@@ -316,7 +318,7 @@ void main() {
     final db = await open(raw);
     addTearDown(db.close);
 
-    expect(userVersion(raw), 15);
+    expect(userVersion(raw), 16);
     expectV13Objects(raw);
     expect(snapshot(raw), before);
   });
@@ -350,7 +352,7 @@ void main() {
     raw.execute('DROP TABLE pending_sms_imports;');
     final retry = await open(raw);
     addTearDown(retry.close);
-    expect(userVersion(raw), 15);
+    expect(userVersion(raw), 16);
     expectV13Objects(raw);
   });
 

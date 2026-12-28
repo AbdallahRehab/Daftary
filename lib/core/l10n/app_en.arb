@@ -1835,6 +1835,97 @@
   "repeatNever": "Does not repeat",
   "repeatWeekly": "Every week",
   "repeatMonthly": "Every month",
+  "gameyaTitle": "Gam'eya",
+  "gameyaSubtitle": "Installments and when your turn comes",
+  "gameyaDescription": "Track what you pay and when you take the pot. It is not counted in your balances or your spending.",
+  "gameyaAddAction": "Add a gam'eya",
+  "gameyaNameLabel": "Name",
+  "gameyaInstallmentLabel": "Installment",
+  "gameyaMembersLabel": "How many people",
+  "gameyaMembersError": "Enter a number from 2 to {max}.",
+  "@gameyaMembersError": {
+    "placeholders": {
+      "max": {
+        "type": "String"
+      }
+    }
+  },
+  "gameyaTurnLabel": "Your turn in the order",
+  "gameyaTurnError": "Enter a number from 1 to {max}.",
+  "@gameyaTurnError": {
+    "placeholders": {
+      "max": {
+        "type": "String"
+      }
+    }
+  },
+  "gameyaStartLabel": "First payment",
+  "gameyaPotOn": "You take {amount} on {date}",
+  "@gameyaPotOn": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "gameyaProgress": "Paid {paid}, left {left}",
+  "@gameyaProgress": {
+    "placeholders": {
+      "paid": {
+        "type": "String"
+      },
+      "left": {
+        "type": "String"
+      }
+    }
+  },
+  "gameyaDueNow": "Due now: {amount}",
+  "@gameyaDueNow": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "gameyaNextPayment": "Next payment on {date}",
+  "@gameyaNextPayment": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "gameyaFullyPaid": "All installments paid",
+  "gameyaInstallment": "Installment {number}",
+  "@gameyaInstallment": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "gameyaMyTurn": "Your turn to take the pot",
+  "gameyaNotPaidYet": "Not paid yet",
+  "gameyaDeleteAction": "Delete gam'eya",
+  "gameyaDeleteMessage": "Delete {name} and its payments? This can't be undone.",
+  "@gameyaDeleteMessage": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "gameyaNotFound": "This gam'eya was deleted.",
+  "splitTitle": "Split a bill",
+  "splitDescription": "For a bill you paid. Everyone's share is added to what they owe you.",
+  "splitTotalLabel": "Bill total",
+  "splitIncludeMe": "I'm one of them",
+  "splitPeopleTitle": "Split with",
+  "splitPeopleRequired": "Choose at least one person.",
+  "splitNoPeople": "Add people first from the People tab.",
   "homeUpcomingTitle": "Upcoming",
   "homeUpcomingPlaceholder": "Loans with a payback date and savings goals with a target date will appear here.",
   "homeRepaymentsTitle": "Due to be paid back",

@@ -320,6 +320,15 @@ void main() {
       "'monthly', 1, $t, $t)",
     );
     await db.customStatement(
+      'INSERT INTO gameyas (id, name, amount_minor_units, currency_code, '
+      "members, my_turn, repeats, start_date, created_at) VALUES ('g1', "
+      "'Work', 100000, 'EGP', 10, 3, 'monthly', $t, $t)",
+    );
+    await db.customStatement(
+      'INSERT INTO gameya_payments (gameya_id, turn, paid_at) '
+      "VALUES ('g1', 1, $t)",
+    );
+    await db.customStatement(
       'INSERT INTO sync_outbox (op_id, entity_type, entity_id, op_type, '
       'payload_json, depends_on_rank, status, created_at) '
       "VALUES ('op1', 'person', 'p1', 'upsert', '{}', 0, 'pending', $t)",

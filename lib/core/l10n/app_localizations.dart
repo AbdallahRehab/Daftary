@@ -1109,6 +1109,12 @@ abstract class AppLocalizations {
   /// **'Arabic'**
   String get languageArabic;
 
+  /// No description provided for @languageSameAsDevice.
+  ///
+  /// In en, this message translates to:
+  /// **'Same as device'**
+  String get languageSameAsDevice;
+
   /// No description provided for @settingsSaveFailed.
   ///
   /// In en, this message translates to:
@@ -4984,6 +4990,108 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Your data'**
   String get settingsDataSectionTitle;
+
+  /// No description provided for @settingsMoneySectionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Money and reminders'**
+  String get settingsMoneySectionTitle;
+
+  /// No description provided for @settingsLookSectionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Look and language'**
+  String get settingsLookSectionTitle;
+
+  /// No description provided for @settingsAppearanceTile.
+  ///
+  /// In en, this message translates to:
+  /// **'Language, theme and effects'**
+  String get settingsAppearanceTile;
+
+  /// No description provided for @settingsHelpSectionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Help'**
+  String get settingsHelpSectionTitle;
+
+  /// No description provided for @aboutTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'About and privacy'**
+  String get aboutTitle;
+
+  /// No description provided for @aboutEntrySubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'What stays on your phone and what doesn\'t'**
+  String get aboutEntrySubtitle;
+
+  /// No description provided for @aboutTagline.
+  ///
+  /// In en, this message translates to:
+  /// **'Who owes you, who you owe, and where your money goes.'**
+  String get aboutTagline;
+
+  /// No description provided for @aboutPrivacyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your privacy'**
+  String get aboutPrivacyTitle;
+
+  /// No description provided for @aboutPrivacyOnPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'Everything you record is stored on your phone. The app works with no account and no internet.'**
+  String get aboutPrivacyOnPhone;
+
+  /// No description provided for @aboutPrivacyBackup.
+  ///
+  /// In en, this message translates to:
+  /// **'Cloud backup is optional. If you turn it on, your records are uploaded, but not photos, scanned pages, bank message text or your PIN.'**
+  String get aboutPrivacyBackup;
+
+  /// No description provided for @aboutPrivacyBankMessages.
+  ///
+  /// In en, this message translates to:
+  /// **'Bank messages are read on your phone only, and only if you allow it.'**
+  String get aboutPrivacyBankMessages;
+
+  /// No description provided for @aboutPrivacyScans.
+  ///
+  /// In en, this message translates to:
+  /// **'Paper is scanned on your phone. The scanning library sends Google diagnostic data, not your images.'**
+  String get aboutPrivacyScans;
+
+  /// No description provided for @aboutPrivacyAssistant.
+  ///
+  /// In en, this message translates to:
+  /// **'The assistant is optional. If you turn it on, your question and the names and figures it needs go to the provider you chose.'**
+  String get aboutPrivacyAssistant;
+
+  /// No description provided for @aboutPrivacyNoAds.
+  ///
+  /// In en, this message translates to:
+  /// **'No ads, and your data is never sold.'**
+  String get aboutPrivacyNoAds;
+
+  /// No description provided for @aboutPrivacyDeletion.
+  ///
+  /// In en, this message translates to:
+  /// **'You can delete everything, the cloud copy included, from Settings.'**
+  String get aboutPrivacyDeletion;
+
+  /// No description provided for @aboutLicensesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Open source'**
+  String get aboutLicensesTitle;
+
+  /// No description provided for @aboutLicensesTile.
+  ///
+  /// In en, this message translates to:
+  /// **'Licenses'**
+  String get aboutLicensesTile;
 
   /// No description provided for @settingsExportTile.
   ///

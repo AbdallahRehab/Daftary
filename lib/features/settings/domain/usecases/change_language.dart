@@ -3,7 +3,8 @@ import 'package:injectable/injectable.dart';
 import '../entities/app_language.dart';
 import '../repositories/settings_repository.dart';
 
-/// Persists [language] as the user's explicit choice, owning the FR-008
+/// Persists [language] as the user's explicit choice (`null` = same as the
+/// device), owning the FR-008
 /// retry policy (research.md Decision 7): the Clarifications answer is
 /// "retry the save silently in the background and surface a non-blocking
 /// notice only if it keeps failing" — a single immediate, synchronous
@@ -19,7 +20,7 @@ class ChangeLanguage {
   /// Returns whether persistence ultimately succeeded (after the retry, if
   /// the first attempt failed), so the caller can decide whether to
   /// surface a notice.
-  Future<bool> call(AppLanguage language) async {
+  Future<bool> call(AppLanguage? language) async {
     final firstAttempt = await _repository.setLanguagePreference(language);
     if (firstAttempt.isRight()) {
       return true;

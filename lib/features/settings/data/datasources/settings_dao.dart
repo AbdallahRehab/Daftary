@@ -1,7 +1,6 @@
 import 'package:injectable/injectable.dart';
 
 import '../../../../core/database/app_database.dart';
-import '../../domain/entities/app_language.dart';
 
 /// Direct `drift` access to the single-row `AppSettings` table
 /// (data-model.md: the row id is always the fixed constant `'singleton'`).
@@ -12,6 +11,10 @@ class SettingsDao {
   final AppDatabase _db;
 
   static const _singletonId = 'singleton';
+
+  /// The stored `languageCode` of someone who never chose a language: the
+  /// app follows the device (024).
+  static const deviceLanguage = 'system';
 
   Future<AppSetting?> getPreference() => (_db.select(
     _db.appSettings,
@@ -37,9 +40,7 @@ class SettingsDao {
           AppSettingsCompanion.insert(
             id: _singletonId,
             languageCode:
-                languageCode ??
-                existing?.languageCode ??
-                AppLanguage.english.code,
+                languageCode ?? existing?.languageCode ?? deviceLanguage,
             themeMode: Value(themeMode ?? existing?.themeMode),
             glassEnabled: Value(glassEnabled ?? existing?.glassEnabled),
             glassTransparency: Value(

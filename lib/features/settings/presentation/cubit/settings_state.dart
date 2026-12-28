@@ -8,6 +8,7 @@ import '../../domain/entities/glass_appearance.dart';
 class SettingsState extends Equatable {
   const SettingsState({
     this.language = AppLanguage.english,
+    this.followsDeviceLanguage = false,
     this.isPersistFailing = false,
     this.themeMode = AppThemeMode.system,
     this.isThemeModePersistFailing = false,
@@ -15,7 +16,12 @@ class SettingsState extends Equatable {
     this.isGlassPersistFailing = false,
   });
 
+  /// The language the app is shown in.
   final AppLanguage language;
+
+  /// `true` while no language is chosen, so [language] was taken from the
+  /// device (024). It is read again at every launch.
+  final bool followsDeviceLanguage;
 
   /// `true` only once the FR-008 retry-once policy has also failed on the
   /// second attempt — surfaced as a small non-blocking notice, never
@@ -40,6 +46,7 @@ class SettingsState extends Equatable {
 
   SettingsState copyWith({
     AppLanguage? language,
+    bool? followsDeviceLanguage,
     bool? isPersistFailing,
     AppThemeMode? themeMode,
     bool? isThemeModePersistFailing,
@@ -48,6 +55,8 @@ class SettingsState extends Equatable {
   }) {
     return SettingsState(
       language: language ?? this.language,
+      followsDeviceLanguage:
+          followsDeviceLanguage ?? this.followsDeviceLanguage,
       isPersistFailing: isPersistFailing ?? this.isPersistFailing,
       themeMode: themeMode ?? this.themeMode,
       isThemeModePersistFailing:
@@ -61,6 +70,7 @@ class SettingsState extends Equatable {
   @override
   List<Object?> get props => [
     language,
+    followsDeviceLanguage,
     isPersistFailing,
     themeMode,
     isThemeModePersistFailing,

@@ -54,6 +54,8 @@ void main() {
         ),
       );
       await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('settings_appearance_entry')));
+      await tester.pumpAndSettle();
       await tester.tap(find.byKey(const Key('settings_liquid_glass_switch')));
       await tester.pumpAndSettle();
 

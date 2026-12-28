@@ -56,6 +56,8 @@ void main() {
       await bootApp(tester);
       await tester.tap(settingsTabFinder(en.settingsTitle));
       await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('settings_appearance_entry')));
+      await tester.pumpAndSettle();
       await tester.tap(find.text(en.languageEnglish));
       await tester.pumpAndSettle();
 
@@ -65,9 +67,11 @@ void main() {
 
       // Live switch (FR-004): no restart, the Settings tab itself is
       // already re-rendered in Arabic/RTL.
-      expect(appBarTitleFinder(ar.settingsTitle), findsOneWidget);
+      expect(appBarTitleFinder(ar.settingsLookSectionTitle), findsOneWidget);
       expect(
-        Directionality.of(tester.element(appBarTitleFinder(ar.settingsTitle))),
+        Directionality.of(
+          tester.element(appBarTitleFinder(ar.settingsLookSectionTitle)),
+        ),
         TextDirection.rtl,
       );
 
@@ -84,12 +88,16 @@ void main() {
       // --- Switch back to English ---
       await tester.tap(settingsTabFinder(ar.settingsTitle));
       await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('settings_appearance_entry')));
+      await tester.pumpAndSettle();
       await tester.tap(find.text(ar.languageEnglish));
       await tester.pumpAndSettle();
 
-      expect(appBarTitleFinder(en.settingsTitle), findsOneWidget);
+      expect(appBarTitleFinder(en.settingsLookSectionTitle), findsOneWidget);
       expect(
-        Directionality.of(tester.element(appBarTitleFinder(en.settingsTitle))),
+        Directionality.of(
+          tester.element(appBarTitleFinder(en.settingsLookSectionTitle)),
+        ),
         TextDirection.ltr,
       );
 
@@ -115,6 +123,8 @@ void main() {
 
       await bootApp(tester);
       await tester.tap(settingsTabFinder(en.settingsTitle));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('settings_appearance_entry')));
       await tester.pumpAndSettle();
       await tester.tap(find.text(en.languageArabic));
       await tester.pumpAndSettle();

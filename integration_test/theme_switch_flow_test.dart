@@ -51,6 +51,8 @@ void main() {
       await bootApp(tester);
       await tester.tap(settingsTabFinder(en.settingsTitle));
       await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('settings_appearance_entry')));
+      await tester.pumpAndSettle();
 
       // Baseline: Light theme (whatever the resolved starting mode is,
       // this app instance is fresh so it hasn't been touched yet).
@@ -106,6 +108,8 @@ void main() {
       await bootApp(tester);
       await tester.tap(settingsTabFinder(en.settingsTitle));
       await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('settings_appearance_entry')));
+      await tester.pumpAndSettle();
 
       await tester.tap(find.text(en.themeDark));
       await tester.pumpAndSettle();
@@ -117,6 +121,8 @@ void main() {
       expect(currentBrightness(tester), Brightness.dark);
 
       await tester.tap(settingsTabFinder(en.settingsTitle));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('settings_appearance_entry')));
       await tester.pumpAndSettle();
       await tester.tap(find.text(en.themeLight));
       await tester.pumpAndSettle();
@@ -139,6 +145,8 @@ void main() {
       tester.platformDispatcher.platformBrightnessTestValue = Brightness.light;
       await bootApp(tester);
       await tester.tap(settingsTabFinder(en.settingsTitle));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('settings_appearance_entry')));
       await tester.pumpAndSettle();
 
       await tester.tap(find.text(en.themeSystemDefault));

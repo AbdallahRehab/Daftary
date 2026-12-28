@@ -4,6 +4,7 @@ import 'package:daftary/features/settings/domain/entities/app_language.dart';
 import 'package:daftary/features/settings/domain/entities/app_theme_mode.dart';
 import 'package:daftary/features/settings/presentation/cubit/settings_cubit.dart';
 import 'package:daftary/features/settings/presentation/cubit/settings_state.dart';
+import 'package:daftary/features/settings/presentation/pages/appearance_settings_page.dart';
 import 'package:daftary/features/settings/presentation/pages/settings_page.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -28,13 +29,13 @@ void main() {
     when(() => cubit.changeThemeMode(any())).thenAnswer((_) async {});
   });
 
-  Widget wrap() {
+  Widget wrap([Widget page = const SettingsPage()]) {
     return MaterialApp(
       localizationsDelegates: AppLocalizations.localizationsDelegates,
       supportedLocales: AppLocalizations.supportedLocales,
       home: BlocProvider<SettingsCubit>.value(
         value: cubit,
-        child: const SettingsPage(),
+        child: page,
       ),
     );
   }
@@ -45,7 +46,7 @@ void main() {
       when(
         () => cubit.state,
       ).thenReturn(const SettingsState(language: AppLanguage.english));
-      await tester.pumpWidget(wrap());
+      await tester.pumpWidget(wrap(const AppearanceSettingsPage()));
       await tester.pumpAndSettle();
 
       await tester.tap(find.text('Arabic'));
@@ -61,7 +62,7 @@ void main() {
       when(
         () => cubit.state,
       ).thenReturn(const SettingsState(language: AppLanguage.arabic));
-      await tester.pumpWidget(wrap());
+      await tester.pumpWidget(wrap(const AppearanceSettingsPage()));
       await tester.pumpAndSettle();
 
       await tester.tap(find.text('English'));
@@ -77,7 +78,7 @@ void main() {
       when(
         () => cubit.state,
       ).thenReturn(const SettingsState(themeMode: AppThemeMode.light));
-      await tester.pumpWidget(wrap());
+      await tester.pumpWidget(wrap(const AppearanceSettingsPage()));
       await tester.pumpAndSettle();
 
       await tester.tap(find.text('Dark'));
@@ -93,7 +94,7 @@ void main() {
       when(
         () => cubit.state,
       ).thenReturn(const SettingsState(themeMode: AppThemeMode.dark));
-      await tester.pumpWidget(wrap());
+      await tester.pumpWidget(wrap(const AppearanceSettingsPage()));
       await tester.pumpAndSettle();
 
       await tester.tap(find.text('Light'));
@@ -108,13 +109,51 @@ void main() {
     when(
       () => cubit.state,
     ).thenReturn(const SettingsState(themeMode: AppThemeMode.dark));
-    await tester.pumpWidget(wrap());
+    await tester.pumpWidget(wrap(const AppearanceSettingsPage()));
     await tester.pumpAndSettle();
 
     await tester.tap(find.text('System default'));
     await tester.pumpAndSettle();
 
     verify(() => cubit.changeThemeMode(AppThemeMode.system)).called(1);
+  });
+
+  testWidgets('"Same as device" clears the chosen language', (tester) async {
+    when(
+      () => cubit.state,
+    ).thenReturn(const SettingsState(language: AppLanguage.arabic));
+    await tester.pumpWidget(wrap(const AppearanceSettingsPage()));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('Same as device'));
+    await tester.pumpAndSettle();
+
+    verify(() => cubit.changeLanguage(null)).called(1);
+  });
+
+  testWidgets('groups the settings, safety of the records first', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(800, 3000);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    await tester.pumpWidget(wrap());
+    await tester.pumpAndSettle();
+
+    final tops = [
+      for (final title in [
+        'Your data',
+        'Security',
+        'Money and reminders',
+        'Look and language',
+        'Help',
+        'Danger zone',
+      ])
+        tester.getTopLeft(find.text(title)).dy,
+    ];
+    expect(tops, orderedEquals([...tops]..sort()));
+    // The language, theme and glass pickers are on their own screen.
+    expect(find.text('Dark'), findsNothing);
   });
 
   testWidgets('shows the Currency entry (018) with its subtitle', (
@@ -188,24 +227,18 @@ void main() {
 
     setUp(() => when(() => cubit.state).thenReturn(const SettingsState()));
 
-    testWidgets('shows both sections below the existing ones', (tester) async {
+    testWidgets('shows both sections', (tester) async {
       await tester.pumpWidget(wrapWithRouter());
       await tester.pumpAndSettle();
 
-      await tester.scrollUntilVisible(find.text('Delete my data'), 100);
       expect(find.text('Your data'), findsOneWidget);
       expect(find.text('Export my data'), findsOneWidget);
+      await tester.scrollUntilVisible(find.text('Delete my data'), 100);
       expect(find.text('Danger zone'), findsOneWidget);
       expect(
         find.text('Permanently erase everything stored in Daftary'),
         findsOneWidget,
       );
-      // Additive: the existing sections are still there, above — scrolled
-      // back to, since the page is now taller than the test window.
-      await tester.scrollUntilVisible(find.text('Dark'), -100);
-      expect(find.text('Dark'), findsOneWidget);
-      await tester.scrollUntilVisible(find.text('Your data'), 100);
-      expect(tester.getTopLeft(find.text('Your data')).dy, greaterThan(0));
     });
 
     testWidgets('"Export my data" opens /settings/export', (tester) async {

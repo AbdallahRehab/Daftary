@@ -54,6 +54,8 @@ import '../../features/people/presentation/pages/archived_people_page.dart';
 import '../../features/people/presentation/pages/people_list_page.dart';
 import '../../features/people/presentation/pages/person_edit_page.dart';
 import '../../features/people/presentation/pages/person_form_page.dart';
+import '../../features/settings/presentation/pages/about_page.dart';
+import '../../features/settings/presentation/pages/appearance_settings_page.dart';
 import '../../features/settings/presentation/pages/settings_page.dart';
 import '../../features/sms_import/presentation/pages/bank_messages_page.dart';
 import '../../features/sms_import/presentation/pages/bank_messages_settings_page.dart';
@@ -346,8 +348,9 @@ final GoRouter appRouter = GoRouter(
             ),
             // Savings goals (011). Static `/savings/...` paths (`new`,
             // `archived`) MUST be declared above `/savings/:goalId` so a
-            // literal segment is never captured as a goal id. `/savings/:goalId` is also 017's
-            // notification deep-link target (`savingsGoalPath`).
+            // literal segment is never captured as a goal id.
+            // `/savings/:goalId` is also 017's notification deep-link target
+            // (`savingsGoalPath`).
             GoRoute(
               path: SavingsRoutes.overview,
               builder: (context, state) => const SavingsOverviewPage(),
@@ -456,6 +459,14 @@ final GoRouter appRouter = GoRouter(
             GoRoute(
               path: '/settings',
               builder: (context, state) => const SettingsPage(),
+            ),
+            GoRoute(
+              path: AppearanceSettingsPage.location,
+              builder: (context, state) => const AppearanceSettingsPage(),
+            ),
+            GoRoute(
+              path: AboutPage.location,
+              builder: (context, state) => const AboutPage(),
             ),
             // Notification settings (017) live under Settings, alongside
             // Language/Theme (spec.md Assumptions "Navigation placement").

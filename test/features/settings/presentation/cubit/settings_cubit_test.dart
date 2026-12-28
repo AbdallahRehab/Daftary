@@ -41,7 +41,7 @@ void main() {
     ).thenAnswer((_) async => const Right(null));
     when(
       () => settingsRepository.getLanguagePreference(),
-    ).thenAnswer((_) async => const Right(null));
+    ).thenAnswer((_) async => const Right(AppLanguage.english));
     when(
       () => settingsRepository.getGlassAppearancePreference(),
     ).thenAnswer((_) async => const Right(null));
@@ -151,6 +151,29 @@ void main() {
     );
   });
 
+  blocTest<SettingsCubit, SettingsState>(
+    '"same as device" shows the device language and forgets the choice',
+    build: buildCubit,
+    setUp: () {
+      when(
+        () => deviceLocaleProvider.currentLocale(),
+      ).thenReturn(const Locale('ar'));
+      when(
+        () => settingsRepository.setLanguagePreference(any()),
+      ).thenAnswer((_) async => const Right(unit));
+    },
+    act: (cubit) => cubit.changeLanguage(null),
+    expect: () => [
+      const SettingsState(
+        language: AppLanguage.arabic,
+        followsDeviceLanguage: true,
+      ),
+    ],
+    verify: (_) => verify(
+      () => settingsRepository.setLanguagePreference(null),
+    ).called(1),
+  );
+
   group('initialize', () {
     blocTest<SettingsCubit, SettingsState>(
       'resolves to the persisted preference when one exists',
@@ -176,7 +199,12 @@ void main() {
         ).thenReturn(const Locale('ar'));
       },
       act: (cubit) => cubit.initialize(),
-      expect: () => [const SettingsState(language: AppLanguage.arabic)],
+      expect: () => [
+        const SettingsState(
+          language: AppLanguage.arabic,
+          followsDeviceLanguage: true,
+        ),
+      ],
     );
 
     blocTest<SettingsCubit, SettingsState>(
@@ -192,7 +220,7 @@ void main() {
         ).thenReturn(const Locale('fr'));
       },
       act: (cubit) => cubit.initialize(),
-      expect: () => [const SettingsState(language: AppLanguage.english)],
+      expect: () => [const SettingsState(followsDeviceLanguage: true)],
     );
 
     blocTest<SettingsCubit, SettingsState>(

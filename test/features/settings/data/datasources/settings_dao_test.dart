@@ -49,12 +49,12 @@ void main() {
     expect(row.languageCode, AppLanguage.arabic.code);
   });
 
-  test('a theme-only upsertPreference on a brand-new row defaults languageCode '
-      'to English', () async {
+  test('a theme-only upsertPreference on a brand-new row leaves the language '
+      'to the device', () async {
     await dao.upsertPreference(themeMode: 'dark', updatedAt: 1);
 
     final row = await dao.getPreference();
-    expect(row!.languageCode, AppLanguage.english.code);
+    expect(row!.languageCode, SettingsDao.deviceLanguage);
     expect(row.themeMode, 'dark');
   });
 
@@ -101,7 +101,7 @@ void main() {
   });
 
   test('a glass-only upsertPreference on a brand-new row defaults '
-      'languageCode to English', () async {
+      'languageCode to the device', () async {
     await dao.upsertPreference(
       glassEnabled: true,
       glassTransparency: 'medium',
@@ -110,7 +110,7 @@ void main() {
     );
 
     final row = await dao.getPreference();
-    expect(row!.languageCode, AppLanguage.english.code);
+    expect(row!.languageCode, SettingsDao.deviceLanguage);
     expect(row.themeMode, null);
     expect(row.glassEnabled, isTrue);
     expect(row.glassTransparency, 'medium');

@@ -583,6 +583,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get languageArabic => 'العربية';
 
   @override
+  String get languageSameAsDevice => 'زي الموبايل';
+
+  @override
   String get settingsSaveFailed =>
       'تعذّر حفظ اختيار اللغة. هو مفعّل الآن لكنه قد يعود كما كان عند فتح التطبيق مرة أخرى — جرّب اختياره من جديد.';
 
@@ -2783,6 +2786,64 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get settingsDataSectionTitle => 'بياناتك';
+
+  @override
+  String get settingsMoneySectionTitle => 'الفلوس والتذكيرات';
+
+  @override
+  String get settingsLookSectionTitle => 'الشكل واللغة';
+
+  @override
+  String get settingsAppearanceTile => 'اللغة والمظهر والتأثيرات';
+
+  @override
+  String get settingsHelpSectionTitle => 'مساعدة';
+
+  @override
+  String get aboutTitle => 'عن دفتري والخصوصية';
+
+  @override
+  String get aboutEntrySubtitle =>
+      'إيه اللي بيفضل على موبايلك وإيه اللي بيطلع منه';
+
+  @override
+  String get aboutTagline => 'مين ليك عنده، ومين له عندك، وفلوسك بتروح فين.';
+
+  @override
+  String get aboutPrivacyTitle => 'خصوصيتك';
+
+  @override
+  String get aboutPrivacyOnPhone =>
+      'كل اللي بتسجله بيتحفظ على موبايلك، والتطبيق شغال من غير حساب ومن غير إنترنت.';
+
+  @override
+  String get aboutPrivacyBackup =>
+      'النسخ الاحتياطي اختياري. لو شغّلته، سجلاتك بتترفع، لكن مش الصور ولا الورق الممسوح ولا نص رسايل البنك ولا رقم القفل.';
+
+  @override
+  String get aboutPrivacyBankMessages =>
+      'رسايل البنك بتتقري على موبايلك بس، ولو إنت سمحت.';
+
+  @override
+  String get aboutPrivacyScans =>
+      'مسح الورق بيحصل على موبايلك. مكتبة المسح بتبعت لجوجل بيانات تشخيص، مش صورك.';
+
+  @override
+  String get aboutPrivacyAssistant =>
+      'المساعد اختياري. لو شغّلته، سؤالك والأسماء والأرقام اللي محتاجها بتروح للشركة اللي اخترتها.';
+
+  @override
+  String get aboutPrivacyNoAds => 'مفيش إعلانات، ومبنبيعش بياناتك.';
+
+  @override
+  String get aboutPrivacyDeletion =>
+      'تقدر تمسح كل حاجة، ومعاها نسخة السحابة، من الإعدادات.';
+
+  @override
+  String get aboutLicensesTitle => 'برمجيات مفتوحة المصدر';
+
+  @override
+  String get aboutLicensesTile => 'التراخيص';
 
   @override
   String get settingsExportTile => 'تصدير بياناتي';

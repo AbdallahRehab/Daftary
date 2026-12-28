@@ -9,7 +9,7 @@ import 'package:daftary/features/settings/domain/entities/glass_appearance.dart'
 import 'package:daftary/features/settings/domain/entities/glass_level.dart';
 import 'package:daftary/features/settings/presentation/cubit/settings_cubit.dart';
 import 'package:daftary/features/settings/presentation/cubit/settings_state.dart';
-import 'package:daftary/features/settings/presentation/pages/settings_page.dart';
+import 'package:daftary/features/settings/presentation/pages/appearance_settings_page.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -73,7 +73,7 @@ void main() {
         ),
         home: BlocProvider<SettingsCubit>.value(
           value: cubit,
-          child: const SettingsPage(),
+          child: const AppearanceSettingsPage(),
         ),
       ),
     );
@@ -173,14 +173,10 @@ void main() {
       final systemY = tester.getTopLeft(find.text('System default')).dy;
       final appearanceY = tester.getTopLeft(find.text('Appearance')).dy;
       final switchY = tester.getTopLeft(find.byKey(_switchKey)).dy;
-      final currencyY = tester
-          .getTopLeft(find.byKey(const Key('settings_currency_entry')))
-          .dy;
 
       expect(themeY, lessThan(systemY));
       expect(systemY, lessThan(appearanceY));
       expect(appearanceY, lessThan(switchY));
-      expect(switchY, lessThan(currencyY));
       expect(find.text('Liquid Glass'), findsOneWidget);
       expect(
         find.text('Frosted glass effect on bars and buttons'),

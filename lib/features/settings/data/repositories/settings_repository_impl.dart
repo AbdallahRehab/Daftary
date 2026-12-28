@@ -1,6 +1,7 @@
 import 'package:fpdart/fpdart.dart';
 import 'package:injectable/injectable.dart';
 
+import '../../../../core/device/glass_default.dart';
 import '../../../../core/error/failure.dart';
 import '../../domain/entities/app_language.dart';
 import '../../domain/entities/app_theme_mode.dart';
@@ -30,11 +31,11 @@ class SettingsRepositoryImpl implements SettingsRepository {
 
   @override
   Future<Either<Failure, Unit>> setLanguagePreference(
-    AppLanguage language,
+    AppLanguage? language,
   ) async {
     try {
       await _dao.upsertPreference(
-        languageCode: language.code,
+        languageCode: language?.code ?? SettingsDao.deviceLanguage,
         updatedAt: DateTime.now().millisecondsSinceEpoch,
       );
       return const Right(unit);
@@ -43,8 +44,8 @@ class SettingsRepositoryImpl implements SettingsRepository {
     }
   }
 
-  /// An unrecognized `languageCode` (only possible via external DB
-  /// tampering, never a normal app write — data-model.md Validation rules)
+  /// [SettingsDao.deviceLanguage], and any unrecognized `languageCode` (only
+  /// possible via external DB tampering — data-model.md Validation rules),
   /// is treated as "no valid preference" rather than thrown.
   AppLanguage? _parse(String languageCode) {
     for (final language in AppLanguage.values) {
@@ -109,7 +110,7 @@ class SettingsRepositoryImpl implements SettingsRepository {
       const defaults = GlassAppearance.defaults;
       return Right(
         GlassAppearance(
-          enabled: row.glassEnabled ?? defaults.enabled,
+          enabled: row.glassEnabled ?? glassOnByDefault,
           transparency:
               _parseGlassLevel(row.glassTransparency) ?? defaults.transparency,
           intensity: _parseGlassLevel(row.glassIntensity) ?? defaults.intensity,

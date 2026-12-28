@@ -592,6 +592,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get languageArabic => 'Arabic';
 
   @override
+  String get languageSameAsDevice => 'Same as device';
+
+  @override
   String get settingsSaveFailed =>
       'Couldn\'t save your language choice. It\'s on for now but may reset when you reopen the app — try choosing it again.';
 
@@ -2800,6 +2803,64 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settingsDataSectionTitle => 'Your data';
+
+  @override
+  String get settingsMoneySectionTitle => 'Money and reminders';
+
+  @override
+  String get settingsLookSectionTitle => 'Look and language';
+
+  @override
+  String get settingsAppearanceTile => 'Language, theme and effects';
+
+  @override
+  String get settingsHelpSectionTitle => 'Help';
+
+  @override
+  String get aboutTitle => 'About and privacy';
+
+  @override
+  String get aboutEntrySubtitle => 'What stays on your phone and what doesn\'t';
+
+  @override
+  String get aboutTagline =>
+      'Who owes you, who you owe, and where your money goes.';
+
+  @override
+  String get aboutPrivacyTitle => 'Your privacy';
+
+  @override
+  String get aboutPrivacyOnPhone =>
+      'Everything you record is stored on your phone. The app works with no account and no internet.';
+
+  @override
+  String get aboutPrivacyBackup =>
+      'Cloud backup is optional. If you turn it on, your records are uploaded, but not photos, scanned pages, bank message text or your PIN.';
+
+  @override
+  String get aboutPrivacyBankMessages =>
+      'Bank messages are read on your phone only, and only if you allow it.';
+
+  @override
+  String get aboutPrivacyScans =>
+      'Paper is scanned on your phone. The scanning library sends Google diagnostic data, not your images.';
+
+  @override
+  String get aboutPrivacyAssistant =>
+      'The assistant is optional. If you turn it on, your question and the names and figures it needs go to the provider you chose.';
+
+  @override
+  String get aboutPrivacyNoAds => 'No ads, and your data is never sold.';
+
+  @override
+  String get aboutPrivacyDeletion =>
+      'You can delete everything, the cloud copy included, from Settings.';
+
+  @override
+  String get aboutLicensesTitle => 'Open source';
+
+  @override
+  String get aboutLicensesTile => 'Licenses';
 
   @override
   String get settingsExportTile => 'Export my data';

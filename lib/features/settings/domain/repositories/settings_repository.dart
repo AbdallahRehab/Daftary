@@ -19,7 +19,7 @@ abstract class SettingsRepository {
   /// (`ChangeLanguage`) owns the FR-008 retry-once-then-flag-non-blocking-
   /// failure policy — this method itself simply reports success/failure
   /// of a single write attempt.
-  Future<Either<Failure, Unit>> setLanguagePreference(AppLanguage language);
+  Future<Either<Failure, Unit>> setLanguagePreference(AppLanguage? language);
 
   /// The persisted theme mode choice, or `null` if the user has never
   /// explicitly chosen one yet (data-model.md Validation rules — no row, a

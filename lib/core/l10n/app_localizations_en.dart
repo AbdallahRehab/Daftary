@@ -392,6 +392,17 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get editTypeConfirmTitle => 'Change the type?';
+
+  @override
+  String get editTypeConfirmToIncome =>
+      'This expense will be counted as income, so your totals for its month will change.';
+
+  @override
+  String get editTypeConfirmToExpense =>
+      'This income will be counted as an expense, so your totals for its month will change.';
+
+  @override
   String get transactionDuplicateTitle => 'Possible duplicate';
 
   @override

@@ -384,6 +384,17 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
+  String get editTypeConfirmTitle => 'تغيّر النوع؟';
+
+  @override
+  String get editTypeConfirmToIncome =>
+      'المصروف ده هيتحسب دخل، فإجماليات الشهر بتاعه هتتغير.';
+
+  @override
+  String get editTypeConfirmToExpense =>
+      'الدخل ده هيتحسب مصروف، فإجماليات الشهر بتاعه هتتغير.';
+
+  @override
   String get transactionDuplicateTitle => 'ممكن يكون مكرر';
 
   @override

@@ -170,6 +170,9 @@
       }
     }
   },
+  "editTypeConfirmTitle": "Change the type?",
+  "editTypeConfirmToIncome": "This expense will be counted as income, so your totals for its month will change.",
+  "editTypeConfirmToExpense": "This income will be counted as an expense, so your totals for its month will change.",
   "transactionDuplicateTitle": "Possible duplicate",
   "@transactionDuplicateTitle": {
     "description": "Title of the confirmation shown when a new transaction matches an existing one (same person, amount, currency, direction and date)."

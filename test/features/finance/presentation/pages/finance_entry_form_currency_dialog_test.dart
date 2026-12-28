@@ -121,6 +121,37 @@ void main() {
         await tester.pumpAndSettle();
       }
 
+      testWidgets('editing: switching to income asks first (022 Q4)', (
+        tester,
+      ) async {
+        final l10n = await pump(tester);
+
+        await tester.tap(find.text(l10n.financeTypeIncome));
+        await tester.pumpAndSettle();
+        expect(find.text(l10n.editTypeConfirmTitle), findsOneWidget);
+        expect(find.text(l10n.editTypeConfirmToIncome), findsOneWidget);
+        expect(cubit.state.type, FinanceEntryType.expense);
+
+        await tester.tap(find.text(l10n.commonCancel));
+        await tester.pumpAndSettle();
+        expect(cubit.state.type, FinanceEntryType.expense);
+
+        await tester.tap(find.text(l10n.financeTypeIncome));
+        await tester.pumpAndSettle();
+        await tester.tap(find.text(l10n.commonConfirm));
+        await tester.pumpAndSettle();
+        expect(cubit.state.type, FinanceEntryType.income);
+      });
+
+      testWidgets('a new entry switches type without asking', (tester) async {
+        final l10n = await pump(tester, edit: false);
+
+        await tester.tap(find.text(l10n.financeTypeIncome));
+        await tester.pumpAndSettle();
+        expect(find.text(l10n.editTypeConfirmTitle), findsNothing);
+        expect(cubit.state.type, FinanceEntryType.income);
+      });
+
       testWidgets('editing: asks first, buttons are accessible, cancel '
           'keeps the original currency', (tester) async {
         final l10n = await pump(tester);

@@ -767,6 +767,24 @@ abstract class AppLocalizations {
   /// **'The amount will be recorded as {amount} {to} with no conversion from {from}. Are you sure?'**
   String editCurrencyConfirmMessage(String amount, String from, String to);
 
+  /// No description provided for @editTypeConfirmTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Change the type?'**
+  String get editTypeConfirmTitle;
+
+  /// No description provided for @editTypeConfirmToIncome.
+  ///
+  /// In en, this message translates to:
+  /// **'This expense will be counted as income, so your totals for its month will change.'**
+  String get editTypeConfirmToIncome;
+
+  /// No description provided for @editTypeConfirmToExpense.
+  ///
+  /// In en, this message translates to:
+  /// **'This income will be counted as an expense, so your totals for its month will change.'**
+  String get editTypeConfirmToExpense;
+
   /// Title of the confirmation shown when a new transaction matches an existing one (same person, amount, currency, direction and date).
   ///
   /// In en, this message translates to:

@@ -132,6 +132,9 @@
       }
     }
   },
+  "editTypeConfirmTitle": "تغيّر النوع؟",
+  "editTypeConfirmToIncome": "المصروف ده هيتحسب دخل، فإجماليات الشهر بتاعه هتتغير.",
+  "editTypeConfirmToExpense": "الدخل ده هيتحسب مصروف، فإجماليات الشهر بتاعه هتتغير.",
   "transactionDuplicateTitle": "ممكن يكون مكرر",
   "@transactionDuplicateTitle": {
     "description": "Title of the confirmation shown when a new transaction matches an existing one (same person, amount, currency, direction and date)."

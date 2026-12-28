@@ -161,6 +161,32 @@ class _FinanceEntryFormViewState extends State<_FinanceEntryFormView> {
     }
   }
 
+  /// 022 Q4: turning a saved expense into income (or back) moves the net by
+  /// twice the amount, so an edit asks first. The entry's change history
+  /// records it either way.
+  Future<void> _changeType(
+    BuildContext context,
+    FinanceEntryFormState state,
+    FinanceEntryType type,
+  ) async {
+    final cubit = context.read<FinanceEntryFormCubit>();
+    if (state.isEditMode && type != state.type) {
+      final l10n = AppLocalizations.of(context)!;
+      final toIncome = type == FinanceEntryType.income;
+      final confirmed = await showAppConfirmDialog(
+        context,
+        title: l10n.editTypeConfirmTitle,
+        message: toIncome
+            ? l10n.editTypeConfirmToIncome
+            : l10n.editTypeConfirmToExpense,
+        confirmLabel: l10n.commonConfirm,
+        cancelLabel: l10n.commonCancel,
+      );
+      if (!confirmed || cubit.isClosed) return;
+    }
+    await cubit.typeChanged(type);
+  }
+
   Widget _buildForm(BuildContext context, AppLocalizations l10n) {
     return BlocConsumer<FinanceEntryFormCubit, FinanceEntryFormState>(
       listenWhen: (previous, current) =>
@@ -205,7 +231,7 @@ class _FinanceEntryFormViewState extends State<_FinanceEntryFormView> {
                 ],
                 selected: {state.type},
                 onSelectionChanged: (selection) =>
-                    unawaited(cubit.typeChanged(selection.first)),
+                    unawaited(_changeType(context, state, selection.first)),
               ),
               const SizedBox(height: AppSpacing.md),
               AppTextField(

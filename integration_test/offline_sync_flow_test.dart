@@ -80,6 +80,8 @@ void main() {
 
   /// Wires the real app (real DI) onto [dbFile], with the fake connectivity
   /// and the controllable remote swapped in before anything resolves them.
+  SyncLocalStore store() => getIt<SyncLocalStore>();
+
   Future<void> bootApp({required bool online}) async {
     await configureDependencies();
     getIt
@@ -101,6 +103,8 @@ void main() {
 
     await getIt<OnboardingRepository>().completeOnboarding();
     await getIt<AppStartupCubit>().start();
+    // The user turned backup on in the first-run question.
+    await store().writeState((s) => s.copyWith(noticeShown: true));
     // What `main()` does once startup is ready.
     await getIt<SyncScheduler>().start();
   }
@@ -115,7 +119,6 @@ void main() {
   }
 
   SyncScheduler scheduler() => getIt<SyncScheduler>();
-  SyncLocalStore store() => getIt<SyncLocalStore>();
   PeopleRepository people() => getIt<PeopleRepository>();
   TransactionsRepository transactions() => getIt<TransactionsRepository>();
   SupabaseClient cloud() => getIt<SupabaseInitializer>().client;

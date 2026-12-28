@@ -1,20 +1,20 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:injectable/injectable.dart';
 
-import '../../domain/usecases/acknowledge_sync_notice.dart';
+import '../../domain/usecases/set_sync_enabled.dart';
 import '../../domain/usecases/watch_sync_status.dart';
 import 'sync_notice_state.dart';
 
-/// 021 US6: the one-time notice that explains cloud backup. It is due only
-/// when cloud sync is available in this build and the notice was never
-/// acknowledged.
+/// 021 US6: the one-time question that offers cloud backup. It is due only
+/// when cloud sync is available in this build and was never answered; until
+/// then nothing is uploaded.
 @injectable
 class SyncNoticeCubit extends Cubit<SyncNoticeState> {
-  SyncNoticeCubit(this._watchStatus, this._acknowledge)
+  SyncNoticeCubit(this._watchStatus, this._setEnabled)
     : super(const SyncNoticeState());
 
   final WatchSyncStatus _watchStatus;
-  final AcknowledgeSyncNotice _acknowledge;
+  final SetSyncEnabled _setEnabled;
 
   /// Reads the status once and decides.
   Future<void> check() async {
@@ -37,17 +37,20 @@ class SyncNoticeCubit extends Cubit<SyncNoticeState> {
     }
   }
 
-  /// The notice was dismissed (by its button or by closing the sheet).
-  /// Only the first call counts.
-  Future<void> acknowledge() async {
-    if (state.visibility != SyncNoticeVisibility.show) return;
+  /// Stores the user's answer. Closing the sheet without choosing counts as
+  /// `false`: silence is never consent. Only the first call counts. Returns
+  /// whether the answer was saved; if not, the question is asked again on
+  /// the next launch and sync stays off meanwhile.
+  Future<bool> answer({required bool enableBackup}) async {
+    if (state.visibility != SyncNoticeVisibility.show) return false;
     emit(
       state.copyWith(
         visibility: SyncNoticeVisibility.hidden,
-        isAcknowledging: true,
+        isSaving: true,
       ),
     );
-    await _acknowledge();
-    if (!isClosed) emit(state.copyWith(isAcknowledging: false));
+    final result = await _setEnabled(enableBackup);
+    if (!isClosed) emit(state.copyWith(isSaving: false));
+    return result.isRight();
   }
 }

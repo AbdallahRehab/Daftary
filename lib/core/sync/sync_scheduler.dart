@@ -164,8 +164,11 @@ class SyncScheduler {
 
   /// Applies the sync switch (FR-041): persists it, then stops or restarts
   /// the token refresh, so no request leaves the device while it is off.
+  ///
+  /// Either answer is the user's own choice, so it also settles the
+  /// first-run question ([_mayReachCloud]) in the same write.
   Future<void> setEnabled(bool enabled) async {
-    await _store.writeState((s) => s.copyWith(enabled: enabled));
+    await _store.writeState((s) => s.copyWith(enabled: enabled, noticeShown: true));
     if (!enabled) {
       _supabase.stopAutoRefresh();
       _setStatus(SchedulerState.disabled);
@@ -175,6 +178,12 @@ class SyncScheduler {
     _setStatus(SchedulerState.idle);
     request(SyncTrigger.enabled);
   }
+
+  /// `enabled` defaults to `true` in the schema, which on its own is not
+  /// consent: nothing is uploaded (not even an anonymous sign-in) until the
+  /// user has answered the backup question. Local writes keep queueing.
+  static bool _mayReachCloud(SyncStateRow state) =>
+      state.enabled && state.noticeShown;
 
   Future<void> dispose() async {
     _disposed = true;
@@ -207,7 +216,7 @@ class SyncScheduler {
         return;
       }
       final state = await _store.readState();
-      if (!state.enabled) {
+      if (!_mayReachCloud(state)) {
         // Supabase is never initialized while sync is off.
         _setStatus(SchedulerState.disabled);
         return;
@@ -304,7 +313,7 @@ class SyncScheduler {
       Future<void>(() async {
         if (_disposed || !_supabase.isInitialized) return;
         final state = await _store.readState();
-        if (!state.enabled) _supabase.stopAutoRefresh();
+        if (!_mayReachCloud(state)) _supabase.stopAutoRefresh();
       }),
     );
   }

@@ -129,15 +129,38 @@ void main() {
     String description,
     void Function(_Ctx c) body, {
     bool online = true,
+    bool backupAnswered = true,
   }) {
     test(description, () {
       fakeAsync((async) {
         final c = _Ctx(async, online: online);
+        if (backupAnswered) {
+          c.wait(c.h.store.writeState((s) => s.copyWith(noticeShown: true)));
+        }
         body(c);
         c.dispose();
       });
     });
   }
+
+  fakeTest('nothing reaches the cloud before the backup question is '
+      'answered', (c) {
+    c.wait(c.h.createPerson('p1'));
+    c.wait(c.scheduler.start());
+    c.settle();
+    c.scheduler.request(SyncTrigger.manual);
+    c.settle();
+    expect(c.engine.cycles, 0);
+    expect(c.h.supabase.initializeCalls, 0);
+    expect(c.scheduler.currentStatus, SchedulerState.disabled);
+
+    // Turning backup on uploads what was queued meanwhile.
+    c.wait(c.scheduler.setEnabled(true));
+    c.settle();
+    expect(c.wait(c.h.state()).noticeShown, isTrue);
+    expect(c.engine.cycles, 1);
+    expect(c.h.remote.rowCount(SyncEntityType.person), 1);
+  }, backupAnswered: false);
 
   fakeTest('offline → online gives exactly 1 cycle', (c) {
     c.wait(c.h.createPerson('p1'));

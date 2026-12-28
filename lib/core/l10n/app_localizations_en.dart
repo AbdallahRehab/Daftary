@@ -1397,17 +1397,17 @@ class AppLocalizationsEn extends AppLocalizations {
       'Too many attempts. Wait a minute and try again.';
 
   @override
-  String get syncNoticeTitle => 'Your data can now be backed up';
+  String get syncNoticeTitle => 'Keep a backup of your notebook?';
 
   @override
   String get syncNoticeMessage =>
-      'Daftary now keeps a private copy of your records in the cloud, so you can restore them on a new phone. You can turn this off anytime in Settings.';
+      'Daftary can keep a private copy of your records in the cloud, including the names, phone numbers and notes you save about people. To restore it on a new phone you need to link your email. You can change this anytime in Settings.';
 
   @override
-  String get syncNoticeOpenSettings => 'Sync settings';
+  String get syncNoticeTurnOn => 'Turn on backup';
 
   @override
-  String get syncNoticeDismiss => 'Got it';
+  String get syncNoticeKeepLocal => 'Keep on this phone only';
 
   @override
   String get appLockLockTitle => 'Daftary is locked';
@@ -2621,7 +2621,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get homeEmptyMessage =>
-      'Keep track of who owes you, what you owe, and where your money goes each month — all on your device.';
+      'Keep track of who owes you, what you owe, and where your money goes each month. It all works without internet.';
 
   @override
   String get homeEmptyAction => 'Add your first person';

@@ -980,22 +980,16 @@
   "@syncEmailErrorRateLimited": {
     "description": "Email code error."
   },
-  "syncNoticeTitle": "Your data can now be backed up",
+  "syncNoticeTitle": "Keep a backup of your notebook?",
   "@syncNoticeTitle": {
     "description": "Title of the one-time sync notice."
   },
-  "syncNoticeMessage": "Daftary now keeps a private copy of your records in the cloud, so you can restore them on a new phone. You can turn this off anytime in Settings.",
+  "syncNoticeMessage": "Daftary can keep a private copy of your records in the cloud, including the names, phone numbers and notes you save about people. To restore it on a new phone you need to link your email. You can change this anytime in Settings.",
   "@syncNoticeMessage": {
     "description": "Body of the one-time sync notice."
   },
-  "syncNoticeOpenSettings": "Sync settings",
-  "@syncNoticeOpenSettings": {
-    "description": "Button in the notice that opens the sync settings."
-  },
-  "syncNoticeDismiss": "Got it",
-  "@syncNoticeDismiss": {
-    "description": "Button that dismisses the sync notice."
-  },
+  "syncNoticeTurnOn": "Turn on backup",
+  "syncNoticeKeepLocal": "Keep on this phone only",
   "appLockLockTitle": "Daftary is locked",
   "appLockLockPrompt": "Enter your PIN to continue",
   "appLockLockBiometricReason": "Unlock Daftary to see your finances",
@@ -1658,7 +1652,7 @@
   "homeFinanceLoadError": "Couldn't load this month's income and expenses.",
   "homeFullErrorMessage": "Your dashboard couldn't be loaded. Please try again.",
   "homeEmptyTitle": "Welcome to Daftary",
-  "homeEmptyMessage": "Keep track of who owes you, what you owe, and where your money goes each month — all on your device.",
+  "homeEmptyMessage": "Keep track of who owes you, what you owe, and where your money goes each month. It all works without internet.",
   "homeEmptyAction": "Add your first person",
   "reportsTitle": "Reports",
   "reportsOpenAction": "Reports",

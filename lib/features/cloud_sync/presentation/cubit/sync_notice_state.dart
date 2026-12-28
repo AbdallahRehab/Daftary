@@ -1,29 +1,29 @@
 import 'package:equatable/equatable.dart';
 
-/// [unknown] until the status is read; [show] once when the notice is due;
-/// [hidden] when it is not, or after it was acknowledged.
+/// [unknown] until the status is read; [show] once when the question is due;
+/// [hidden] when it is not, or after it was answered.
 enum SyncNoticeVisibility { unknown, show, hidden }
 
 /// Immutable state for `SyncNoticeCubit` (constitution Principle IV).
 class SyncNoticeState extends Equatable {
   const SyncNoticeState({
     this.visibility = SyncNoticeVisibility.unknown,
-    this.isAcknowledging = false,
+    this.isSaving = false,
   });
 
   final SyncNoticeVisibility visibility;
-  final bool isAcknowledging;
+  final bool isSaving;
 
   SyncNoticeState copyWith({
     SyncNoticeVisibility? visibility,
-    bool? isAcknowledging,
+    bool? isSaving,
   }) {
     return SyncNoticeState(
       visibility: visibility ?? this.visibility,
-      isAcknowledging: isAcknowledging ?? this.isAcknowledging,
+      isSaving: isSaving ?? this.isSaving,
     );
   }
 
   @override
-  List<Object?> get props => [visibility, isAcknowledging];
+  List<Object?> get props => [visibility, isSaving];
 }

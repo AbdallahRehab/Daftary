@@ -2519,26 +2519,26 @@ abstract class AppLocalizations {
   /// Title of the one-time sync notice.
   ///
   /// In en, this message translates to:
-  /// **'Your data can now be backed up'**
+  /// **'Keep a backup of your notebook?'**
   String get syncNoticeTitle;
 
   /// Body of the one-time sync notice.
   ///
   /// In en, this message translates to:
-  /// **'Daftary now keeps a private copy of your records in the cloud, so you can restore them on a new phone. You can turn this off anytime in Settings.'**
+  /// **'Daftary can keep a private copy of your records in the cloud, including the names, phone numbers and notes you save about people. To restore it on a new phone you need to link your email. You can change this anytime in Settings.'**
   String get syncNoticeMessage;
 
-  /// Button in the notice that opens the sync settings.
+  /// No description provided for @syncNoticeTurnOn.
   ///
   /// In en, this message translates to:
-  /// **'Sync settings'**
-  String get syncNoticeOpenSettings;
+  /// **'Turn on backup'**
+  String get syncNoticeTurnOn;
 
-  /// Button that dismisses the sync notice.
+  /// No description provided for @syncNoticeKeepLocal.
   ///
   /// In en, this message translates to:
-  /// **'Got it'**
-  String get syncNoticeDismiss;
+  /// **'Keep on this phone only'**
+  String get syncNoticeKeepLocal;
 
   /// No description provided for @appLockLockTitle.
   ///
@@ -4685,7 +4685,7 @@ abstract class AppLocalizations {
   /// No description provided for @homeEmptyMessage.
   ///
   /// In en, this message translates to:
-  /// **'Keep track of who owes you, what you owe, and where your money goes each month — all on your device.'**
+  /// **'Keep track of who owes you, what you owe, and where your money goes each month. It all works without internet.'**
   String get homeEmptyMessage;
 
   /// No description provided for @homeEmptyAction.

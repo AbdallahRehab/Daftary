@@ -174,8 +174,6 @@ import '../../features/cloud_sync/data/sync/conflict_resolution_sync_mapper.dart
     as _i346;
 import '../../features/cloud_sync/domain/repositories/cloud_sync_repository.dart'
     as _i948;
-import '../../features/cloud_sync/domain/usecases/acknowledge_sync_notice.dart'
-    as _i305;
 import '../../features/cloud_sync/domain/usecases/confirm_email_code.dart'
     as _i394;
 import '../../features/cloud_sync/domain/usecases/request_email_code.dart'
@@ -2157,9 +2155,6 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i522.FindPossibleDuplicate>(),
       ),
     );
-    gh.factory<_i305.AcknowledgeSyncNotice>(
-      () => _i305.AcknowledgeSyncNotice(gh<_i948.CloudSyncRepository>()),
-    );
     gh.factory<_i394.ConfirmEmailCode>(
       () => _i394.ConfirmEmailCode(gh<_i948.CloudSyncRepository>()),
     );
@@ -2420,7 +2415,7 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i738.SyncNoticeCubit>(
       () => _i738.SyncNoticeCubit(
         gh<_i179.WatchSyncStatus>(),
-        gh<_i305.AcknowledgeSyncNotice>(),
+        gh<_i676.SetSyncEnabled>(),
       ),
     );
     gh.factory<_i1059.SavingsGoalActionsCubit>(

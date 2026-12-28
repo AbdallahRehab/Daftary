@@ -313,16 +313,6 @@ class CloudSyncRepositoryImpl implements CloudSyncRepository {
   }
 
   @override
-  Future<Either<Failure, Unit>> markNoticeShown() async {
-    try {
-      await _store.writeState((s) => s.copyWith(noticeShown: true));
-      return const Right(unit);
-    } catch (e) {
-      return Left(CacheFailure('Failed to record the notice: $e'));
-    }
-  }
-
-  @override
   Future<Either<Failure, Unit>> retryFailed() async {
     try {
       await _db.transaction(() async {

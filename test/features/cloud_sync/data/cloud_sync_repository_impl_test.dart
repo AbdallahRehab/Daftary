@@ -195,11 +195,6 @@ void main() {
     expect((await repository.setEnabled(true)).isLeft(), isTrue);
   });
 
-  test('markNoticeShown persists the flag', () async {
-    await repository.markNoticeShown();
-    expect((await h.state()).noticeShown, isTrue);
-  });
-
   test('watchFailedItems lists refused changes with a reason', () async {
     await failOp('p1', 'person_has_transactions');
     await failOp('p2', 'validation');

@@ -1,9 +1,8 @@
 import 'package:daftary/core/design_system/tokens.dart';
 import 'package:daftary/core/l10n/app_localizations.dart';
-import 'package:daftary/features/cloud_sync/domain/usecases/acknowledge_sync_notice.dart';
+import 'package:daftary/features/cloud_sync/domain/usecases/set_sync_enabled.dart';
 import 'package:daftary/features/cloud_sync/domain/usecases/watch_sync_status.dart';
 import 'package:daftary/features/cloud_sync/presentation/cubit/sync_notice_cubit.dart';
-import 'package:daftary/features/cloud_sync/presentation/pages/sync_settings_page.dart';
 import 'package:daftary/features/cloud_sync/presentation/widgets/sync_notice_sheet.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -17,14 +16,16 @@ import 'cubit/_fakes.dart';
 void main() {
   late MockCloudSyncRepository repository;
   late bool noticeShown;
+  late int linkEmailCalls;
 
   setUp(() {
     noticeShown = false;
+    linkEmailCalls = 0;
     repository = MockCloudSyncRepository();
     when(
       () => repository.watchStatus(),
     ).thenAnswer((_) => Stream.value(syncStatus(noticeShown: noticeShown)));
-    when(() => repository.markNoticeShown()).thenAnswer((_) async {
+    when(() => repository.setEnabled(any())).thenAnswer((_) async {
       noticeShown = true;
       return const Right(unit);
     });
@@ -39,14 +40,11 @@ void main() {
             configured: configured,
             createCubit: () => SyncNoticeCubit(
               WatchSyncStatus(repository),
-              AcknowledgeSyncNotice(repository),
+              SetSyncEnabled(repository),
             ),
+            linkEmail: (_) async => linkEmailCalls++,
             child: const Scaffold(body: Text('home')),
           ),
-        ),
-        GoRoute(
-          path: SyncSettingsRoutes.settings,
-          builder: (context, state) => const Scaffold(body: Text('sync page')),
         ),
       ],
     );
@@ -67,21 +65,22 @@ void main() {
       expect(find.byType(SyncNoticeSheet), findsOne);
       expect(find.text(l10n.syncNoticeTitle), findsOne);
 
-      await tester.tap(find.byKey(SyncNoticeSheet.dismissKey));
+      await tester.tap(find.byKey(SyncNoticeSheet.keepLocalKey));
       await tester.pumpAndSettle();
       expect(find.byType(SyncNoticeSheet), findsNothing);
-      verify(() => repository.markNoticeShown()).called(1);
+      verify(() => repository.setEnabled(false)).called(1);
+      expect(linkEmailCalls, 0);
 
       // The next launch.
       await tester.pumpWidget(const SizedBox());
       await tester.pumpWidget(app(locale: locale));
       await tester.pumpAndSettle();
       expect(find.byType(SyncNoticeSheet), findsNothing);
-      verifyNever(() => repository.markNoticeShown());
+      verifyNever(() => repository.setEnabled(any()));
     });
   }
 
-  testWidgets('closing the sheet by dragging it away also acknowledges it', (
+  testWidgets('closing the sheet without choosing never turns backup on', (
     tester,
   ) async {
     await tester.pumpWidget(app());
@@ -89,18 +88,19 @@ void main() {
     await tester.tapAt(const Offset(10, 10)); // the barrier
     await tester.pumpAndSettle();
     expect(find.byType(SyncNoticeSheet), findsNothing);
-    verify(() => repository.markNoticeShown()).called(1);
+    verify(() => repository.setEnabled(false)).called(1);
+    expect(linkEmailCalls, 0);
   });
 
-  testWidgets('"Sync settings" acknowledges and opens the sync page', (
+  testWidgets('"Turn on backup" enables sync and asks for an email', (
     tester,
   ) async {
     await tester.pumpWidget(app());
     await tester.pumpAndSettle();
-    await tester.tap(find.byKey(SyncNoticeSheet.openSettingsKey));
+    await tester.tap(find.byKey(SyncNoticeSheet.turnOnKey));
     await tester.pumpAndSettle();
-    expect(find.text('sync page'), findsOne);
-    verify(() => repository.markNoticeShown()).called(1);
+    verify(() => repository.setEnabled(true)).called(1);
+    expect(linkEmailCalls, 1);
   });
 
   testWidgets('never shown when cloud sync is not configured', (tester) async {

@@ -14,11 +14,9 @@ abstract class CloudSyncRepository {
   /// Requests a cycle now ("Sync now"); never starts a second one.
   Future<Either<Failure, Unit>> syncNow();
 
-  /// Switches sync on or off (FR-041).
+  /// Switches sync on or off (FR-041). Also answers the one-time backup
+  /// question, so it is never asked again.
   Future<Either<Failure, Unit>> setEnabled(bool enabled);
-
-  /// Records that the one-time sync notice was shown.
-  Future<Either<Failure, Unit>> markNoticeShown();
 
   /// Queues every failed item again.
   Future<Either<Failure, Unit>> retryFailed();

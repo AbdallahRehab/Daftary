@@ -1390,17 +1390,17 @@ class AppLocalizationsAr extends AppLocalizations {
       'محاولات كثيرة. انتظر دقيقة ثم حاول مرة أخرى.';
 
   @override
-  String get syncNoticeTitle => 'يمكنك الآن نسخ بياناتك احتياطيًا';
+  String get syncNoticeTitle => 'تحب تحتفظ بنسخة احتياطية من دفترك؟';
 
   @override
   String get syncNoticeMessage =>
-      'يحتفظ دفتري الآن بنسخة خاصة من سجلاتك في السحابة، لتتمكن من استعادتها على هاتف جديد. يمكنك إيقاف ذلك في أي وقت من الإعدادات.';
+      'دفتري يقدر يحتفظ بنسخة خاصة من سجلاتك في السحابة، وده يشمل أسماء الناس وأرقامهم وملاحظاتك عنهم. عشان ترجّعها على موبايل جديد لازم تربط إيميلك. تقدر تغيّر اختيارك في أي وقت من الإعدادات.';
 
   @override
-  String get syncNoticeOpenSettings => 'إعدادات المزامنة';
+  String get syncNoticeTurnOn => 'شغّل النسخ الاحتياطي';
 
   @override
-  String get syncNoticeDismiss => 'حسنًا';
+  String get syncNoticeKeepLocal => 'خليها على موبايلي بس';
 
   @override
   String get appLockLockTitle => 'دفتري مقفل';
@@ -2606,7 +2606,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get homeEmptyMessage =>
-      'تابع من عليه مال لك، وما عليك، وأين تذهب أموالك كل شهر — وكل ذلك على جهازك.';
+      'تابع مين عليه ليك، وإنت عليك إيه لمين، وفلوسك بتروح فين كل شهر. وكله شغال من غير إنترنت.';
 
   @override
   String get homeEmptyAction => 'أضف أول شخص';

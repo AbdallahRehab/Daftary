@@ -1,7 +1,6 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
-import 'package:go_router/go_router.dart';
 
 import '../../../../core/config/cloud_config.dart';
 import '../../../../core/design_system/app_button.dart';
@@ -9,20 +8,21 @@ import '../../../../core/design_system/glass/app_modal_sheet.dart';
 import '../../../../core/design_system/tokens.dart';
 import '../../../../core/di/injection.dart';
 import '../../../../core/l10n/app_localizations.dart';
+import '../cubit/email_link_state.dart';
 import '../cubit/sync_notice_cubit.dart';
 import '../cubit/sync_notice_state.dart';
-import '../pages/sync_settings_page.dart';
+import 'email_link_sheet.dart';
 
 /// What the user chose in the notice.
-enum SyncNoticeAction { openSettings, dismiss }
+enum SyncNoticeAction { turnOn, keepLocal }
 
-/// 021 T081: the one-time, dismissible notice that explains cloud backup
-/// and links to the sync settings.
+/// 021 T081: the one-time question that offers cloud backup. It says what is
+/// uploaded, and that restoring on a new phone needs a linked email.
 class SyncNoticeSheet extends StatelessWidget {
   const SyncNoticeSheet({super.key});
 
-  static const openSettingsKey = Key('sync_notice_open_settings');
-  static const dismissKey = Key('sync_notice_dismiss');
+  static const turnOnKey = Key('sync_notice_turn_on');
+  static const keepLocalKey = Key('sync_notice_keep_local');
 
   @override
   Widget build(BuildContext context) {
@@ -36,7 +36,7 @@ class SyncNoticeSheet extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Icon(Icons.cloud_done_outlined, size: 40, color: colors.primary),
+            Icon(Icons.cloud_upload_outlined, size: 40, color: colors.primary),
             const SizedBox(height: AppSpacing.sm),
             Text(
               l10n.syncNoticeTitle,
@@ -53,17 +53,17 @@ class SyncNoticeSheet extends StatelessWidget {
             ),
             const SizedBox(height: AppSpacing.lg),
             AppButton(
-              key: openSettingsKey,
-              label: l10n.syncNoticeOpenSettings,
+              key: turnOnKey,
+              label: l10n.syncNoticeTurnOn,
               onPressed: () =>
-                  Navigator.of(context).pop(SyncNoticeAction.openSettings),
+                  Navigator.of(context).pop(SyncNoticeAction.turnOn),
             ),
             const SizedBox(height: AppSpacing.sm),
             AppSecondaryButton(
-              key: dismissKey,
-              label: l10n.syncNoticeDismiss,
+              key: keepLocalKey,
+              label: l10n.syncNoticeKeepLocal,
               onPressed: () =>
-                  Navigator.of(context).pop(SyncNoticeAction.dismiss),
+                  Navigator.of(context).pop(SyncNoticeAction.keepLocal),
             ),
           ],
         ),
@@ -74,14 +74,17 @@ class SyncNoticeSheet extends StatelessWidget {
 
 /// 021 T081: shows [SyncNoticeSheet] once, after startup is ready (it lives
 /// in the main shell, which mounts only then), and only when cloud sync is
-/// configured and the notice was never acknowledged. However the sheet
-/// closes, it is acknowledged, so it never shows again.
+/// configured and the question was never answered. Closing the sheet without
+/// choosing keeps the data on this phone; Settings can change it later.
+/// Turning backup on goes straight to linking an email, because an
+/// anonymous copy cannot be restored on another phone.
 class SyncNoticeHost extends StatefulWidget {
   const SyncNoticeHost({
     required this.child,
     super.key,
     this.configured,
     this.createCubit,
+    this.linkEmail,
   });
 
   final Widget child;
@@ -91,6 +94,9 @@ class SyncNoticeHost extends StatefulWidget {
 
   /// Defaults to the injected [SyncNoticeCubit].
   final SyncNoticeCubit Function()? createCubit;
+
+  /// Defaults to [showEmailLinkSheet] in link mode.
+  final Future<void> Function(BuildContext context)? linkEmail;
 
   @override
   State<SyncNoticeHost> createState() => _SyncNoticeHostState();
@@ -124,10 +130,13 @@ class _SyncNoticeHostState extends State<SyncNoticeHost> {
       isScrollControlled: true,
       builder: (_) => const SyncNoticeSheet(),
     );
-    await _cubit?.acknowledge();
-    if (action == SyncNoticeAction.openSettings && mounted) {
-      unawaited(GoRouter.of(context).push(SyncSettingsRoutes.settings));
-    }
+    final turnOn = action == SyncNoticeAction.turnOn;
+    final saved = await _cubit?.answer(enableBackup: turnOn) ?? false;
+    if (!turnOn || !saved || !mounted) return;
+    final linkEmail =
+        widget.linkEmail ??
+        (context) => showEmailLinkSheet(context, EmailLinkMode.link);
+    await linkEmail(context);
   }
 
   @override

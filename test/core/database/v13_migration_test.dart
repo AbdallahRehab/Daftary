@@ -166,7 +166,10 @@ void main() {
 
       expect(userVersion(raw), 15);
       expectV13Objects(raw);
-      final after = snapshot(raw)..remove('finance_entry_audits');
+      final after = snapshot(raw)
+        ..remove('finance_entry_audits')
+        // Added by v15 (024), and empty.
+        ..remove('recurring_entries');
       expect(after.keys.toSet(), before.keys.toSet());
       for (final table in before.keys) {
         expect(after[table], before[table], reason: table);

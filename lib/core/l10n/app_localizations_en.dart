@@ -3052,6 +3052,22 @@ class AppLocalizationsEn extends AppLocalizations {
   String get aboutLicensesTile => 'Licenses';
 
   @override
+  String get problemReportTitle => 'Problem report';
+
+  @override
+  String get problemReportTile => 'Send a problem report';
+
+  @override
+  String get problemReportSubtitle =>
+      'Errors are kept on your phone only. You see the report before you send it, and it has no names or amounts.';
+
+  @override
+  String get problemReportEmpty => 'No problems recorded.';
+
+  @override
+  String get problemReportSend => 'Send';
+
+  @override
   String get settingsExportTile => 'Export my data';
 
   @override

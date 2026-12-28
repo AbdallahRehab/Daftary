@@ -3037,6 +3037,22 @@ class AppLocalizationsAr extends AppLocalizations {
   String get aboutLicensesTile => 'التراخيص';
 
   @override
+  String get problemReportTitle => 'تقرير المشاكل';
+
+  @override
+  String get problemReportTile => 'ابعت تقرير بالمشاكل';
+
+  @override
+  String get problemReportSubtitle =>
+      'الأخطاء بتتسجل على موبايلك بس. هتشوف التقرير قبل ما تبعته، ومفيهوش أسماء ولا مبالغ.';
+
+  @override
+  String get problemReportEmpty => 'مفيش مشاكل متسجلة.';
+
+  @override
+  String get problemReportSend => 'ابعت';
+
+  @override
   String get settingsExportTile => 'تصدير بياناتي';
 
   @override

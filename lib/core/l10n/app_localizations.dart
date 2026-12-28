@@ -5381,6 +5381,36 @@ abstract class AppLocalizations {
   /// **'Licenses'**
   String get aboutLicensesTile;
 
+  /// No description provided for @problemReportTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Problem report'**
+  String get problemReportTitle;
+
+  /// No description provided for @problemReportTile.
+  ///
+  /// In en, this message translates to:
+  /// **'Send a problem report'**
+  String get problemReportTile;
+
+  /// No description provided for @problemReportSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Errors are kept on your phone only. You see the report before you send it, and it has no names or amounts.'**
+  String get problemReportSubtitle;
+
+  /// No description provided for @problemReportEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No problems recorded.'**
+  String get problemReportEmpty;
+
+  /// No description provided for @problemReportSend.
+  ///
+  /// In en, this message translates to:
+  /// **'Send'**
+  String get problemReportSend;
+
   /// No description provided for @settingsExportTile.
   ///
   /// In en, this message translates to:

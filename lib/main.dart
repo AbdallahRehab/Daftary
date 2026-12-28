@@ -7,6 +7,7 @@ import 'package:liquid_glass_widgets/liquid_glass_widgets.dart';
 import 'core/design_system/glass/app_glass_scope.dart';
 import 'core/design_system/tokens.dart';
 import 'core/di/injection.dart';
+import 'core/diagnostics/crash_log.dart';
 import 'core/l10n/app_localizations.dart';
 import 'core/routing/app_router.dart';
 import 'core/routing/notification_tap_router.dart';
@@ -34,6 +35,8 @@ Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   // Registration only — no I/O (research.md Decision 1).
   await configureDependencies();
+  // 024: unexpected errors are noted on the phone, without any figures.
+  getIt<CrashLog>().install();
   // 015 FR-020/FR-021 (T065): screenshot/recording protection starts on,
   // independent of whether App Lock is ever enabled, and on before App
   // Lock's state is read at all — that read is a startup step below. One

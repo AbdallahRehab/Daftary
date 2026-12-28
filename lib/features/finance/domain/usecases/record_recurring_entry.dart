@@ -20,7 +20,8 @@ class RecordRecurringEntry {
     final added = await _finance.addEntry(
       // One key per occurrence, so a second tap or a retry after a failed
       // advance never records it twice.
-      idempotencyKey: 'recurring:${entry.id}:${day.year}-${day.month}-${day.day}',
+      idempotencyKey:
+          'recurring:${entry.id}:${day.year}-${day.month}-${day.day}',
       categoryId: entry.categoryId,
       type: entry.type,
       amount: entry.amount,

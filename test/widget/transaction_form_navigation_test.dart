@@ -263,7 +263,10 @@ void main() {
       tester.element(find.byType(TransactionFormPage)),
     ).hideCurrentSnackBar();
     await tester.pumpAndSettle();
-    await tester.tap(find.widgetWithText(AppButton, l10n.commonSave));
+    final save = find.widgetWithText(AppButton, l10n.commonSave);
+    await tester.ensureVisible(save);
+    await tester.pumpAndSettle();
+    await tester.tap(save);
     await tester.pumpAndSettle();
   }
 
@@ -575,6 +578,8 @@ void main() {
           );
           await tester.enterText(amountField, '100');
           final saveButton = find.widgetWithText(AppButton, l10n.commonSave);
+          await tester.ensureVisible(saveButton);
+          await tester.pumpAndSettle();
           await tester.tap(saveButton);
           // The button disables itself the instant `isSubmitting` is true
           // (FR-020 guard), so this second tap intentionally won't hit —
@@ -628,7 +633,10 @@ void main() {
           matching: find.byType(TextField),
         );
         await tester.enterText(amountField, '100');
-        await tester.tap(find.widgetWithText(AppButton, l10n.commonSave));
+        final save = find.widgetWithText(AppButton, l10n.commonSave);
+        await tester.ensureVisible(save);
+        await tester.pumpAndSettle();
+        await tester.tap(save);
         await tester.pump();
 
         // Navigate away while the save is still in flight.

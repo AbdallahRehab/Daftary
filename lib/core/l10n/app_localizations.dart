@@ -851,6 +851,30 @@ abstract class AppLocalizations {
   /// **'Date'**
   String get dateLabel;
 
+  /// No description provided for @dueDateLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Payback date (optional)'**
+  String get dueDateLabel;
+
+  /// No description provided for @dueDateNone.
+  ///
+  /// In en, this message translates to:
+  /// **'Not set'**
+  String get dueDateNone;
+
+  /// No description provided for @dueDateClear.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove payback date'**
+  String get dueDateClear;
+
+  /// No description provided for @dueDateOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Payback: {date}'**
+  String dueDateOn(String date);
+
   /// No description provided for @noteLabel.
   ///
   /// In en, this message translates to:
@@ -1826,19 +1850,19 @@ abstract class AppLocalizations {
   /// No description provided for @notificationSettingsMasterTitle.
   ///
   /// In en, this message translates to:
-  /// **'Budget & savings reminders'**
+  /// **'Reminders'**
   String get notificationSettingsMasterTitle;
 
   /// No description provided for @notificationSettingsMasterOffDescription.
   ///
   /// In en, this message translates to:
-  /// **'Off by default. Turn on to get a heads-up when a budget is nearly used up or a savings goal drifts from its plan. Everything is worked out on this device from your own data.'**
+  /// **'Off by default. Turn on to be reminded on the day a loan is due, and when a budget is nearly used up or a savings goal drifts from its plan. Everything is worked out on this device from your own data.'**
   String get notificationSettingsMasterOffDescription;
 
   /// No description provided for @notificationSettingsMasterOnDescription.
   ///
   /// In en, this message translates to:
-  /// **'You\'ll only get a reminder when something about your budgets or goals actually changes.'**
+  /// **'You\'ll be reminded on the day a loan is due, and when something about your budgets or goals changes.'**
   String get notificationSettingsMasterOnDescription;
 
   /// No description provided for @notificationSettingsCategoriesHeader.
@@ -1910,8 +1934,26 @@ abstract class AppLocalizations {
   /// No description provided for @notificationPermissionRationaleMessage.
   ///
   /// In en, this message translates to:
-  /// **'Daftary needs your permission to show these reminders. They\'re only about your own budgets and savings goals, and nothing leaves your device.'**
+  /// **'Daftary needs your permission to show these reminders. They\'re only about your own loans, budgets and savings goals, and nothing leaves your device.'**
   String get notificationPermissionRationaleMessage;
+
+  /// No description provided for @notificationRepaymentTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}: payback day'**
+  String notificationRepaymentTitle(String name);
+
+  /// No description provided for @notificationRepaymentTheyPayBody.
+  ///
+  /// In en, this message translates to:
+  /// **'They\'re due to pay you back today.'**
+  String get notificationRepaymentTheyPayBody;
+
+  /// No description provided for @notificationRepaymentYouPayBody.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'re due to pay them back today.'**
+  String get notificationRepaymentYouPayBody;
 
   /// No description provided for @notificationPermissionRationaleConfirm.
   ///
@@ -4796,8 +4838,32 @@ abstract class AppLocalizations {
   /// No description provided for @homeUpcomingPlaceholder.
   ///
   /// In en, this message translates to:
-  /// **'Savings goals with a target date will appear here. Upcoming bills will follow once reminders are available.'**
+  /// **'Loans with a payback date and savings goals with a target date will appear here.'**
   String get homeUpcomingPlaceholder;
+
+  /// No description provided for @homeRepaymentsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Due to be paid back'**
+  String get homeRepaymentsTitle;
+
+  /// No description provided for @homeRepaymentTheyPay.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} pays you'**
+  String homeRepaymentTheyPay(String name);
+
+  /// No description provided for @homeRepaymentYouPay.
+  ///
+  /// In en, this message translates to:
+  /// **'You pay {name}'**
+  String homeRepaymentYouPay(String name);
+
+  /// No description provided for @homeRepaymentOverdue.
+  ///
+  /// In en, this message translates to:
+  /// **'Overdue since {date}'**
+  String homeRepaymentOverdue(String date);
 
   /// No description provided for @homeSavingsTitle.
   ///

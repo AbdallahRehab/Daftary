@@ -242,6 +242,21 @@ class TransactionsDao {
         .get();
   }
 
+  /// Id and name of everyone not archived who has a non-deleted row with a
+  /// due date (024).
+  Future<Map<String, String>> activePeopleWithDueDates() async {
+    final rows = await _db
+        .customSelect(
+          'SELECT DISTINCT p.id, p.name FROM people p '
+          'JOIN money_transactions t ON t.person_id = p.id '
+          'WHERE p.is_archived = 0 AND t.deleted_at IS NULL '
+          'AND t.due_date IS NOT NULL ORDER BY p.id',
+          readsFrom: {_db.people, _db.moneyTransactions},
+        )
+        .get();
+    return {for (final r in rows) r.read<String>('id'): r.read<String>('name')};
+  }
+
   /// Per-currency native nets for [personId] (currency code → minor
   /// units); conversion into the primary currency happens in the Domain.
   Future<Map<String, int>> netBalanceMinorUnitsByCurrency(String personId) =>

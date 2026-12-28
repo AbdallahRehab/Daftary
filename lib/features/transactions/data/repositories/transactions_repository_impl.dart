@@ -16,8 +16,10 @@ import '../../domain/entities/money_transaction.dart';
 import '../../domain/entities/overview_summary.dart';
 import '../../domain/entities/person_balance.dart';
 import '../../domain/entities/transaction_audit_entry.dart';
+import '../../domain/entities/upcoming_repayment.dart';
 import '../../domain/repositories/transactions_repository.dart';
 import '../../domain/services/person_balance_calculator.dart';
+import '../../domain/services/upcoming_repayments.dart';
 import '../datasources/transactions_dao.dart';
 import '../models/transaction_mapper.dart';
 
@@ -66,6 +68,7 @@ class TransactionsRepositoryImpl implements TransactionsRepository {
     required TransactionDirection direction,
     required DateTime date,
     String? note,
+    DateTime? dueDate,
   }) async {
     final validation = _validateAmountAndPerson(amount, personId);
     if (validation != null) return Left(validation);
@@ -80,6 +83,7 @@ class TransactionsRepositoryImpl implements TransactionsRepository {
         kind: TransactionKind.initialExchange.dbValue,
         date: _dateOnlyMillis(date),
         note: db.Value(note),
+        dueDate: db.Value(dueDate == null ? null : _dateOnlyMillis(dueDate)),
         createdAt: DateTime.now().millisecondsSinceEpoch,
       );
       final row = await _insertWithCreatedAudit(companion);
@@ -139,6 +143,7 @@ class TransactionsRepositoryImpl implements TransactionsRepository {
     required TransactionDirection direction,
     required DateTime date,
     String? note,
+    DateTime? dueDate,
   }) async {
     if (!amount.isPositive) {
       return const Left(ValidationFailure('Amount must be greater than zero'));
@@ -160,7 +165,9 @@ class TransactionsRepositoryImpl implements TransactionsRepository {
         'direction': existing.direction,
         'date': existing.date,
         'note': existing.note,
+        if (existing.dueDate != null) 'dueDate': existing.dueDate,
       });
+      final newDueDate = dueDate == null ? null : _dateOnlyMillis(dueDate);
       final now = DateTime.now();
       final companion = db.MoneyTransactionsCompanion(
         amountMinorUnits: db.Value(amount.minorUnits),
@@ -168,6 +175,7 @@ class TransactionsRepositoryImpl implements TransactionsRepository {
         direction: db.Value(direction.dbValue),
         date: db.Value(_dateOnlyMillis(date)),
         note: db.Value(note),
+        dueDate: db.Value(newDueDate),
         editedAt: db.Value(now.millisecondsSinceEpoch),
       );
       // The edit, its audit entry and both outbox rows commit together.
@@ -243,6 +251,7 @@ class TransactionsRepositoryImpl implements TransactionsRepository {
         'direction': existing.direction,
         'date': existing.date,
         'note': existing.note,
+        if (existing.dueDate != null) 'dueDate': existing.dueDate,
       });
       final now = DateTime.now();
       // The soft delete, its audit entry and both outbox rows commit
@@ -493,6 +502,35 @@ class TransactionsRepositoryImpl implements TransactionsRepository {
   @override
   Stream<Either<Failure, OverviewSummary>> watchOverview() =>
       _db.watchEither(_balanceTables, getOverview);
+
+  @override
+  Future<Either<Failure, List<UpcomingRepayment>>>
+  getUpcomingRepayments() async {
+    try {
+      final people = await _dao.activePeopleWithDueDates();
+      final result = [
+        for (final MapEntry(key: id, value: name) in people.entries)
+          ...upcomingRepaymentsOf(
+            personId: id,
+            personName: name,
+            history: [
+              for (final row in await _dao.getHistoryForPerson(id))
+                row.toDomain(),
+            ],
+          ),
+      ]..sort((a, b) => a.dueDate.compareTo(b.dueDate));
+      return Right(result);
+    } catch (e) {
+      return Left(CacheFailure('Failed to load upcoming repayments: $e'));
+    }
+  }
+
+  @override
+  Stream<Either<Failure, List<UpcomingRepayment>>> watchUpcomingRepayments() =>
+      _db.watchEither({
+        _db.moneyTransactions,
+        _db.people,
+      }, getUpcomingRepayments);
 
   @override
   Future<Either<Failure, MoneyTransaction>> addOccasionContribution({

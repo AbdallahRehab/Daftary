@@ -345,6 +345,14 @@ class _TransactionFormViewState extends State<_TransactionFormView> {
                 date: state.date,
                 onDateChanged: cubit.dateChanged,
               ),
+              if (state.kind == TransactionKind.initialExchange) ...[
+                const SizedBox(height: AppSpacing.md),
+                _DueDateField(
+                  date: state.date,
+                  dueDate: state.dueDate,
+                  onChanged: cubit.dueDateChanged,
+                ),
+              ],
               const SizedBox(height: AppSpacing.md),
               AppTextField(
                 label: l10n.noteLabel,
@@ -363,6 +371,49 @@ class _TransactionFormViewState extends State<_TransactionFormView> {
           ),
         );
       },
+    );
+  }
+}
+
+/// The optional payback day (024), with a button to remove it.
+class _DueDateField extends StatelessWidget {
+  const _DueDateField({
+    required this.date,
+    required this.dueDate,
+    required this.onChanged,
+  });
+
+  /// The transaction's own date: money is not due back before it moved.
+  final DateTime date;
+  final DateTime? dueDate;
+  final ValueChanged<DateTime?> onChanged;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    final due = dueDate;
+    final now = DateTime.now();
+    return Row(
+      children: [
+        Expanded(
+          child: AppDateField(
+            label: l10n.dueDateLabel,
+            date: due,
+            emptyText: l10n.dueDateNone,
+            // The picker rejects an initial date before its first one, which
+            // moving the transaction's date past the due date would cause.
+            firstDate: due != null && due.isBefore(date) ? due : date,
+            lastDate: DateTime(now.year + 20, now.month, now.day),
+            onDateChanged: onChanged,
+          ),
+        ),
+        if (due != null)
+          IconButton(
+            icon: const Icon(Icons.close),
+            tooltip: l10n.dueDateClear,
+            onPressed: () => onChanged(null),
+          ),
+      ],
     );
   }
 }

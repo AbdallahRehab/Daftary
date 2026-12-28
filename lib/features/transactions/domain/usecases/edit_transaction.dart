@@ -6,7 +6,8 @@ import '../../../../core/money/money.dart';
 import '../entities/money_transaction.dart';
 import '../repositories/transactions_repository.dart';
 
-/// Edits amount/direction/date/note of an existing transaction (FR-015).
+/// Edits amount/direction/date/note/due date of an existing transaction
+/// (FR-015). A `null` due date removes it.
 /// `kind` is immutable and never accepted here (Clarifications).
 @injectable
 class EditTransaction {
@@ -20,6 +21,7 @@ class EditTransaction {
     required TransactionDirection direction,
     required DateTime date,
     String? note,
+    DateTime? dueDate,
   }) {
     return _repository.editTransaction(
       transactionId: transactionId,
@@ -27,6 +29,7 @@ class EditTransaction {
       direction: direction,
       date: date,
       note: note,
+      dueDate: dueDate,
     );
   }
 }

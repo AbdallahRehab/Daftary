@@ -427,6 +427,20 @@ class AppLocalizationsAr extends AppLocalizations {
   String get dateLabel => 'التاريخ';
 
   @override
+  String get dueDateLabel => 'ميعاد السداد (اختياري)';
+
+  @override
+  String get dueDateNone => 'من غير ميعاد';
+
+  @override
+  String get dueDateClear => 'شيل ميعاد السداد';
+
+  @override
+  String dueDateOn(String date) {
+    return 'السداد: $date';
+  }
+
+  @override
   String get noteLabel => 'ملاحظة (اختياري)';
 
   @override
@@ -1005,15 +1019,15 @@ class AppLocalizationsAr extends AppLocalizations {
       'تنبيهات الميزانية ومتابعة أهداف التوفير وساعات الهدوء';
 
   @override
-  String get notificationSettingsMasterTitle => 'تذكيرات الميزانية والتوفير';
+  String get notificationSettingsMasterTitle => 'التذكيرات';
 
   @override
   String get notificationSettingsMasterOffDescription =>
-      'متوقفة افتراضيًا. فعّلها لتصلك تنبيهات عندما توشك ميزانية على النفاد أو يبتعد هدف توفير عن خطته. تُحسب كلها على هذا الجهاز من بياناتك أنت.';
+      'مقفولة في الأول. شغّلها عشان نفكّرك يوم ميعاد السداد، ولما ميزانية تقرّب تخلص أو هدف توفير يبعد عن خطته. كله بيتحسب على موبايلك من بياناتك إنت.';
 
   @override
   String get notificationSettingsMasterOnDescription =>
-      'لن تصلك تذكيرات إلا عندما يتغيّر شيء فعلًا في ميزانياتك أو أهدافك.';
+      'هنفكّرك يوم ميعاد السداد، ولما حاجة تتغير في ميزانياتك أو أهدافك.';
 
   @override
   String get notificationSettingsCategoriesHeader =>
@@ -1054,7 +1068,20 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get notificationPermissionRationaleMessage =>
-      'يحتاج دفتري إلى إذنك لعرض هذه التذكيرات. وهي تخص ميزانياتك وأهداف توفيرك فقط، ولا يغادر أي شيء جهازك.';
+      'دفتري محتاج إذنك عشان يعرض التذكيرات دي. هي عن سلفك وميزانياتك وأهداف توفيرك بس، ومفيش حاجة بتخرج من موبايلك.';
+
+  @override
+  String notificationRepaymentTitle(String name) {
+    return 'النهارده ميعاد السداد مع $name';
+  }
+
+  @override
+  String get notificationRepaymentTheyPayBody =>
+      'المفروض ترجعلك فلوسك النهارده.';
+
+  @override
+  String get notificationRepaymentYouPayBody =>
+      'المفروض ترجّع الفلوس النهارده.';
 
   @override
   String get notificationPermissionRationaleConfirm => 'متابعة';
@@ -2679,7 +2706,25 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get homeUpcomingPlaceholder =>
-      'ستظهر هنا أهداف التوفير التي لها تاريخ مستهدف، وستتبعها الفواتير القادمة بعد توفر التذكيرات.';
+      'السلف اللي ليها ميعاد سداد وأهداف التوفير اللي ليها تاريخ هتظهر هنا.';
+
+  @override
+  String get homeRepaymentsTitle => 'سدادات جاية';
+
+  @override
+  String homeRepaymentTheyPay(String name) {
+    return '$name هيدفعلك';
+  }
+
+  @override
+  String homeRepaymentYouPay(String name) {
+    return 'هتدفع لـ $name';
+  }
+
+  @override
+  String homeRepaymentOverdue(String date) {
+    return 'فات ميعاده من $date';
+  }
 
   @override
   String get homeSavingsTitle => 'أهداف التوفير';

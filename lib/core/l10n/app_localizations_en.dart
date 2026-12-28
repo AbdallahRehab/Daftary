@@ -436,6 +436,20 @@ class AppLocalizationsEn extends AppLocalizations {
   String get dateLabel => 'Date';
 
   @override
+  String get dueDateLabel => 'Payback date (optional)';
+
+  @override
+  String get dueDateNone => 'Not set';
+
+  @override
+  String get dueDateClear => 'Remove payback date';
+
+  @override
+  String dueDateOn(String date) {
+    return 'Payback: $date';
+  }
+
+  @override
   String get noteLabel => 'Note (optional)';
 
   @override
@@ -1010,15 +1024,15 @@ class AppLocalizationsEn extends AppLocalizations {
       'Budget warnings, savings check-ins and quiet hours';
 
   @override
-  String get notificationSettingsMasterTitle => 'Budget & savings reminders';
+  String get notificationSettingsMasterTitle => 'Reminders';
 
   @override
   String get notificationSettingsMasterOffDescription =>
-      'Off by default. Turn on to get a heads-up when a budget is nearly used up or a savings goal drifts from its plan. Everything is worked out on this device from your own data.';
+      'Off by default. Turn on to be reminded on the day a loan is due, and when a budget is nearly used up or a savings goal drifts from its plan. Everything is worked out on this device from your own data.';
 
   @override
   String get notificationSettingsMasterOnDescription =>
-      'You\'ll only get a reminder when something about your budgets or goals actually changes.';
+      'You\'ll be reminded on the day a loan is due, and when something about your budgets or goals changes.';
 
   @override
   String get notificationSettingsCategoriesHeader => 'What to notify me about';
@@ -1058,7 +1072,20 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get notificationPermissionRationaleMessage =>
-      'Daftary needs your permission to show these reminders. They\'re only about your own budgets and savings goals, and nothing leaves your device.';
+      'Daftary needs your permission to show these reminders. They\'re only about your own loans, budgets and savings goals, and nothing leaves your device.';
+
+  @override
+  String notificationRepaymentTitle(String name) {
+    return '$name: payback day';
+  }
+
+  @override
+  String get notificationRepaymentTheyPayBody =>
+      'They\'re due to pay you back today.';
+
+  @override
+  String get notificationRepaymentYouPayBody =>
+      'You\'re due to pay them back today.';
 
   @override
   String get notificationPermissionRationaleConfirm => 'Continue';
@@ -2692,7 +2719,25 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get homeUpcomingPlaceholder =>
-      'Savings goals with a target date will appear here. Upcoming bills will follow once reminders are available.';
+      'Loans with a payback date and savings goals with a target date will appear here.';
+
+  @override
+  String get homeRepaymentsTitle => 'Due to be paid back';
+
+  @override
+  String homeRepaymentTheyPay(String name) {
+    return '$name pays you';
+  }
+
+  @override
+  String homeRepaymentYouPay(String name) {
+    return 'You pay $name';
+  }
+
+  @override
+  String homeRepaymentOverdue(String date) {
+    return 'Overdue since $date';
+  }
 
   @override
   String get homeSavingsTitle => 'Savings goals';

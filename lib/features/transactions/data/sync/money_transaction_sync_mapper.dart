@@ -43,6 +43,15 @@ class MoneyTransactionSyncMapper extends SyncMapper<MoneyTransaction> {
     // 023 (027): provenance travels only when set, so a pre-023 row keeps
     // its exact v1.0.1 wire shape and a null never travels over a value.
     if (row.importSource != null) 'import_source': row.importSource,
+    // 024 (028): the due date is a calendar day. A never-edited row without
+    // one keeps its earlier wire shape; an edited row always sends the key,
+    // so clearing the date travels too.
+    if (row.dueDate != null || row.editedAt != null)
+      'due_on': row.dueDate == null
+          ? null
+          : SyncWire.localDay(
+              DateTime.fromMillisecondsSinceEpoch(row.dueDate!),
+            ),
   };
 
   @override
@@ -88,6 +97,15 @@ class MoneyTransactionSyncMapper extends SyncMapper<MoneyTransaction> {
     importSource: Value(
       SyncWire.stringOrNull(json, 'import_source') ??
           existingLocal?.importSource,
+    ),
+    // 024 (028): a server before 028 sends no key, which must not clear the
+    // date on this device; a null is a cleared date.
+    dueDate: Value(
+      !json.containsKey('due_on')
+          ? existingLocal?.dueDate
+          : json['due_on'] == null
+          ? null
+          : SyncWire.parseLocalDay(json, dayField: 'due_on'),
     ),
   );
 }

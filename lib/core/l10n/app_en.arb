@@ -183,6 +183,17 @@
   "directionGiven": "I gave",
   "directionReceived": "I got",
   "dateLabel": "Date",
+  "dueDateLabel": "Payback date (optional)",
+  "dueDateNone": "Not set",
+  "dueDateClear": "Remove payback date",
+  "dueDateOn": "Payback: {date}",
+  "@dueDateOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
   "noteLabel": "Note (optional)",
   "personLabel": "Person",
   "createPersonInlineAction": "Create new person",
@@ -564,11 +575,11 @@
   "@notificationSettingsTitle": {},
   "notificationSettingsEntrySubtitle": "Budget warnings, savings check-ins and quiet hours",
   "@notificationSettingsEntrySubtitle": {},
-  "notificationSettingsMasterTitle": "Budget & savings reminders",
+  "notificationSettingsMasterTitle": "Reminders",
   "@notificationSettingsMasterTitle": {},
-  "notificationSettingsMasterOffDescription": "Off by default. Turn on to get a heads-up when a budget is nearly used up or a savings goal drifts from its plan. Everything is worked out on this device from your own data.",
+  "notificationSettingsMasterOffDescription": "Off by default. Turn on to be reminded on the day a loan is due, and when a budget is nearly used up or a savings goal drifts from its plan. Everything is worked out on this device from your own data.",
   "@notificationSettingsMasterOffDescription": {},
-  "notificationSettingsMasterOnDescription": "You'll only get a reminder when something about your budgets or goals actually changes.",
+  "notificationSettingsMasterOnDescription": "You'll be reminded on the day a loan is due, and when something about your budgets or goals changes.",
   "@notificationSettingsMasterOnDescription": {},
   "notificationSettingsCategoriesHeader": "What to notify me about",
   "@notificationSettingsCategoriesHeader": {},
@@ -592,7 +603,7 @@
   "@notificationQuietHoursNextDay": {},
   "notificationPermissionRationaleTitle": "Allow notifications?",
   "@notificationPermissionRationaleTitle": {},
-  "notificationPermissionRationaleMessage": "Daftary needs your permission to show these reminders. They're only about your own budgets and savings goals, and nothing leaves your device.",
+  "notificationPermissionRationaleMessage": "Daftary needs your permission to show these reminders. They're only about your own loans, budgets and savings goals, and nothing leaves your device.",
   "@notificationPermissionRationaleMessage": {},
   "notificationPermissionRationaleConfirm": "Continue",
   "@notificationPermissionRationaleConfirm": {},
@@ -610,6 +621,16 @@
   "@notificationBudgetNoLongerExists": {
     "description": "Shown when the user taps a budget notification whose budget or category has since been deleted."
   },
+  "notificationRepaymentTitle": "{name}: payback day",
+  "@notificationRepaymentTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "notificationRepaymentTheyPayBody": "They're due to pay you back today.",
+  "notificationRepaymentYouPayBody": "You're due to pay them back today.",
   "notificationSavingsGoalNoLongerExists": "That savings goal no longer exists.",
   "@notificationSavingsGoalNoLongerExists": {
     "description": "Shown when the user taps a savings-goal notification whose goal has since been deleted."
@@ -1722,7 +1743,32 @@
   "moneyFinanceSubtitle": "What you earned and what you spent",
   "moneyReportsSubtitle": "Where your money goes each month",
   "homeUpcomingTitle": "Upcoming",
-  "homeUpcomingPlaceholder": "Savings goals with a target date will appear here. Upcoming bills will follow once reminders are available.",
+  "homeUpcomingPlaceholder": "Loans with a payback date and savings goals with a target date will appear here.",
+  "homeRepaymentsTitle": "Due to be paid back",
+  "homeRepaymentTheyPay": "{name} pays you",
+  "@homeRepaymentTheyPay": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "homeRepaymentYouPay": "You pay {name}",
+  "@homeRepaymentYouPay": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "homeRepaymentOverdue": "Overdue since {date}",
+  "@homeRepaymentOverdue": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
   "homeSavingsTitle": "Savings goals",
   "homeSavingsEntrySubtitle": "Plan and track what you're saving for",
   "homeSavingsUpcomingTargetDate": "Target date {date}",

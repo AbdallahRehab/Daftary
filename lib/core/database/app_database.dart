@@ -15,6 +15,7 @@ import 'migrations/v9_sync_support.dart';
 import 'migrations/v10_merge_features.dart';
 import 'migrations/v12_finance_entry_audits.dart';
 import 'migrations/v13_sms_import.dart';
+import 'migrations/v14_due_date.dart';
 import 'sync_tables.dart';
 
 export 'sync_tables.dart';
@@ -103,6 +104,12 @@ class MoneyTransactions extends Table {
   /// backfill and no index; declared last so a fresh install and an
   /// upgraded file have the same column order.
   TextColumn get importSource => text().nullable()();
+
+  /// 024: the day a loan is meant to be paid back, epoch millis at local
+  /// midnight like [date]. `NULL` when none was agreed. Added by v14 with no
+  /// default and no backfill; declared last for the same reason as
+  /// [importSource].
+  IntColumn get dueDate => integer().nullable()();
 
   @override
   Set<Column> get primaryKey => {id};
@@ -964,7 +971,7 @@ class AppDatabase extends _$AppDatabase {
   final SyncBootstrap? _syncBootstrap;
 
   @override
-  int get schemaVersion => 13;
+  int get schemaVersion => 14;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -1049,6 +1056,11 @@ class AppDatabase extends _$AppDatabase {
         // and finance_entries. No existing row is read or written
         // (v13_sms_import.dart).
         await migrateToSmsImport(this, m);
+      }
+      if (from < 14) {
+        // 024 due dates: one nullable column on money_transactions, no
+        // existing row read or written (v14_due_date.dart).
+        await migrateToDueDate(this, m);
       }
     },
     beforeOpen: (details) async {

@@ -33,10 +33,10 @@ void main() {
     return db;
   }
 
-  test('schemaVersion is 13', () async {
+  test('schemaVersion is 14', () async {
     final db = AppDatabase.forTesting(NativeDatabase.memory());
     addTearDown(db.close);
-    expect(db.schemaVersion, 13);
+    expect(db.schemaVersion, 14);
   });
 
   test('v11 -> v12: the audit table and the repair flag exist, every '
@@ -65,7 +65,7 @@ void main() {
     final db = await open(raw);
     addTearDown(db.close);
 
-    expect(raw.select('PRAGMA user_version').single.values.single, 13);
+    expect(raw.select('PRAGMA user_version').single.values.single, 14);
     for (final t in tables) {
       expect(rows(raw, t), before[t], reason: t);
     }

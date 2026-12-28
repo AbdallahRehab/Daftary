@@ -67,6 +67,7 @@ void main() {
       'deleted_at': null,
       'client_created_at': '2026-09-21T14:13:23.120Z',
       'client_updated_at': '2026-09-21T14:15:00.000Z',
+      'due_on': null,
     });
     expect(wire['occurred_at'], endsWith('Z'));
     expect(wire['occurred_on'], matches(RegExp(r'^\d{4}-\d{2}-\d{2}$')));
@@ -76,6 +77,46 @@ void main() {
     expect(
       mapper.fromWire(overTheWire(mapper.toWire(row))),
       row.copyWith(date: dayOf(row.date)).toCompanion(false),
+    );
+  });
+
+  test('024: the due date travels as a calendar day and round-trips', () {
+    final due = DateTime(2026, 11, 1).millisecondsSinceEpoch;
+    final wire = overTheWire(
+      mapper.toWire(
+        row.copyWith(dueDate: Value(due), editedAt: const Value(null)),
+      ),
+    );
+    expect(wire['due_on'], '2026-11-01');
+    expect(mapper.fromWire(wire).dueDate, Value(due));
+  });
+
+  test('024: an edited row sends a cleared due date; a never-edited row '
+      'without one keeps its old shape', () {
+    expect(mapper.toWire(row), containsPair('due_on', null));
+    expect(
+      mapper.toWire(row.copyWith(editedAt: const Value(null))),
+      isNot(contains('due_on')),
+    );
+  });
+
+  test('024: no key from an older server keeps the local due date; a null '
+      'clears it; a malformed day is refused', () {
+    final local = row.copyWith(dueDate: const Value(1793480400000));
+    final wire = overTheWire(mapper.toWire(row));
+    expect(
+      mapper
+          .fromWire({...wire}..remove('due_on'), existingLocal: local)
+          .dueDate,
+      const Value(1793480400000),
+    );
+    expect(
+      mapper.fromWire(wire, existingLocal: local).dueDate,
+      const Value<int?>(null),
+    );
+    expect(
+      () => mapper.fromWire({...wire, 'due_on': 'soon'}),
+      throwsFormatException,
     );
   });
 

@@ -557,6 +557,8 @@ const _specs = {
     'deleted_at',
     // 027 (023): provenance joins the "same create" comparison.
     'import_source',
+    // 028 (024): the payback date.
+    'due_on',
   ]),
   SyncEntityType.transactionAudit: _EntitySpec(_Policy.append, [
     'transaction_id',

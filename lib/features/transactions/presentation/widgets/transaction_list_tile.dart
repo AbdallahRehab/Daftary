@@ -155,6 +155,12 @@ class TransactionListTile extends StatelessWidget {
           overflow: TextOverflow.ellipsis,
         ),
         _balanceAfterLabel(l10n, formatter),
+        switch (transaction.dueDate) {
+          final due? => l10n.dueDateOn(
+            AppDateFormatter(locale: locale).format(due),
+          ),
+          null => null,
+        },
       ),
       // Capped so a large amount or a large system font never squeezes the
       // direction/date out of the row; the amount scales down to fit rather
@@ -204,11 +210,17 @@ class TransactionListTile extends StatelessWidget {
     return l10n.balanceAfterSettled;
   }
 
-  /// Adds the balance after this row, and (023 FR-057) the "Imported from a
+  /// Adds the balance after this row, its due date (024), and (023 FR-057) the "Imported from a
   /// bank message" label for a record that came from one.
-  Widget _withDetails(Widget subtitle, String? balanceAfterLabel) {
+  Widget _withDetails(
+    Widget subtitle,
+    String? balanceAfterLabel,
+    String? dueLabel,
+  ) {
     final isSms = transaction.importSource?.isSms ?? false;
-    if (!isSms && balanceAfterLabel == null) return subtitle;
+    if (!isSms && balanceAfterLabel == null && dueLabel == null) {
+      return subtitle;
+    }
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       mainAxisSize: MainAxisSize.min,
@@ -216,6 +228,7 @@ class TransactionListTile extends StatelessWidget {
         subtitle,
         if (balanceAfterLabel != null)
           Text(balanceAfterLabel, style: AppTypography.label),
+        if (dueLabel != null) Text(dueLabel, style: AppTypography.label),
         if (isSms) const ImportedFromSmsLabel(),
       ],
     );

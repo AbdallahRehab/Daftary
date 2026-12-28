@@ -29,6 +29,7 @@ class TransactionFormState extends Equatable {
     this.pendingCurrency,
     this.possibleDuplicate,
     this.note,
+    this.dueDate,
     this.amountInvalid = false,
     this.personFailure,
     this.personSelectionRequired = false,
@@ -78,6 +79,9 @@ class TransactionFormState extends Equatable {
   final MoneyTransaction? possibleDuplicate;
   final String? note;
 
+  /// The agreed payback day (024), or `null`.
+  final DateTime? dueDate;
+
   /// Set by this cubit's own client-side "amount must be > 0" check
   /// (FR-005) — a flag rather than a message so the page can render it via
   /// `l10n.amountInvalidError` regardless of locale (T105).
@@ -112,6 +116,8 @@ class TransactionFormState extends Equatable {
     MoneyTransaction? possibleDuplicate,
     bool clearPossibleDuplicate = false,
     String? note,
+    DateTime? dueDate,
+    bool clearDueDate = false,
     bool? amountInvalid,
     bool clearAmountError = false,
     Failure? personFailure,
@@ -148,6 +154,7 @@ class TransactionFormState extends Equatable {
           ? null
           : (possibleDuplicate ?? this.possibleDuplicate),
       note: note ?? this.note,
+      dueDate: clearDueDate ? null : (dueDate ?? this.dueDate),
       amountInvalid: clearAmountError
           ? false
           : (amountInvalid ?? this.amountInvalid),
@@ -182,6 +189,7 @@ class TransactionFormState extends Equatable {
     pendingCurrency,
     possibleDuplicate,
     note,
+    dueDate,
     amountInvalid,
     personFailure,
     personSelectionRequired,

@@ -76,6 +76,7 @@ class TransactionAuditRowMapper {
     direction: t.direction,
     date: t.date,
     note: t.note,
+    dueDate: t.dueDate,
   );
 
   List<ChangeHistoryField>? _parse(String? json) {
@@ -92,6 +93,7 @@ class TransactionAuditRowMapper {
     final direction = decoded['direction'];
     final date = decoded['date'];
     final note = decoded['note'];
+    final dueDate = decoded['dueDate'];
     return _snapshot(
       amount: minor is int && code is String ? _money(minor, code) : null,
       direction: switch (direction) {
@@ -101,6 +103,9 @@ class TransactionAuditRowMapper {
       },
       date: date is int ? DateTime.fromMillisecondsSinceEpoch(date) : null,
       note: note is String ? note : null,
+      dueDate: dueDate is int
+          ? DateTime.fromMillisecondsSinceEpoch(dueDate)
+          : null,
     );
   }
 
@@ -109,6 +114,7 @@ class TransactionAuditRowMapper {
     required TransactionDirection? direction,
     required DateTime? date,
     required String? note,
+    required DateTime? dueDate,
   }) => [
     if (amount != null)
       ChangeHistoryField(label: l10n.amountLabel, value: amount),
@@ -126,6 +132,11 @@ class TransactionAuditRowMapper {
       ),
     if (note != null && note.isNotEmpty)
       ChangeHistoryField(label: l10n.changeHistoryNoteField, value: note),
+    if (dueDate != null)
+      ChangeHistoryField(
+        label: l10n.dueDateLabel,
+        value: AppDateFormatter(locale: _locale).format(dueDate),
+      ),
   ];
 
   /// An unknown (corrupted) currency code falls back to the raw minor units

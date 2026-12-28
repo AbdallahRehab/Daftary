@@ -6,6 +6,7 @@ import '../entities/money_transaction.dart';
 import '../entities/overview_summary.dart';
 import '../entities/person_balance.dart';
 import '../entities/transaction_audit_entry.dart';
+import '../entities/upcoming_repayment.dart';
 
 /// Domain/Data boundary for everything about a [MoneyTransaction] and the
 /// balances/overview derived from it (constitution Principle VI).
@@ -23,6 +24,7 @@ abstract class TransactionsRepository {
     required TransactionDirection direction,
     required DateTime date,
     String? note,
+    DateTime? dueDate,
   });
 
   /// Records a repayment against an existing balance (FR-011). Accepts an
@@ -48,6 +50,7 @@ abstract class TransactionsRepository {
     required TransactionDirection direction,
     required DateTime date,
     String? note,
+    DateTime? dueDate,
   });
 
   /// Soft-deletes a transaction after the caller has already shown the
@@ -130,6 +133,14 @@ abstract class TransactionsRepository {
   /// 021: [getOverview], re-read on the same tables as
   /// [watchPersonBalance] (FR-031).
   Stream<Either<Failure, OverviewSummary>> watchOverview();
+
+  /// Every unpaid loan with a due date, of people who are not archived,
+  /// soonest first (024). See `upcomingRepaymentsOf` for how repayments are
+  /// matched to loans.
+  Future<Either<Failure, List<UpcomingRepayment>>> getUpcomingRepayments();
+
+  /// Live [getUpcomingRepayments].
+  Stream<Either<Failure, List<UpcomingRepayment>>> watchUpcomingRepayments();
 
   /// Creates a `MoneyTransaction` with `kind = occasionContribution` linked
   /// to [occasionId] (008). Called only by `OccasionsRepositoryImpl` —

@@ -45,6 +45,7 @@ class MoneyTransaction extends Equatable {
     this.editedAt,
     this.deletedAt,
     this.importSource,
+    this.dueDate,
   });
 
   final String id;
@@ -105,6 +106,10 @@ class MoneyTransaction extends Equatable {
   /// imported".
   final ImportProvenance? importSource;
 
+  /// The day this loan is meant to be paid back (024), date-only. Only an
+  /// [TransactionKind.initialExchange] has one; `null` when none was agreed.
+  final DateTime? dueDate;
+
   /// How this row arrived, as one value (023 data-model §3.6, analysis M8):
   /// [RecordProvenance.ocr] when [source] is [TransactionSource.ocr],
   /// [RecordProvenance.sms] when [importSource] is SMS, else
@@ -148,5 +153,6 @@ class MoneyTransaction extends Equatable {
     editedAt,
     deletedAt,
     importSource,
+    dueDate,
   ];
 }

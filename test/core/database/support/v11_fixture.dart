@@ -33,12 +33,25 @@ void dropFinanceEntryAuditAdditions(Database raw) {
   }
 }
 
+/// Removes exactly what the 024 v14 step adds (nullable `due_date` on
+/// `money_transactions`), turning today's schema back into its v13 shape.
+/// Tolerates the column already being gone.
+void dropDueDateAddition(Database raw) {
+  final hasColumn = raw
+      .select('PRAGMA table_info("money_transactions")')
+      .any((c) => c['name'] == 'due_date');
+  if (hasColumn) {
+    raw.execute('ALTER TABLE money_transactions DROP COLUMN due_date;');
+  }
+}
+
 /// Removes exactly what the 023 v13 step adds (the five SMS import tables,
 /// their indexes going with them, and the nullable `import_source` column on
 /// `money_transactions` and `finance_entries`), turning today's schema back
 /// into its v12 shape. Tolerates any of those objects already being gone.
 /// `DROP COLUMN` works because `import_source` has no index.
 void dropSmsImportAdditions(Database raw) {
+  dropDueDateAddition(raw);
   raw.execute('DROP TABLE IF EXISTS pending_sms_imports;');
   raw.execute('DROP TABLE IF EXISTS sms_import_tombstones;');
   raw.execute('DROP TABLE IF EXISTS sms_sender_mutes;');
@@ -54,15 +67,17 @@ void dropSmsImportAdditions(Database raw) {
   }
 }
 
-/// [row] as a plain map without 023's `import_source` column, after
-/// checking that it is NULL. Lets the older "every existing row is
+/// [row] as a plain map without 023's `import_source` and 024's `due_date`
+/// columns, after checking that they are NULL. Lets the older "every existing row is
 /// unchanged" assertions keep comparing full rows across an upgrade that
 /// now also runs v13, which only adds that nullable column
 /// (`v13_migration_test.dart` covers the column itself).
 Map<String, Object?> withoutImportSource(Map<String, Object?> row) {
   expect(row['import_source'], isNull, reason: 'v13 must not backfill');
+  expect(row['due_date'], isNull, reason: 'v14 must not backfill');
   return {
     for (final entry in row.entries)
-      if (entry.key != 'import_source') entry.key: entry.value,
+      if (entry.key != 'import_source' && entry.key != 'due_date')
+        entry.key: entry.value,
   };
 }

@@ -122,6 +122,7 @@ class TransactionFormCubit extends Cubit<TransactionFormState> {
         ).format(transaction.amount),
         currency: transaction.amount.currency,
         note: transaction.note,
+        dueDate: transaction.dueDate,
       ),
     );
   }
@@ -226,6 +227,11 @@ class TransactionFormCubit extends Cubit<TransactionFormState> {
     emit(state.copyWith(date: date));
   }
 
+  /// The day the money is to be paid back (024); `null` removes it.
+  void dueDateChanged(DateTime? dueDate) {
+    emit(state.copyWith(dueDate: dueDate, clearDueDate: dueDate == null));
+  }
+
   void noteChanged(String note) {
     emit(state.copyWith(note: note));
   }
@@ -328,6 +334,7 @@ class TransactionFormCubit extends Cubit<TransactionFormState> {
             direction: state.direction,
             date: state.date,
             note: state.note,
+            dueDate: state.dueDate,
           )
         : await _addTransaction(
             idempotencyKey: state.idempotencyKey,
@@ -336,6 +343,7 @@ class TransactionFormCubit extends Cubit<TransactionFormState> {
             direction: state.direction,
             date: state.date,
             note: state.note,
+            dueDate: state.dueDate,
           );
 
     // The form may have been popped (e.g. the user navigated away) while

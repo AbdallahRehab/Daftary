@@ -145,10 +145,10 @@ void main() {
     expect(columnsOf(raw, 'finance_entries'), contains('import_source'));
   }
 
-  test('schemaVersion is 13', () async {
+  test('schemaVersion is 14', () async {
     final db = AppDatabase.forTesting(NativeDatabase.memory());
     addTearDown(db.close);
-    expect(db.schemaVersion, 13);
+    expect(db.schemaVersion, 14);
   });
 
   test(
@@ -164,7 +164,7 @@ void main() {
       final db = await open(raw);
       addTearDown(db.close);
 
-      expect(userVersion(raw), 13);
+      expect(userVersion(raw), 14);
       expectV13Objects(raw);
       final after = snapshot(raw)..remove('finance_entry_audits');
       expect(after.keys.toSet(), before.keys.toSet());
@@ -218,7 +218,7 @@ void main() {
     final db = await open(raw);
     addTearDown(db.close);
 
-    expect(userVersion(raw), 13);
+    expect(userVersion(raw), 14);
     expectV13Objects(raw);
     final after = snapshot(raw);
     for (final table in before.keys) {
@@ -228,8 +228,8 @@ void main() {
     expect(t1.single['amount_minor_units'], 9007199254740993);
     expect(t1.single['import_source'], isNull);
 
-    // Same columns, types, defaults and keys as `onCreate` produces, and
-    // `import_source` is the last column in both.
+    // Same columns, types, defaults and keys as `onCreate` produces, in the
+    // same order: `import_source`, then v14's `due_date`.
     final fresh = sqlite3.openInMemory();
     addTearDown(fresh.close);
     final freshDb = AppDatabase.forTesting(
@@ -247,7 +247,10 @@ void main() {
     for (final index in smsIndexes) {
       expect(indexShape(raw, index), indexShape(fresh, index), reason: index);
     }
-    expect(columnsOf(raw, 'money_transactions').last, 'import_source');
+    expect(columnsOf(raw, 'money_transactions').reversed.take(2), [
+      'due_date',
+      'import_source',
+    ]);
     expect(columnsOf(raw, 'finance_entries').last, 'import_source');
     expect(
       raw
@@ -283,7 +286,7 @@ void main() {
     final second = await open(raw);
     addTearDown(second.close);
 
-    expect(userVersion(raw), 13);
+    expect(userVersion(raw), 14);
     expect(snapshot(raw), afterFirst);
     expect(
       raw.select(
@@ -305,7 +308,7 @@ void main() {
     final db = await open(raw);
     addTearDown(db.close);
 
-    expect(userVersion(raw), 13);
+    expect(userVersion(raw), 14);
     expectV13Objects(raw);
     expect(snapshot(raw), before);
   });
@@ -339,7 +342,7 @@ void main() {
     raw.execute('DROP TABLE pending_sms_imports;');
     final retry = await open(raw);
     addTearDown(retry.close);
-    expect(userVersion(raw), 13);
+    expect(userVersion(raw), 14);
     expectV13Objects(raw);
   });
 

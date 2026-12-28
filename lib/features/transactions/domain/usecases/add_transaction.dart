@@ -22,6 +22,7 @@ class AddTransaction {
     required TransactionDirection direction,
     required DateTime date,
     String? note,
+    DateTime? dueDate,
   }) {
     return _repository.addTransaction(
       idempotencyKey: idempotencyKey,
@@ -30,6 +31,7 @@ class AddTransaction {
       direction: direction,
       date: date,
       note: note,
+      dueDate: dueDate,
     );
   }
 }

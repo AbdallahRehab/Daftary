@@ -71,6 +71,7 @@
   "@appTitle": {},
   "commonSave": "Save",
   "commonCancel": "Cancel",
+  "commonMoreActions": "More",
   "commonDelete": "Delete",
   "commonEdit": "Edit",
   "commonArchive": "Archive",
@@ -244,6 +245,32 @@
   "balanceAfterSettled": "After this, you're settled",
   "statementShareAction": "Send statement",
   "statementShareFailed": "Couldn't open sharing. Try again.",
+  "forgiveAction": "Forgive what is left",
+  "forgivenByThemAction": "They forgave what is left",
+  "forgiveConfirmMessage": "{name} will no longer owe you {amount}. It stays in the history as forgiven, not paid.",
+  "@forgiveConfirmMessage": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "forgivenByThemConfirmMessage": "You will no longer owe {name} {amount}. It stays in the history as forgiven, not paid.",
+  "@forgivenByThemConfirmMessage": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "forgiveConfirmAction": "Forgive",
+  "forgivenLabel": "Forgiven",
   "statementPageTitle": "Statement",
   "statementShareImageAction": "Send as picture",
   "statementShareTextAction": "Send as text",
@@ -302,6 +329,22 @@
   },
   "statementYouGave": "You gave me {amount}",
   "@statementYouGave": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "statementILetGo": "I forgave you {amount}",
+  "@statementILetGo": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "statementYouLetGo": "You forgave me {amount}",
+  "@statementYouLetGo": {
     "placeholders": {
       "amount": {
         "type": "String"

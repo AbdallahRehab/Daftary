@@ -36,6 +36,11 @@ class PersonStatement {
 
     String what(MoneyTransaction t) {
       final amount = money(t.amount);
+      if (t.isForgiven) {
+        return t.direction == TransactionDirection.received
+            ? l10n.statementILetGo(amount)
+            : l10n.statementYouLetGo(amount);
+      }
       final moved = t.direction == TransactionDirection.given
           ? l10n.statementIGave(amount)
           : l10n.statementYouGave(amount);

@@ -110,7 +110,12 @@ class TransactionListTile extends StatelessWidget {
                 color: financeColors.neutralSurface,
                 borderRadius: BorderRadius.circular(AppRadius.sm),
               ),
-              child: Text(l10n.repaymentLabel, style: AppTypography.label),
+              child: Text(
+                transaction.isForgiven
+                    ? l10n.forgivenLabel
+                    : l10n.repaymentLabel,
+                style: AppTypography.label,
+              ),
             ),
           if (showOccasion)
             Semantics(

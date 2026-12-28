@@ -137,6 +137,42 @@ class TransactionsRepositoryImpl implements TransactionsRepository {
   }
 
   @override
+  Future<Either<Failure, Unit>> forgiveBalance(String personId) async {
+    try {
+      // The balance is read and settled in one transaction, so a second tap
+      // finds nothing left and records nothing.
+      await _db.transaction(() async {
+        final nets = await _dao.netBalanceMinorUnitsByCurrency(personId);
+        final now = DateTime.now();
+        for (final MapEntry(key: code, value: net) in nets.entries) {
+          if (net == 0) continue;
+          await _insertWithCreatedAudit(
+            db.MoneyTransactionsCompanion.insert(
+              id: _uuid.v4(),
+              idempotencyKey: _uuid.v4(),
+              personId: personId,
+              amountMinorUnits: net.abs(),
+              currencyCode: db.Value(code),
+              direction:
+                  (net > 0
+                          ? TransactionDirection.received
+                          : TransactionDirection.given)
+                      .dbValue,
+              kind: TransactionKind.repayment.dbValue,
+              isForgiven: const db.Value(true),
+              date: _dateOnlyMillis(now),
+              createdAt: now.millisecondsSinceEpoch,
+            ),
+          );
+        }
+      });
+      return const Right(unit);
+    } catch (e) {
+      return Left(CacheFailure('Failed to forgive the balance: $e'));
+    }
+  }
+
+  @override
   Future<Either<Failure, MoneyTransaction>> editTransaction({
     required String transactionId,
     required Money amount,

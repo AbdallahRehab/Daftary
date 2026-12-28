@@ -204,6 +204,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get commonCancel => 'Cancel';
 
   @override
+  String get commonMoreActions => 'More';
+
+  @override
   String get commonDelete => 'Delete';
 
   @override
@@ -506,6 +509,28 @@ class AppLocalizationsEn extends AppLocalizations {
   String get statementShareFailed => 'Couldn\'t open sharing. Try again.';
 
   @override
+  String get forgiveAction => 'Forgive what is left';
+
+  @override
+  String get forgivenByThemAction => 'They forgave what is left';
+
+  @override
+  String forgiveConfirmMessage(String name, String amount) {
+    return '$name will no longer owe you $amount. It stays in the history as forgiven, not paid.';
+  }
+
+  @override
+  String forgivenByThemConfirmMessage(String name, String amount) {
+    return 'You will no longer owe $name $amount. It stays in the history as forgiven, not paid.';
+  }
+
+  @override
+  String get forgiveConfirmAction => 'Forgive';
+
+  @override
+  String get forgivenLabel => 'Forgiven';
+
+  @override
   String get statementPageTitle => 'Statement';
 
   @override
@@ -569,6 +594,16 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String statementYouGave(String amount) {
     return 'You gave me $amount';
+  }
+
+  @override
+  String statementILetGo(String amount) {
+    return 'I forgave you $amount';
+  }
+
+  @override
+  String statementYouLetGo(String amount) {
+    return 'You forgave me $amount';
   }
 
   @override

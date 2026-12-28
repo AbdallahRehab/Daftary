@@ -214,6 +214,16 @@ class PersonDetailCubit extends Cubit<PersonDetailState> {
     await deleteTransaction(pending.transaction.id);
   }
 
+  /// 024: lets go of what is left between the two, after the page has asked.
+  /// The live subscriptions then show the settled balance.
+  Future<void> forgiveBalance() async {
+    final personId = _personId;
+    if (personId == null) return;
+    final result = await _transactionsRepository.forgiveBalance(personId);
+    if (isClosed) return;
+    result.match((failure) => emit(state.copyWith(failure: failure)), (_) {});
+  }
+
   /// Soft-deletes [transactionId] (after the caller has already shown the
   /// "cannot be undone" confirmation, FR-016). The live subscriptions then
   /// recalculate the balance and drop the row (US6 Acceptance Scenario 2).

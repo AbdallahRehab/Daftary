@@ -198,6 +198,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get commonCancel => 'إلغاء';
 
   @override
+  String get commonMoreActions => 'المزيد';
+
+  @override
   String get commonDelete => 'حذف';
 
   @override
@@ -497,6 +500,28 @@ class AppLocalizationsAr extends AppLocalizations {
   String get statementShareFailed => 'المشاركة مفتحتش. جرّب تاني.';
 
   @override
+  String get forgiveAction => 'سامح في الباقي';
+
+  @override
+  String get forgivenByThemAction => 'سامحني في الباقي';
+
+  @override
+  String forgiveConfirmMessage(String name, String amount) {
+    return '$name مش هيبقى عليه ليك $amount. هتفضل مكتوبة في السجل إنها مسامحة، مش سداد.';
+  }
+
+  @override
+  String forgivenByThemConfirmMessage(String name, String amount) {
+    return 'مش هيبقى عليك لـ$name $amount. هتفضل مكتوبة في السجل إنها مسامحة، مش سداد.';
+  }
+
+  @override
+  String get forgiveConfirmAction => 'سامح';
+
+  @override
+  String get forgivenLabel => 'مسامحة';
+
+  @override
   String get statementPageTitle => 'كشف الحساب';
 
   @override
@@ -561,6 +586,16 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String statementYouGave(String amount) {
     return 'إنت اديتني $amount';
+  }
+
+  @override
+  String statementILetGo(String amount) {
+    return 'سامحتك في $amount';
+  }
+
+  @override
+  String statementYouLetGo(String amount) {
+    return 'سامحتني في $amount';
   }
 
   @override

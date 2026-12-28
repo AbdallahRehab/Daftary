@@ -431,6 +431,12 @@ abstract class AppLocalizations {
   /// **'Cancel'**
   String get commonCancel;
 
+  /// No description provided for @commonMoreActions.
+  ///
+  /// In en, this message translates to:
+  /// **'More'**
+  String get commonMoreActions;
+
   /// No description provided for @commonDelete.
   ///
   /// In en, this message translates to:
@@ -971,6 +977,42 @@ abstract class AppLocalizations {
   /// **'Couldn\'t open sharing. Try again.'**
   String get statementShareFailed;
 
+  /// No description provided for @forgiveAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Forgive what is left'**
+  String get forgiveAction;
+
+  /// No description provided for @forgivenByThemAction.
+  ///
+  /// In en, this message translates to:
+  /// **'They forgave what is left'**
+  String get forgivenByThemAction;
+
+  /// No description provided for @forgiveConfirmMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} will no longer owe you {amount}. It stays in the history as forgiven, not paid.'**
+  String forgiveConfirmMessage(String name, String amount);
+
+  /// No description provided for @forgivenByThemConfirmMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'You will no longer owe {name} {amount}. It stays in the history as forgiven, not paid.'**
+  String forgivenByThemConfirmMessage(String name, String amount);
+
+  /// No description provided for @forgiveConfirmAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Forgive'**
+  String get forgiveConfirmAction;
+
+  /// No description provided for @forgivenLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Forgiven'**
+  String get forgivenLabel;
+
   /// No description provided for @statementPageTitle.
   ///
   /// In en, this message translates to:
@@ -1060,6 +1102,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'You gave me {amount}'**
   String statementYouGave(String amount);
+
+  /// No description provided for @statementILetGo.
+  ///
+  /// In en, this message translates to:
+  /// **'I forgave you {amount}'**
+  String statementILetGo(String amount);
+
+  /// No description provided for @statementYouLetGo.
+  ///
+  /// In en, this message translates to:
+  /// **'You forgave me {amount}'**
+  String statementYouLetGo(String amount);
 
   /// No description provided for @statementYouOweMe.
   ///

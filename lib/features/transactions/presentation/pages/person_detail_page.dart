@@ -5,7 +5,9 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import '../../../../core/design_system/app_confirm_dialog.dart';
 import '../../../../core/design_system/app_empty_view.dart';
+import '../../../../core/design_system/app_row_menu.dart';
 import '../../../../core/design_system/glass/app_fab.dart';
 import '../../../../core/design_system/glass/app_glass_insets.dart';
 import '../../../../core/design_system/glass/app_scaffold.dart';
@@ -94,6 +96,19 @@ class _PersonDetailView extends StatelessWidget {
             icon: const Icon(Icons.edit_outlined),
             tooltip: l10n.commonEdit,
             onPressed: () => _editPerson(context),
+          ),
+          BlocSelector<PersonDetailCubit, PersonDetailState, int>(
+            selector: (state) => _balanceSign(state.balance),
+            builder: (context, sign) => sign == 0
+                ? const SizedBox.shrink()
+                : AppRowMenu(
+                    tooltip: l10n.commonMoreActions,
+                    icon: Icons.volunteer_activism_outlined,
+                    label: sign > 0
+                        ? l10n.forgiveAction
+                        : l10n.forgivenByThemAction,
+                    onSelected: () => unawaited(_forgive(context)),
+                  ),
           ),
         ],
       ),
@@ -335,6 +350,40 @@ class _PersonDetailView extends StatelessWidget {
 
   Future<void> _recordRepayment(BuildContext context) =>
       context.push('/people/$personId/repayment');
+
+  /// 1 when the person owes the user in every currency, -1 when the user
+  /// owes them in every currency, 0 when settled or mixed: letting go of a
+  /// mixed balance would settle debts in both directions at once.
+  static int _balanceSign(PersonBalance? balance) {
+    final signs = {
+      for (final net in balance?.nativeNets ?? const <Money>[])
+        if (!net.isZero) net.minorUnits.sign,
+    };
+    return signs.length == 1 ? signs.single : 0;
+  }
+
+  Future<void> _forgive(BuildContext context) async {
+    final l10n = AppLocalizations.of(context)!;
+    final cubit = context.read<PersonDetailCubit>();
+    final balance = cubit.state.balance;
+    if (balance == null) return;
+    final name = cubit.state.person?.name ?? '';
+    final amount = formatNativeNets(
+      balance.nativeNets,
+      locale: Localizations.localeOf(context).languageCode,
+    );
+    final theyOwe = _balanceSign(balance) > 0;
+    final confirmed = await showAppConfirmDialog(
+      context,
+      title: theyOwe ? l10n.forgiveAction : l10n.forgivenByThemAction,
+      message: theyOwe
+          ? l10n.forgiveConfirmMessage(name, amount)
+          : l10n.forgivenByThemConfirmMessage(name, amount),
+      confirmLabel: l10n.forgiveConfirmAction,
+      cancelLabel: l10n.commonCancel,
+    );
+    if (confirmed) await cubit.forgiveBalance();
+  }
 
   /// Screenshots are blocked by default, so this is how a balance is sent
   /// to the person it is with.

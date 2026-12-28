@@ -40,6 +40,11 @@ abstract class TransactionsRepository {
     String? note,
   });
 
+  /// 024: settles what is left with [personId], in every currency, as
+  /// repayments marked [MoneyTransaction.isForgiven]. Records nothing when
+  /// they are already settled.
+  Future<Either<Failure, Unit>> forgiveBalance(String personId);
+
   /// Edits amount/direction/date/note of an existing transaction (FR-015).
   /// `kind` is never accepted here — it is immutable after creation
   /// (Clarifications). Sets `editedAt` and appends a `TransactionAuditEntry`

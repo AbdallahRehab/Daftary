@@ -15,6 +15,7 @@ void main() {
     TransactionDirection direction, {
     TransactionKind kind = TransactionKind.initialExchange,
     bool counts = true,
+    bool forgiven = false,
   }) => MoneyTransaction(
     id: 't$day',
     idempotencyKey: 'k$day',
@@ -26,6 +27,7 @@ void main() {
     date: DateTime(2026, 9, day),
     createdAt: DateTime(2026, 9, day),
     countsTowardBalance: counts,
+    isForgiven: forgiven,
   );
   const given = TransactionDirection.given;
   const received = TransactionDirection.received;
@@ -82,5 +84,27 @@ void main() {
     ], locale: 'ar');
     expect(text, contains('كشف حساب: Ahmed'));
     expect(text, endsWith('كده إحنا خالصين.'));
+  });
+
+  test('024: a forgiven amount is not called a payment', () {
+    final lines = PersonStatement.of(
+      l10n: lookupAppLocalizations(const Locale('en')),
+      locale: 'en',
+      personName: 'Ahmed',
+      history: [
+        row(1, const Money.egp(10000), given),
+        row(
+          2,
+          const Money.egp(10000),
+          TransactionDirection.received,
+          kind: TransactionKind.repayment,
+          forgiven: true,
+        ),
+      ],
+      asOf: DateTime(2026, 9, 30),
+    );
+    expect(lines.lines.last.what, contains('I forgave you'));
+    expect(lines.lines.last.what, isNot(contains('You gave me')));
+    expect(lines.closing, ["We're all settled."]);
   });
 }

@@ -21,5 +21,9 @@ import UserNotifications
     if let registrar = engineBridge.pluginRegistry.registrar(forPlugin: "SecurityPlugin") {
       SecurityPlugin.register(with: registrar)
     }
+    // 024: picks one contact without a contacts permission.
+    if let registrar = engineBridge.pluginRegistry.registrar(forPlugin: "ContactPlugin") {
+      ContactPlugin.register(with: registrar)
+    }
   }
 }

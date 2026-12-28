@@ -677,6 +677,18 @@ abstract class AppLocalizations {
   /// **'Phone number (optional)'**
   String get phoneLabel;
 
+  /// No description provided for @contactPickAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick from contacts'**
+  String get contactPickAction;
+
+  /// No description provided for @contactPickFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t open your contacts. Type the number instead.'**
+  String get contactPickFailed;
+
   /// No description provided for @relationshipTagLabel.
   ///
   /// In en, this message translates to:

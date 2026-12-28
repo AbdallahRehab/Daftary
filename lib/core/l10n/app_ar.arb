@@ -97,6 +97,8 @@
   "nameRequiredError": "أدخل الاسم",
   "personRequiredError": "اختر شخصًا أو أنشئ شخصًا جديدًا",
   "phoneLabel": "رقم الهاتف (اختياري)",
+  "contactPickAction": "اختار من جهات الاتصال",
+  "contactPickFailed": "ماقدرناش نفتح جهات الاتصال. اكتب الرقم بنفسك.",
   "relationshipTagLabel": "العلاقة (اختياري)",
   "notesLabel": "ملاحظات (اختياري)",
   "deletePersonAction": "حذف الشخص",

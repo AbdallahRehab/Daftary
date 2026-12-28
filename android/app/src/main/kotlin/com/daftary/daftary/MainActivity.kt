@@ -30,5 +30,7 @@ class MainActivity : FlutterFragmentActivity() {
         // permission, and without READ_SMS the inbox/permission methods
         // answer `unavailable` (sms-platform-channel.md).
         flutterEngine.plugins.add(SmsPlugin())
+        // 024: picks one contact without a contacts permission.
+        flutterEngine.plugins.add(ContactPlugin())
     }
 }

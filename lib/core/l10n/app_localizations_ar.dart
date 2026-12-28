@@ -333,6 +333,13 @@ class AppLocalizationsAr extends AppLocalizations {
   String get phoneLabel => 'رقم الهاتف (اختياري)';
 
   @override
+  String get contactPickAction => 'اختار من جهات الاتصال';
+
+  @override
+  String get contactPickFailed =>
+      'ماقدرناش نفتح جهات الاتصال. اكتب الرقم بنفسك.';
+
+  @override
   String get relationshipTagLabel => 'العلاقة (اختياري)';
 
   @override

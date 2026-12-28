@@ -68,6 +68,7 @@ class _CallerPageState extends State<_CallerPage> {
                 Person(
                   id: 'p1',
                   name: 'Ahmed',
+                  phoneNumber: '01012345678',
                   isArchived: false,
                   createdAt: DateTime(2026),
                   updatedAt: DateTime(2026),
@@ -152,4 +153,47 @@ void main() {
       expect(find.text('reloadCount: 1'), findsOneWidget);
     },
   );
+
+  testWidgets('024: editing starts from the saved details, and clearing the '
+      'number removes it', (tester) async {
+    when(
+      () => peopleRepository.editPerson(
+        personId: any(named: 'personId'),
+        name: any(named: 'name'),
+        phoneNumber: any(named: 'phoneNumber'),
+        relationshipTag: any(named: 'relationshipTag'),
+        notes: any(named: 'notes'),
+      ),
+    ).thenAnswer(
+      (_) async => Right(
+        Person(
+          id: 'p1',
+          name: 'Ahmed',
+          isArchived: false,
+          createdAt: DateTime(2026),
+          updatedAt: DateTime(2026),
+        ),
+      ),
+    );
+    await tester.pumpWidget(_wrap());
+    await tester.tap(find.text('Open Edit'));
+    await tester.pumpAndSettle();
+    expect(find.widgetWithText(TextField, 'Ahmed'), findsOneWidget);
+
+    await tester.enterText(find.widgetWithText(TextField, '01012345678'), '');
+    final save = find.byType(AppButton);
+    await tester.ensureVisible(save);
+    await tester.tap(save);
+    await tester.pumpAndSettle();
+
+    verify(
+      () => peopleRepository.editPerson(
+        personId: 'p1',
+        name: 'Ahmed',
+        phoneNumber: null,
+        relationshipTag: null,
+        notes: null,
+      ),
+    ).called(1);
+  });
 }

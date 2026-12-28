@@ -341,6 +341,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get phoneLabel => 'Phone number (optional)';
 
   @override
+  String get contactPickAction => 'Pick from contacts';
+
+  @override
+  String get contactPickFailed =>
+      'Couldn\'t open your contacts. Type the number instead.';
+
+  @override
   String get relationshipTagLabel => 'Relationship (optional)';
 
   @override

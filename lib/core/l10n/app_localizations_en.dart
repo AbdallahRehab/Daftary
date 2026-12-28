@@ -280,7 +280,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get filterYouOweThem => 'You owe them';
 
   @override
-  String get filterSettled => 'Settled';
+  String get filterSettled => 'All square';
 
   @override
   String get emptyPeopleTitle => 'No people yet';
@@ -415,7 +415,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get directionGiven => 'I gave';
 
   @override
-  String get directionReceived => 'I received';
+  String get directionReceived => 'I got';
 
   @override
   String get dateLabel => 'Date';
@@ -439,10 +439,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get repaymentLabel => 'Repayment';
 
   @override
-  String get repaymentFormTitle => 'Record repayment';
+  String get repaymentFormTitle => 'Pay back part or all';
 
   @override
-  String get recordRepaymentAction => 'Record repayment';
+  String get recordRepaymentAction => 'Record a payback';
 
   @override
   String personDetailTheyOweYou(String name, String amount) {
@@ -455,7 +455,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get personDetailSettled => 'Settled';
+  String get personDetailSettled => 'All square';
 
   @override
   String balanceAfterTheyOweYou(String amount) {
@@ -534,10 +534,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get overviewTitle => 'Overview';
 
   @override
-  String get overviewTotalOwedToYou => 'Total owed to you';
+  String get overviewTotalOwedToYou => 'Others owe you';
 
   @override
-  String get overviewTotalYouOwe => 'Total you owe';
+  String get overviewTotalYouOwe => 'You owe others';
 
   @override
   String get overviewSectionTheyOweYou => 'They owe you';
@@ -546,11 +546,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get overviewSectionYouOweThem => 'You owe them';
 
   @override
-  String get overviewAllSettledTitle => 'Everything is settled';
+  String get overviewAllSettledTitle => 'All square with everyone';
 
   @override
   String get overviewAllSettledMessage =>
-      'You have no outstanding balances with anyone right now.';
+      'Nobody owes you and you owe nobody right now.';
 
   @override
   String get archivedLabel => 'Archived';
@@ -774,7 +774,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get financeSummaryTotalExpense => 'Total expenses';
 
   @override
-  String get financeSummaryNet => 'Net';
+  String get financeSummaryNet => 'Left over';
+
+  @override
+  String get financeOverspentLabel => 'You spent more than you earned';
 
   @override
   String get financeBreakdownTitle => 'By category';
@@ -797,7 +800,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get financeClearFiltersAction => 'Clear filters';
 
   @override
-  String get financeEmptyTitle => 'No entries yet';
+  String get financeEmptyTitle => 'No income or expenses yet';
 
   @override
   String get financeEmptyMessage =>
@@ -1347,7 +1350,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get syncKindFinanceCategory => 'Category';
 
   @override
-  String get syncKindFinanceEntry => 'Finance entry';
+  String get syncKindFinanceEntry => 'Income or expense';
 
   @override
   String get syncKindExchangeRate => 'Exchange rate';
@@ -1865,25 +1868,25 @@ class AppLocalizationsEn extends AppLocalizations {
   String get occasionParticipantUpdateAction => 'Save changes';
 
   @override
-  String get occasionDetailTotalReceived => 'Total received';
+  String get occasionDetailTotalReceived => 'Received';
 
   @override
-  String get occasionDetailTotalGiven => 'Total given';
+  String get occasionDetailTotalGiven => 'Given';
 
   @override
-  String get occasionDetailNet => 'Net';
+  String get occasionDetailNet => 'Difference';
 
   @override
-  String get occasionSettlementSettled => 'Settled';
+  String get occasionSettlementSettled => 'Money in = money out';
 
   @override
   String occasionSettlementMoreReceived(String amount) {
-    return '$amount more received than given';
+    return 'You got $amount more than you gave';
   }
 
   @override
   String occasionSettlementMoreGiven(String amount) {
-    return '$amount more given than received';
+    return 'You gave $amount more than you got';
   }
 
   @override
@@ -2554,14 +2557,14 @@ class AppLocalizationsEn extends AppLocalizations {
   String get budgetExpectedIncomeDisplay => 'Expected income';
 
   @override
-  String get budgetUnbudgetedTitle => 'Unbudgeted spending';
+  String get budgetUnbudgetedTitle => 'Spending outside the budget';
 
   @override
   String get budgetUnbudgetedMessage =>
       'Spent this month in categories that aren\'t in your budget.';
 
   @override
-  String get budgetUnbudgetedTotalLabel => 'Total unbudgeted';
+  String get budgetUnbudgetedTotalLabel => 'Total outside the budget';
 
   @override
   String get budgetRateNeededBadge => 'Rate needed';
@@ -2597,7 +2600,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get homeFinanceExpenses => 'Expenses';
 
   @override
-  String get homeFinanceNet => 'Net';
+  String get homeFinanceNet => 'Left over';
 
   @override
   String get homeQuickActionsTitle => 'Quick actions';
@@ -2612,10 +2615,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get homeQuickAddPerson => 'Add person';
 
   @override
-  String get homeQuickMoneyReceived => 'Money received';
+  String get homeQuickMoneyReceived => 'Money I got';
 
   @override
-  String get homeQuickMoneyGiven => 'Money given';
+  String get homeQuickMoneyGiven => 'Money I gave';
 
   @override
   String get homeQuickAddOccasion => 'Add occasion';
@@ -2695,7 +2698,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get reportsExpenses => 'Expenses';
 
   @override
-  String get reportsNet => 'Net';
+  String get reportsNet => 'Left over';
 
   @override
   String get reportsPeriodThisMonth => 'This month';
@@ -2739,7 +2742,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get exportDescription =>
-      'Create one CSV file containing a complete copy of your data: people, transactions, income and expense entries, categories, and settings. The file is created on your device and you choose where to send it.';
+      'Create one CSV file containing a complete copy of your data: people, transactions, income and expense entries, categories, occasions, budgets, savings goals and contributions, exchange rates, change history, and settings. The file is created on your device and you choose where to send it.';
 
   @override
   String get exportGenerateAction => 'Create export file';
@@ -2909,7 +2912,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get deleteDataWarningMessage =>
-      'This will permanently delete all of your people, transactions, occasions, scans, income and expense entries, categories, budgets, and settings from this device — and your cloud backup, if you use one. This cannot be undone. Consider exporting your data first.';
+      'This will permanently delete all of your people, transactions, occasions, scans, income and expense entries, categories, budgets, savings goals, exchange rates, change history, assistant conversations, and settings from this device — and your cloud backup, if you use one. This cannot be undone. Consider exporting your data first.';
 
   @override
   String get deleteDataExportFirstAction => 'Export my data first';
@@ -3529,7 +3532,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get savingsRetryAction => 'Try again';
 
   @override
-  String get savingsEntryContribution => 'Contribution';
+  String get savingsEntryContribution => 'Added';
 
   @override
   String get savingsEntryWithdrawal => 'Withdrawal';
@@ -3539,7 +3542,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String savingsEntryConvertedAmount(String amount) {
-    return 'Counted as $amount';
+    return 'After conversion: $amount';
   }
 
   @override
@@ -3568,7 +3571,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get savingsContributionFormWithdrawTitle => 'Withdraw money';
 
   @override
-  String get savingsContributionFormEditTitle => 'Edit entry';
+  String get savingsContributionFormEditTitle => 'Edit amount';
 
   @override
   String get savingsContributionAmountLabel => 'Amount';

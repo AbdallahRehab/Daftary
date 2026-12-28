@@ -162,7 +162,7 @@ void main() {
     await tester.pumpWidget(wrap(const PersonDetailPage(personId: 'p1')));
     await tester.pumpAndSettle();
 
-    expect(find.text('Settled'), findsWidgets);
+    expect(find.text('All square'), findsWidgets);
   });
 
   testWidgets(

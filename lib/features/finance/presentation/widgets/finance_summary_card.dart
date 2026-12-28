@@ -75,7 +75,9 @@ class FinanceSummaryCard extends StatelessWidget {
           const Divider(height: 1),
           const SizedBox(height: AppSpacing.md),
           _SummaryFigure(
-            label: l10n.financeSummaryNet,
+            label: net.isNegative
+                ? l10n.financeOverspentLabel
+                : l10n.financeSummaryNet,
             // Signed on purpose: `EgpFormatter.format` renders the minus,
             // so an overspent period is never mistaken for a surplus.
             value: formatter.formatWithSymbol(net),

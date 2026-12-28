@@ -188,7 +188,7 @@ void main() {
     );
 
     await tester.scrollUntilVisible(find.byType(UnbudgetedSpendingCard), 200);
-    expect(find.text('Unbudgeted spending'), findsOneWidget);
+    expect(find.text('Spending outside the budget'), findsOneWidget);
     expect(find.text('Fuel'), findsOneWidget);
   });
 

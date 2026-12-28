@@ -92,7 +92,9 @@ class FinanceSnapshotCard extends StatelessWidget {
             ),
             _FigureRow(
               icon: Icons.account_balance_wallet_outlined,
-              label: l10n.homeFinanceNet,
+              label: net.isNegative
+                  ? l10n.financeOverspentLabel
+                  : l10n.homeFinanceNet,
               amount: net,
               color: net.isZero
                   ? financeColors.neutral

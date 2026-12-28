@@ -422,7 +422,7 @@ void main() {
       await tester.pumpWidget(_wrap(locale: const Locale('en')));
       await tester.pumpAndSettle();
       await search(tester, 'Search people', 'zzz');
-      await tester.tap(find.text('Settled'));
+      await tester.tap(find.text('All square'));
       await tester.pumpAndSettle();
       expect(find.text('No matching people'), findsOneWidget);
 

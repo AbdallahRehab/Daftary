@@ -189,7 +189,7 @@ Both migrations are safe before any 1.1.0 install exists: 025 only switches savi
   - **Accept**: Every `arbKey` exists in both ARB files. The `personDetailSettled`/`occasionSettlementSettled` clash is listed. The RTL issues from T017 are listed per screen.
   - **Tests**: n/a
   - **Deps**: T017
-- [ ] T023 [US4] **Owner sign-off gate**: have a native Egyptian Arabic speaker review the §8 table, then record the owner's approve or amend decision per row in a `Decision` column of §8 in `specs/022-financial-trust-audit/audit.md`
+- [X] T023 [US4] **Owner sign-off gate**: have a native Egyptian Arabic speaker review the §8 table, then record the owner's approve or amend decision per row in a `Decision` column of §8 in `specs/022-financial-trust-audit/audit.md`
   - **Type · Priority · Layer**: Decision · P2 · Product
   - **Expected**: Only approved values are applied (plan E1 gate).
   - **Accept**: Every row is marked "approved", "amended to …" or "keep current". The date and approver are recorded.
@@ -620,7 +620,7 @@ Both migrations are safe before any 1.1.0 install exists: 025 only switches savi
   - **Accept**: Fails on `main`.
   - **Tests**: this is the test
   - **Deps**: T023
-- [ ] T078 [US9] Apply the **approved** §8 values (only the ARB *values*; no key renames and no placeholder changes) to `lib/core/l10n/app_ar.arb` and `lib/core/l10n/app_en.arb`, run `gen-l10n`, regenerate the affected goldens, and review every diff
+- [X] T078 [US9] Apply the **approved** §8 values (only the ARB *values*; no key renames and no placeholder changes) to `lib/core/l10n/app_ar.arb` and `lib/core/l10n/app_en.arb`, run `gen-l10n`, regenerate the affected goldens, and review every diff
   - **Type · Priority · Layer**: L10n/UX · P2 · Presentation
   - **Expected**: CHK035 passes.
   - **Accept**: T077 passes. Golden diffs appear only on screens that show a changed key, checked in RTL and LTR.

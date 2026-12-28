@@ -93,7 +93,7 @@
   "filterAll": "All",
   "filterTheyOweYou": "They owe you",
   "filterYouOweThem": "You owe them",
-  "filterSettled": "Settled",
+  "filterSettled": "All square",
   "emptyPeopleTitle": "No people yet",
   "emptyPeopleMessage": "Add a person to start tracking money you give or receive with them.",
   "peopleNoMatchTitle": "No matching people",
@@ -183,7 +183,7 @@
   "amountLabel": "Amount",
   "amountInvalidError": "Enter an amount greater than zero, up to 12 digits",
   "directionGiven": "I gave",
-  "directionReceived": "I received",
+  "directionReceived": "I got",
   "dateLabel": "Date",
   "noteLabel": "Note (optional)",
   "personLabel": "Person",
@@ -191,8 +191,8 @@
   "savedConfirmation": "Saved",
   "editedLabel": "Edited",
   "repaymentLabel": "Repayment",
-  "repaymentFormTitle": "Record repayment",
-  "recordRepaymentAction": "Record repayment",
+  "repaymentFormTitle": "Pay back part or all",
+  "recordRepaymentAction": "Record a payback",
   "personDetailTheyOweYou": "{name} owes you {amount}",
   "@personDetailTheyOweYou": {
     "placeholders": {
@@ -215,7 +215,7 @@
       }
     }
   },
-  "personDetailSettled": "Settled",
+  "personDetailSettled": "All square",
   "balanceAfterTheyOweYou": "After this, they owe you {amount}",
   "@balanceAfterTheyOweYou": {
     "placeholders": {
@@ -298,12 +298,12 @@
   "deleteTransactionConfirmMessage": "It will be removed from this person's history and balance. This can't be undone.",
   "deleteTransactionTooltip": "Delete transaction",
   "overviewTitle": "Overview",
-  "overviewTotalOwedToYou": "Total owed to you",
-  "overviewTotalYouOwe": "Total you owe",
+  "overviewTotalOwedToYou": "Others owe you",
+  "overviewTotalYouOwe": "You owe others",
   "overviewSectionTheyOweYou": "They owe you",
   "overviewSectionYouOweThem": "You owe them",
-  "overviewAllSettledTitle": "Everything is settled",
-  "overviewAllSettledMessage": "You have no outstanding balances with anyone right now.",
+  "overviewAllSettledTitle": "All square with everyone",
+  "overviewAllSettledMessage": "Nobody owes you and you owe nobody right now.",
   "archivedLabel": "Archived",
   "archivedPeopleTitle": "Archived people",
   "archivedEmptyTitle": "No archived people",
@@ -382,14 +382,15 @@
   "financePeriodEndLabel": "To",
   "financeSummaryTotalIncome": "Total income",
   "financeSummaryTotalExpense": "Total expenses",
-  "financeSummaryNet": "Net",
+  "financeSummaryNet": "Left over",
+  "financeOverspentLabel": "You spent more than you earned",
   "financeBreakdownTitle": "By category",
   "financeBreakdownShare": "{percent}% of total",
   "financeHistoryTitle": "History",
   "financeFilterTypeLabel": "Type",
   "financeFilterCategoryLabel": "Category",
   "financeClearFiltersAction": "Clear filters",
-  "financeEmptyTitle": "No entries yet",
+  "financeEmptyTitle": "No income or expenses yet",
   "financeEmptyMessage": "Record your income and spending to see where your money goes.",
   "financeNoMatchTitle": "No matching entries",
   "financeNoMatchMessage": "No entries match the filters you picked. Try a different period or category.",
@@ -937,7 +938,7 @@
   "@syncKindFinanceCategory": {
     "description": "Record type label."
   },
-  "syncKindFinanceEntry": "Finance entry",
+  "syncKindFinanceEntry": "Income or expense",
   "@syncKindFinanceEntry": {
     "description": "Record type label."
   },
@@ -1236,12 +1237,12 @@
   "occasionParticipantCountsTowardBalanceHint": "Condolence money isn't expected to be paid back, so it stays out of the balance by default. Turn this on to count it like any other exchange.",
   "occasionParticipantSaveAction": "Save participant",
   "occasionParticipantUpdateAction": "Save changes",
-  "occasionDetailTotalReceived": "Total received",
-  "occasionDetailTotalGiven": "Total given",
-  "occasionDetailNet": "Net",
-  "occasionSettlementSettled": "Settled",
-  "occasionSettlementMoreReceived": "{amount} more received than given",
-  "occasionSettlementMoreGiven": "{amount} more given than received",
+  "occasionDetailTotalReceived": "Received",
+  "occasionDetailTotalGiven": "Given",
+  "occasionDetailNet": "Difference",
+  "occasionSettlementSettled": "Money in = money out",
+  "occasionSettlementMoreReceived": "You got {amount} more than you gave",
+  "occasionSettlementMoreGiven": "You gave {amount} more than you got",
   "occasionParticipantsHeader": "Participants",
   "occasionParticipantsEmptyTitle": "No participants yet",
   "occasionParticipantsEmptyMessage": "Add the first person who gave or received money at this occasion.",
@@ -1640,9 +1641,9 @@
   "budgetCategoriesHeader": "Categories",
   "budgetNoAllocationsMessage": "This budget has no categories yet. Edit it to add planned amounts.",
   "budgetExpectedIncomeDisplay": "Expected income",
-  "budgetUnbudgetedTitle": "Unbudgeted spending",
+  "budgetUnbudgetedTitle": "Spending outside the budget",
   "budgetUnbudgetedMessage": "Spent this month in categories that aren't in your budget.",
-  "budgetUnbudgetedTotalLabel": "Total unbudgeted",
+  "budgetUnbudgetedTotalLabel": "Total outside the budget",
   "budgetRateNeededBadge": "Rate needed",
   "@budgetRateNeededBadge": {
     "description": "018: pill shown on a budget row, the overall card or a trend month whose spent figure needs an exchange rate that has not been set."
@@ -1679,13 +1680,13 @@
   "homeFinanceThisMonthTitle": "This month",
   "homeFinanceIncome": "Income",
   "homeFinanceExpenses": "Expenses",
-  "homeFinanceNet": "Net",
+  "homeFinanceNet": "Left over",
   "homeQuickActionsTitle": "Quick actions",
   "homeQuickAddExpense": "Add expense",
   "homeQuickAddIncome": "Add income",
   "homeQuickAddPerson": "Add person",
-  "homeQuickMoneyReceived": "Money received",
-  "homeQuickMoneyGiven": "Money given",
+  "homeQuickMoneyReceived": "Money I got",
+  "homeQuickMoneyGiven": "Money I gave",
   "homeQuickAddOccasion": "Add occasion",
   "homeQuickScanPaper": "Scan paper",
   "homeSectionsTitle": "Sections",
@@ -1734,7 +1735,7 @@
   "reportsBreakdownTitle": "Spending by category",
   "reportsIncome": "Income",
   "reportsExpenses": "Expenses",
-  "reportsNet": "Net",
+  "reportsNet": "Left over",
   "reportsPeriodThisMonth": "This month",
   "reportsPeriodLastMonth": "Last month",
   "reportsPeriodLast3Months": "Last 3 months",
@@ -1754,7 +1755,7 @@
     }
   },
   "exportTitle": "Export my data",
-  "exportDescription": "Create one CSV file containing a complete copy of your data: people, transactions, income and expense entries, categories, and settings. The file is created on your device and you choose where to send it.",
+  "exportDescription": "Create one CSV file containing a complete copy of your data: people, transactions, income and expense entries, categories, occasions, budgets, savings goals and contributions, exchange rates, change history, and settings. The file is created on your device and you choose where to send it.",
   "exportGenerateAction": "Create export file",
   "exportGenerating": "Preparing your export…",
   "exportReadyTitle": "Your export is ready",
@@ -1819,7 +1820,7 @@
   "appLockSettingsLoadFailed": "Couldn't load your security settings.",
   "deleteDataTitle": "Delete my data",
   "deleteDataWarningTitle": "This is permanent",
-  "deleteDataWarningMessage": "This will permanently delete all of your people, transactions, occasions, scans, income and expense entries, categories, budgets, and settings from this device — and your cloud backup, if you use one. This cannot be undone. Consider exporting your data first.",
+  "deleteDataWarningMessage": "This will permanently delete all of your people, transactions, occasions, scans, income and expense entries, categories, budgets, savings goals, exchange rates, change history, assistant conversations, and settings from this device — and your cloud backup, if you use one. This cannot be undone. Consider exporting your data first.",
   "deleteDataExportFirstAction": "Export my data first",
   "deleteDataConfirmPhrase": "DELETE",
   "deleteDataConfirmLabel": "Type {phrase} to confirm",
@@ -2269,7 +2270,7 @@
   "@savingsRetryAction": {
     "description": "011 retry action."
   },
-  "savingsEntryContribution": "Contribution",
+  "savingsEntryContribution": "Added",
   "@savingsEntryContribution": {
     "description": "011 entry type label."
   },
@@ -2281,7 +2282,7 @@
   "@savingsEntryStartingAmount": {
     "description": "011 label of the entry created from the goal's starting amount."
   },
-  "savingsEntryConvertedAmount": "Counted as {amount}",
+  "savingsEntryConvertedAmount": "After conversion: {amount}",
   "@savingsEntryConvertedAmount": {
     "description": "011 FR-028: the converted goal-currency amount under a foreign entry.",
     "placeholders": {
@@ -2322,7 +2323,7 @@
   "@savingsContributionFormWithdrawTitle": {
     "description": "011 withdrawal form title."
   },
-  "savingsContributionFormEditTitle": "Edit entry",
+  "savingsContributionFormEditTitle": "Edit amount",
   "@savingsContributionFormEditTitle": {
     "description": "011 contribution form title, edit mode."
   },

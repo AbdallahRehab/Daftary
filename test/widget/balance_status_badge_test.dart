@@ -51,7 +51,7 @@ void main() {
         await tester.pumpWidget(wrap(theme.value, RelationshipStatus.settled));
 
         expect(find.byIcon(Icons.check_circle_outline), findsOneWidget);
-        expect(find.text('Settled'), findsOneWidget);
+        expect(find.text('All square'), findsOneWidget);
       });
     });
   }

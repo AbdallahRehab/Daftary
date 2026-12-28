@@ -97,8 +97,8 @@ void main() {
     'Add expense': '/finance/entries/new?type=expense',
     'Add income': '/finance/entries/new?type=income',
     'Add person': '/people/new',
-    'Money received': '/transactions/new?direction=received',
-    'Money given': '/transactions/new?direction=given',
+    'Money I got': '/transactions/new?direction=received',
+    'Money I gave': '/transactions/new?direction=given',
   };
 
   group('with both feature flags off', () {

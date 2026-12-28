@@ -272,7 +272,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get filterYouOweThem => 'عليك لهم';
 
   @override
-  String get filterSettled => 'تمت التسوية';
+  String get filterSettled => 'خالصين';
 
   @override
   String get emptyPeopleTitle => 'لا يوجد أشخاص بعد';
@@ -403,10 +403,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String get amountInvalidError => 'أدخل مبلغًا أكبر من صفر، بحد أقصى 12 رقمًا';
 
   @override
-  String get directionGiven => 'أعطيت';
+  String get directionGiven => 'اديت';
 
   @override
-  String get directionReceived => 'استلمت';
+  String get directionReceived => 'خدت';
 
   @override
   String get dateLabel => 'التاريخ';
@@ -430,7 +430,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get repaymentLabel => 'سداد';
 
   @override
-  String get repaymentFormTitle => 'تسجيل سداد';
+  String get repaymentFormTitle => 'سداد جزء أو كل المبلغ';
 
   @override
   String get recordRepaymentAction => 'تسجيل سداد';
@@ -442,11 +442,11 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String personDetailYouOweThem(String name, String amount) {
-    return 'أنت مدين لـ $name بمبلغ $amount';
+    return 'أنت مديون لـ $name بمبلغ $amount';
   }
 
   @override
-  String get personDetailSettled => 'تمت التسوية';
+  String get personDetailSettled => 'خالصين';
 
   @override
   String balanceAfterTheyOweYou(String amount) {
@@ -525,10 +525,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String get overviewTitle => 'نظرة عامة';
 
   @override
-  String get overviewTotalOwedToYou => 'إجمالي المستحق لك';
+  String get overviewTotalOwedToYou => 'ليك عند الناس';
 
   @override
-  String get overviewTotalYouOwe => 'إجمالي المستحق عليك';
+  String get overviewTotalYouOwe => 'عليك للناس';
 
   @override
   String get overviewSectionTheyOweYou => 'لك عندهم';
@@ -537,11 +537,11 @@ class AppLocalizationsAr extends AppLocalizations {
   String get overviewSectionYouOweThem => 'عليك لهم';
 
   @override
-  String get overviewAllSettledTitle => 'كل شيء تمت تسويته';
+  String get overviewAllSettledTitle => 'كله خالص';
 
   @override
   String get overviewAllSettledMessage =>
-      'ليس لديك أي أرصدة مستحقة مع أي شخص الآن.';
+      'مفيش فلوس مستحقة بينك وبين حد دلوقتي.';
 
   @override
   String get archivedLabel => 'مؤرشف';
@@ -765,7 +765,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String get financeSummaryTotalExpense => 'إجمالي المصروفات';
 
   @override
-  String get financeSummaryNet => 'الصافي';
+  String get financeSummaryNet => 'الباقي';
+
+  @override
+  String get financeOverspentLabel => 'صرفت أكتر من دخلك';
 
   @override
   String get financeBreakdownTitle => 'حسب الفئة';
@@ -788,7 +791,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get financeClearFiltersAction => 'مسح عوامل التصفية';
 
   @override
-  String get financeEmptyTitle => 'لا توجد مدخلات بعد';
+  String get financeEmptyTitle => 'لسه مفيش دخل أو مصروفات';
 
   @override
   String get financeEmptyMessage => 'سجّل دخلك ومصروفاتك لترى أين تذهب أموالك.';
@@ -946,7 +949,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String notificationSavingsAchievedBody(String goal) {
-    return 'لقد ادّخرت المبلغ كاملًا لهدف $goal. أحسنت!';
+    return 'وفّرت المبلغ كله لهدف $goal. برافو!';
   }
 
   @override
@@ -954,14 +957,14 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get notificationSettingsEntrySubtitle =>
-      'تنبيهات الميزانية ومتابعة أهداف الادخار وساعات الهدوء';
+      'تنبيهات الميزانية ومتابعة أهداف التوفير وساعات الهدوء';
 
   @override
-  String get notificationSettingsMasterTitle => 'تذكيرات الميزانية والادخار';
+  String get notificationSettingsMasterTitle => 'تذكيرات الميزانية والتوفير';
 
   @override
   String get notificationSettingsMasterOffDescription =>
-      'متوقفة افتراضيًا. فعّلها لتصلك تنبيهات عندما توشك ميزانية على النفاد أو يبتعد هدف ادخار عن خطته. تُحسب كلها على هذا الجهاز من بياناتك أنت.';
+      'متوقفة افتراضيًا. فعّلها لتصلك تنبيهات عندما توشك ميزانية على النفاد أو يبتعد هدف توفير عن خطته. تُحسب كلها على هذا الجهاز من بياناتك أنت.';
 
   @override
   String get notificationSettingsMasterOnDescription =>
@@ -979,7 +982,7 @@ class AppLocalizationsAr extends AppLocalizations {
       'عندما تقترب فئة من حدها الشهري أو تتجاوزه';
 
   @override
-  String get notificationSavingsCheckInsTitle => 'متابعة أهداف الادخار';
+  String get notificationSavingsCheckInsTitle => 'متابعة أهداف التوفير';
 
   @override
   String get notificationSavingsCheckInsSubtitle =>
@@ -1006,7 +1009,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get notificationPermissionRationaleMessage =>
-      'يحتاج دفتري إلى إذنك لعرض هذه التذكيرات. وهي تخص ميزانياتك وأهداف ادخارك فقط، ولا يغادر أي شيء جهازك.';
+      'يحتاج دفتري إلى إذنك لعرض هذه التذكيرات. وهي تخص ميزانياتك وأهداف توفيرك فقط، ولا يغادر أي شيء جهازك.';
 
   @override
   String get notificationPermissionRationaleConfirm => 'متابعة';
@@ -1033,7 +1036,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get notificationSavingsGoalNoLongerExists =>
-      'هدف الادخار هذا لم يعد موجودًا.';
+      'هدف التوفير هذا لم يعد موجودًا.';
 
   @override
   String get currencyFieldLabel => 'العملة';
@@ -1339,7 +1342,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get syncKindFinanceCategory => 'فئة';
 
   @override
-  String get syncKindFinanceEntry => 'قيد مالي';
+  String get syncKindFinanceEntry => 'دخل أو مصروف';
 
   @override
   String get syncKindExchangeRate => 'سعر صرف';
@@ -1360,13 +1363,13 @@ class AppLocalizationsAr extends AppLocalizations {
   String get syncKindBudgetAllocation => 'فئة في الميزانية';
 
   @override
-  String get syncKindSavingsGoal => 'هدف ادخار';
+  String get syncKindSavingsGoal => 'هدف توفير';
 
   @override
-  String get syncKindSavingsContribution => 'مبلغ ادخار';
+  String get syncKindSavingsContribution => 'مبلغ توفير';
 
   @override
-  String get syncKindSavingsContributionHistory => 'سجل مبلغ الادخار';
+  String get syncKindSavingsContributionHistory => 'سجل مبلغ التوفير';
 
   @override
   String get syncKindFinanceEntryHistory => 'سجل الدخل والمصروفات';
@@ -1829,10 +1832,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String get occasionParticipantDirectionLabel => 'الاتجاه';
 
   @override
-  String get occasionParticipantDirectionReceived => 'استلمت منه';
+  String get occasionParticipantDirectionReceived => 'خدت منه';
 
   @override
-  String get occasionParticipantDirectionGiven => 'أعطيته';
+  String get occasionParticipantDirectionGiven => 'اديته';
 
   @override
   String get occasionParticipantNoteLabel => 'ملاحظة (اختياري)';
@@ -1851,25 +1854,25 @@ class AppLocalizationsAr extends AppLocalizations {
   String get occasionParticipantUpdateAction => 'حفظ التعديلات';
 
   @override
-  String get occasionDetailTotalReceived => 'إجمالي المستلم';
+  String get occasionDetailTotalReceived => 'اللي خدته';
 
   @override
-  String get occasionDetailTotalGiven => 'إجمالي المدفوع';
+  String get occasionDetailTotalGiven => 'اللي اديته';
 
   @override
-  String get occasionDetailNet => 'الصافي';
+  String get occasionDetailNet => 'الفرق';
 
   @override
-  String get occasionSettlementSettled => 'تمت التسوية';
+  String get occasionSettlementSettled => 'الداخل = الخارج';
 
   @override
   String occasionSettlementMoreReceived(String amount) {
-    return 'استلمت $amount أكثر مما دفعت';
+    return 'خدت $amount أكتر مما اديت';
   }
 
   @override
   String occasionSettlementMoreGiven(String amount) {
-    return 'دفعت $amount أكثر مما استلمت';
+    return 'اديت $amount أكتر مما خدت';
   }
 
   @override
@@ -2584,7 +2587,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get homeFinanceExpenses => 'المصروفات';
 
   @override
-  String get homeFinanceNet => 'الصافي';
+  String get homeFinanceNet => 'الباقي';
 
   @override
   String get homeQuickActionsTitle => 'إجراءات سريعة';
@@ -2599,10 +2602,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String get homeQuickAddPerson => 'إضافة شخص';
 
   @override
-  String get homeQuickMoneyReceived => 'مبلغ استلمته';
+  String get homeQuickMoneyReceived => 'فلوس خدتها';
 
   @override
-  String get homeQuickMoneyGiven => 'مبلغ أعطيته';
+  String get homeQuickMoneyGiven => 'فلوس اديتها';
 
   @override
   String get homeQuickAddOccasion => 'إضافة مناسبة';
@@ -2618,10 +2621,10 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get homeUpcomingPlaceholder =>
-      'ستظهر هنا أهداف الادخار التي لها تاريخ مستهدف، وستتبعها الفواتير القادمة بعد توفر التذكيرات.';
+      'ستظهر هنا أهداف التوفير التي لها تاريخ مستهدف، وستتبعها الفواتير القادمة بعد توفر التذكيرات.';
 
   @override
-  String get homeSavingsTitle => 'أهداف الادخار';
+  String get homeSavingsTitle => 'أهداف التوفير';
 
   @override
   String get homeSavingsEntrySubtitle => 'خطّط لما تدّخر من أجله وتابع تقدّمك';
@@ -2680,7 +2683,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get reportsExpenses => 'المصروفات';
 
   @override
-  String get reportsNet => 'الصافي';
+  String get reportsNet => 'الباقي';
 
   @override
   String get reportsPeriodThisMonth => 'هذا الشهر';
@@ -2723,7 +2726,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get exportDescription =>
-      'أنشئ ملف CSV واحدًا يحتوي على نسخة كاملة من بياناتك: الأشخاص والمعاملات وقيود الدخل والمصروفات والفئات والإعدادات. يُنشأ الملف على جهازك وأنت من يختار أين يرسله.';
+      'أنشئ ملف CSV واحدًا يحتوي على نسخة كاملة من بياناتك: الأشخاص والمعاملات وقيود الدخل والمصروفات والفئات والمناسبات والميزانيات وأهداف التوفير ومساهماتها وأسعار الصرف وسجل التعديلات والإعدادات. يُنشأ الملف على جهازك وأنت من يختار أين يرسله.';
 
   @override
   String get exportGenerateAction => 'إنشاء ملف التصدير';
@@ -2889,7 +2892,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get deleteDataWarningMessage =>
-      'سيؤدي هذا إلى حذف جميع الأشخاص والمعاملات والمناسبات والمسوحات وقيود الدخل والمصروفات والفئات والميزانيات والإعدادات من هذا الجهاز نهائيًا — ومن نسختك الاحتياطية السحابية أيضًا إن كنت تستخدمها. لا يمكن التراجع عن ذلك. يُنصح بتصدير بياناتك أولًا.';
+      'سيؤدي هذا إلى حذف جميع الأشخاص والمعاملات والمناسبات والمسوحات وقيود الدخل والمصروفات والفئات والميزانيات وأهداف التوفير وأسعار الصرف وسجل التعديلات ومحادثات المساعد والإعدادات من هذا الجهاز نهائيًا — ومن نسختك الاحتياطية السحابية أيضًا إن كنت تستخدمها. لا يمكن التراجع عن ذلك. يُنصح بتصدير بياناتك أولًا.';
 
   @override
   String get deleteDataExportFirstAction => 'صدّر بياناتي أولًا';
@@ -3285,15 +3288,15 @@ class AppLocalizationsAr extends AppLocalizations {
   String get aiObservationSemanticLabel => 'ملاحظة من المساعد مبنية على سجلاتك';
 
   @override
-  String get savingsGoalNotFoundError => 'هدف الادخار هذا لم يعد موجودًا.';
+  String get savingsGoalNotFoundError => 'هدف التوفير هذا لم يعد موجودًا.';
 
   @override
   String get savingsWithdrawalExceedsBalanceError =>
-      'لا يمكنك سحب أكثر مما ادخرته لهذا الهدف.';
+      'لا يمكنك سحب أكثر مما وفّرته لهذا الهدف.';
 
   @override
   String get savingsGoalHasHistoryError =>
-      'هذا الهدف فيه مبالغ مدخرة، لذلك لا يمكن حذفه. يمكنك أرشفته بدلًا من ذلك.';
+      'هذا الهدف فيه مبالغ متوفّرة، لذلك لا يمكن حذفه. يمكنك أرشفته بدلًا من ذلك.';
 
   @override
   String get savingsInvalidTargetDateError =>
@@ -3304,7 +3307,7 @@ class AppLocalizationsAr extends AppLocalizations {
       'هذا الهدف مؤرشف. استعِده لإضافة مبالغ جديدة.';
 
   @override
-  String get savingsGoalFormCreateTitle => 'هدف ادخار جديد';
+  String get savingsGoalFormCreateTitle => 'هدف توفير جديد';
 
   @override
   String get savingsGoalFormEditTitle => 'تعديل الهدف';
@@ -3364,11 +3367,11 @@ class AppLocalizationsAr extends AppLocalizations {
       'أدخل مبلغًا مستهدفًا أكبر من صفر.';
 
   @override
-  String get savingsGoalStartingLabel => 'المدخر حتى الآن (اختياري)';
+  String get savingsGoalStartingLabel => 'اللي وفّرته لحد دلوقتي (اختياري)';
 
   @override
   String get savingsGoalStartingHint =>
-      'المال الذي ادخرته بالفعل قبل تسجيله هنا.';
+      'المال الذي وفّرته بالفعل قبل تسجيله هنا.';
 
   @override
   String get savingsGoalStartingInvalidError => 'أدخل صفرًا أو مبلغًا موجبًا.';
@@ -3399,7 +3402,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get savingsGoalPreviewTitle => 'خطتك';
 
   @override
-  String get savingsProgressSavedLabel => 'المدخر';
+  String get savingsProgressSavedLabel => 'وفّرت';
 
   @override
   String get savingsProgressRemainingLabel => 'المتبقي';
@@ -3409,7 +3412,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String savingsProgressPercent(String percent) {
-    return 'تم ادخار $percent٪';
+    return 'وفّرت $percent٪';
   }
 
   @override
@@ -3428,7 +3431,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String savingsEstimateRequired(String date, String amount) {
-    return 'لتصل إليه بحلول $date، ادّخر $amount شهريًا.';
+    return 'لتصل إليه بحلول $date، وفّر $amount شهريًا.';
   }
 
   @override
@@ -3478,7 +3481,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get savingsGoalAchievedMessage =>
-      'ادّخرت كل ما خططت له لهذا الهدف. أحسنت!';
+      'وفّرت كل ما خططت له لهذا الهدف. برافو!';
 
   @override
   String get savingsGoalHistoryHeader => 'السجل';
@@ -3498,7 +3501,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get savingsGoalArchivedNotice =>
-      'هذا الهدف مؤرشف. لا يزال بإمكانك تصحيح القيود السابقة، واستعِده لإضافة قيود جديدة.';
+      'هذا الهدف مؤرشف. لا يزال بإمكانك تصحيح المبالغ السابقة، واستعِده لإضافة مبالغ جديدة.';
 
   @override
   String get savingsGoalLoadErrorTitle => 'تعذّر فتح هذا الهدف';
@@ -3507,7 +3510,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get savingsRetryAction => 'حاول مرة أخرى';
 
   @override
-  String get savingsEntryContribution => 'إيداع';
+  String get savingsEntryContribution => 'إضافة';
 
   @override
   String get savingsEntryWithdrawal => 'سحب';
@@ -3517,7 +3520,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String savingsEntryConvertedAmount(String amount) {
-    return 'المحتسب: $amount';
+    return 'بعد التحويل: $amount';
   }
 
   @override
@@ -3530,14 +3533,14 @@ class AppLocalizationsAr extends AppLocalizations {
   String get savingsEntryDeleteAction => 'حذف';
 
   @override
-  String get savingsEntryActionsTooltip => 'خيارات القيد';
+  String get savingsEntryActionsTooltip => 'خيارات المبلغ';
 
   @override
-  String get savingsEntryDeleteConfirmTitle => 'حذف هذا القيد؟';
+  String get savingsEntryDeleteConfirmTitle => 'حذف هذا المبلغ؟';
 
   @override
   String get savingsEntryDeleteConfirmMessage =>
-      'سيُعاد حساب أرقام الهدف، ويُحتفظ بسجل لقيم هذا القيد.';
+      'سيُعاد حساب أرقام الهدف، ويُحتفظ بسجل لقيم هذا المبلغ.';
 
   @override
   String get savingsContributionFormAddTitle => 'إضافة مبلغ';
@@ -3546,7 +3549,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get savingsContributionFormWithdrawTitle => 'سحب مبلغ';
 
   @override
-  String get savingsContributionFormEditTitle => 'تعديل القيد';
+  String get savingsContributionFormEditTitle => 'تعديل المبلغ';
 
   @override
   String get savingsContributionAmountLabel => 'المبلغ';
@@ -3570,7 +3573,7 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get savingsOverviewTitle => 'أهداف الادخار';
+  String get savingsOverviewTitle => 'أهداف التوفير';
 
   @override
   String get savingsOverviewNewGoalAction => 'هدف جديد';
@@ -3579,7 +3582,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get savingsOverviewArchivedAction => 'الأهداف المؤرشفة';
 
   @override
-  String get savingsOverviewEmptyTitle => 'ابدأ الادخار لشيء تريده';
+  String get savingsOverviewEmptyTitle => 'ابدأ وفّر لحاجة نفسك فيها';
 
   @override
   String get savingsOverviewEmptyMessage =>
@@ -3589,7 +3592,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get savingsOverviewEmptyAction => 'أنشئ هدفك الأول';
 
   @override
-  String get savingsOverviewTotalLabel => 'إجمالي المدخرات';
+  String get savingsOverviewTotalLabel => 'إجمالي اللي وفّرته';
 
   @override
   String savingsOverviewGoalCount(int count) {
@@ -3694,7 +3697,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get savingsWhatIfTitle => 'ماذا لو؟';
 
   @override
-  String get savingsWhatIfModeMonthly => 'ادّخار مبلغ مختلف';
+  String get savingsWhatIfModeMonthly => 'توفير مبلغ مختلف';
 
   @override
   String get savingsWhatIfModeDate => 'الانتهاء بحلول تاريخ';
@@ -3704,7 +3707,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String savingsWhatIfCurrentRemaining(String amount) {
-    return 'المتبقي للادخار: $amount';
+    return 'فاضل توفّر: $amount';
   }
 
   @override
@@ -3745,17 +3748,17 @@ class AppLocalizationsAr extends AppLocalizations {
     String duration,
     String date,
   ) {
-    return 'بادخار $amount شهريًا، ستصل إلى هدفك خلال $duration، في حدود $date.';
+    return 'لو وفّرت $amount شهريًا، ستصل إلى هدفك خلال $duration، في حدود $date.';
   }
 
   @override
   String savingsWhatIfResultByMonthlyUndated(String amount, String duration) {
-    return 'بادخار $amount شهريًا، ستصل إلى هدفك خلال $duration.';
+    return 'لو وفّرت $amount شهريًا، ستصل إلى هدفك خلال $duration.';
   }
 
   @override
   String savingsWhatIfResultByDate(String date, String amount) {
-    return 'لتنتهي بحلول $date، ستحتاج إلى ادخار $amount شهريًا.';
+    return 'لتنتهي بحلول $date، ستحتاج إلى توفير $amount شهريًا.';
   }
 
   @override

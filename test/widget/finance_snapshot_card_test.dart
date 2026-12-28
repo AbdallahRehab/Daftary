@@ -47,7 +47,7 @@ void main() {
       expect(find.text('This month'), findsOneWidget);
       expect(find.text('Income'), findsOneWidget);
       expect(find.text('Expenses'), findsOneWidget);
-      expect(find.text('Net'), findsOneWidget);
+      expect(find.text('Left over'), findsOneWidget);
       expect(find.byIcon(Icons.south_west), findsOneWidget);
       expect(find.byIcon(Icons.north_east), findsOneWidget);
       expect(

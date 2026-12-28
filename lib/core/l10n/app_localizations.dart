@@ -566,7 +566,7 @@ abstract class AppLocalizations {
   /// No description provided for @filterSettled.
   ///
   /// In en, this message translates to:
-  /// **'Settled'**
+  /// **'All square'**
   String get filterSettled;
 
   /// No description provided for @emptyPeopleTitle.
@@ -812,7 +812,7 @@ abstract class AppLocalizations {
   /// No description provided for @directionReceived.
   ///
   /// In en, this message translates to:
-  /// **'I received'**
+  /// **'I got'**
   String get directionReceived;
 
   /// No description provided for @dateLabel.
@@ -860,13 +860,13 @@ abstract class AppLocalizations {
   /// No description provided for @repaymentFormTitle.
   ///
   /// In en, this message translates to:
-  /// **'Record repayment'**
+  /// **'Pay back part or all'**
   String get repaymentFormTitle;
 
   /// No description provided for @recordRepaymentAction.
   ///
   /// In en, this message translates to:
-  /// **'Record repayment'**
+  /// **'Record a payback'**
   String get recordRepaymentAction;
 
   /// No description provided for @personDetailTheyOweYou.
@@ -884,7 +884,7 @@ abstract class AppLocalizations {
   /// No description provided for @personDetailSettled.
   ///
   /// In en, this message translates to:
-  /// **'Settled'**
+  /// **'All square'**
   String get personDetailSettled;
 
   /// No description provided for @balanceAfterTheyOweYou.
@@ -1004,13 +1004,13 @@ abstract class AppLocalizations {
   /// No description provided for @overviewTotalOwedToYou.
   ///
   /// In en, this message translates to:
-  /// **'Total owed to you'**
+  /// **'Others owe you'**
   String get overviewTotalOwedToYou;
 
   /// No description provided for @overviewTotalYouOwe.
   ///
   /// In en, this message translates to:
-  /// **'Total you owe'**
+  /// **'You owe others'**
   String get overviewTotalYouOwe;
 
   /// No description provided for @overviewSectionTheyOweYou.
@@ -1028,13 +1028,13 @@ abstract class AppLocalizations {
   /// No description provided for @overviewAllSettledTitle.
   ///
   /// In en, this message translates to:
-  /// **'Everything is settled'**
+  /// **'All square with everyone'**
   String get overviewAllSettledTitle;
 
   /// No description provided for @overviewAllSettledMessage.
   ///
   /// In en, this message translates to:
-  /// **'You have no outstanding balances with anyone right now.'**
+  /// **'Nobody owes you and you owe nobody right now.'**
   String get overviewAllSettledMessage;
 
   /// No description provided for @archivedLabel.
@@ -1448,8 +1448,14 @@ abstract class AppLocalizations {
   /// No description provided for @financeSummaryNet.
   ///
   /// In en, this message translates to:
-  /// **'Net'**
+  /// **'Left over'**
   String get financeSummaryNet;
+
+  /// No description provided for @financeOverspentLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'You spent more than you earned'**
+  String get financeOverspentLabel;
 
   /// No description provided for @financeBreakdownTitle.
   ///
@@ -1490,7 +1496,7 @@ abstract class AppLocalizations {
   /// No description provided for @financeEmptyTitle.
   ///
   /// In en, this message translates to:
-  /// **'No entries yet'**
+  /// **'No income or expenses yet'**
   String get financeEmptyTitle;
 
   /// No description provided for @financeEmptyMessage.
@@ -2402,7 +2408,7 @@ abstract class AppLocalizations {
   /// Record type label.
   ///
   /// In en, this message translates to:
-  /// **'Finance entry'**
+  /// **'Income or expense'**
   String get syncKindFinanceEntry;
 
   /// Record type label.
@@ -3344,37 +3350,37 @@ abstract class AppLocalizations {
   /// No description provided for @occasionDetailTotalReceived.
   ///
   /// In en, this message translates to:
-  /// **'Total received'**
+  /// **'Received'**
   String get occasionDetailTotalReceived;
 
   /// No description provided for @occasionDetailTotalGiven.
   ///
   /// In en, this message translates to:
-  /// **'Total given'**
+  /// **'Given'**
   String get occasionDetailTotalGiven;
 
   /// No description provided for @occasionDetailNet.
   ///
   /// In en, this message translates to:
-  /// **'Net'**
+  /// **'Difference'**
   String get occasionDetailNet;
 
   /// No description provided for @occasionSettlementSettled.
   ///
   /// In en, this message translates to:
-  /// **'Settled'**
+  /// **'Money in = money out'**
   String get occasionSettlementSettled;
 
   /// No description provided for @occasionSettlementMoreReceived.
   ///
   /// In en, this message translates to:
-  /// **'{amount} more received than given'**
+  /// **'You got {amount} more than you gave'**
   String occasionSettlementMoreReceived(String amount);
 
   /// No description provided for @occasionSettlementMoreGiven.
   ///
   /// In en, this message translates to:
-  /// **'{amount} more given than received'**
+  /// **'You gave {amount} more than you got'**
   String occasionSettlementMoreGiven(String amount);
 
   /// No description provided for @occasionParticipantsHeader.
@@ -4550,7 +4556,7 @@ abstract class AppLocalizations {
   /// No description provided for @budgetUnbudgetedTitle.
   ///
   /// In en, this message translates to:
-  /// **'Unbudgeted spending'**
+  /// **'Spending outside the budget'**
   String get budgetUnbudgetedTitle;
 
   /// No description provided for @budgetUnbudgetedMessage.
@@ -4562,7 +4568,7 @@ abstract class AppLocalizations {
   /// No description provided for @budgetUnbudgetedTotalLabel.
   ///
   /// In en, this message translates to:
-  /// **'Total unbudgeted'**
+  /// **'Total outside the budget'**
   String get budgetUnbudgetedTotalLabel;
 
   /// 018: pill shown on a budget row, the overall card or a trend month whose spent figure needs an exchange rate that has not been set.
@@ -4622,7 +4628,7 @@ abstract class AppLocalizations {
   /// No description provided for @homeFinanceNet.
   ///
   /// In en, this message translates to:
-  /// **'Net'**
+  /// **'Left over'**
   String get homeFinanceNet;
 
   /// No description provided for @homeQuickActionsTitle.
@@ -4652,13 +4658,13 @@ abstract class AppLocalizations {
   /// No description provided for @homeQuickMoneyReceived.
   ///
   /// In en, this message translates to:
-  /// **'Money received'**
+  /// **'Money I got'**
   String get homeQuickMoneyReceived;
 
   /// No description provided for @homeQuickMoneyGiven.
   ///
   /// In en, this message translates to:
-  /// **'Money given'**
+  /// **'Money I gave'**
   String get homeQuickMoneyGiven;
 
   /// No description provided for @homeQuickAddOccasion.
@@ -4796,7 +4802,7 @@ abstract class AppLocalizations {
   /// No description provided for @reportsNet.
   ///
   /// In en, this message translates to:
-  /// **'Net'**
+  /// **'Left over'**
   String get reportsNet;
 
   /// No description provided for @reportsPeriodThisMonth.
@@ -4874,7 +4880,7 @@ abstract class AppLocalizations {
   /// No description provided for @exportDescription.
   ///
   /// In en, this message translates to:
-  /// **'Create one CSV file containing a complete copy of your data: people, transactions, income and expense entries, categories, and settings. The file is created on your device and you choose where to send it.'**
+  /// **'Create one CSV file containing a complete copy of your data: people, transactions, income and expense entries, categories, occasions, budgets, savings goals and contributions, exchange rates, change history, and settings. The file is created on your device and you choose where to send it.'**
   String get exportDescription;
 
   /// No description provided for @exportGenerateAction.
@@ -5174,7 +5180,7 @@ abstract class AppLocalizations {
   /// No description provided for @deleteDataWarningMessage.
   ///
   /// In en, this message translates to:
-  /// **'This will permanently delete all of your people, transactions, occasions, scans, income and expense entries, categories, budgets, and settings from this device — and your cloud backup, if you use one. This cannot be undone. Consider exporting your data first.'**
+  /// **'This will permanently delete all of your people, transactions, occasions, scans, income and expense entries, categories, budgets, savings goals, exchange rates, change history, assistant conversations, and settings from this device — and your cloud backup, if you use one. This cannot be undone. Consider exporting your data first.'**
   String get deleteDataWarningMessage;
 
   /// No description provided for @deleteDataExportFirstAction.
@@ -6222,7 +6228,7 @@ abstract class AppLocalizations {
   /// 011 entry type label.
   ///
   /// In en, this message translates to:
-  /// **'Contribution'**
+  /// **'Added'**
   String get savingsEntryContribution;
 
   /// 011 entry type label.
@@ -6240,7 +6246,7 @@ abstract class AppLocalizations {
   /// 011 FR-028: the converted goal-currency amount under a foreign entry.
   ///
   /// In en, this message translates to:
-  /// **'Counted as {amount}'**
+  /// **'After conversion: {amount}'**
   String savingsEntryConvertedAmount(String amount);
 
   /// 011 marker on an edited entry.
@@ -6294,7 +6300,7 @@ abstract class AppLocalizations {
   /// 011 contribution form title, edit mode.
   ///
   /// In en, this message translates to:
-  /// **'Edit entry'**
+  /// **'Edit amount'**
   String get savingsContributionFormEditTitle;
 
   /// 011 contribution form field.

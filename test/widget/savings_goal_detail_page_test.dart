@@ -162,7 +162,7 @@ void main() {
     expect(find.textContaining('Car repair'), findsOneWidget);
     expect(find.textContaining(en.savingsEntryEditedLabel), findsOneWidget);
     // Only a converted row carries the "counted as" line.
-    expect(find.textContaining('Counted as'), findsOneWidget);
+    expect(find.textContaining('After conversion'), findsOneWidget);
   });
 
   testWidgets('the log actions are offered on an active goal', (tester) async {
